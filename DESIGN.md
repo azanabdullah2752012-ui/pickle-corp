@@ -14,6 +14,18 @@
 }
 ```
 
+### Dark Mode Palette (`html[data-theme="dark"]`)
+```css
+html[data-theme="dark"] {
+  --dm-deep:    #06181c; /* Deep showcase & footer canvas */
+  --dm-abyss:   #092328; /* 60% dominant obsidian teal base */
+  --dm-surface: #0d3336; /* Elevated card/spotlight surface */
+  --dm-pine:    #12544F; /* 30% secondary pine teal (ticker, CTA, manifesto) */
+  --dm-emerald: #2A835F; /* Hover & selection accent */
+  --dm-mint:    #8BBB92; /* 10% primary CTAs, active indicators, eyebrows */
+}
+```
+
 ## 2. Semantic Roles
 * Primary headings and logo text: `var(--bg-dark)` (`#141210`).
 * Headline accent word: `var(--c6-sage)` (`#656d4a`).

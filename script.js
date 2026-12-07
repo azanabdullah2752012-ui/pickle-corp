@@ -88,6 +88,384 @@ updateNav();
   });
 }());
 
+/* ── vo.uy Kinetic Scroll Engine (--p: 0..1 on track & view elements) ────── */
+(function initVoUyScroll() {
+  document.documentElement.setAttribute('data-motion', prefersReducedMotion ? 'off' : 'on');
+  if (prefersReducedMotion) return;
+
+  // Prepare word-by-word scrub spans
+  var scrubBlocks = Array.from(document.querySelectorAll('[data-scrub-words]'));
+  var scrubEntries = scrubBlocks.map(function (block) {
+    var text = block.textContent.trim();
+    block.textContent = '';
+    var tokens = text.split(/\s+/);
+    var words = tokens.map(function (word, idx) {
+      var span = document.createElement('span');
+      span.setAttribute('data-w', '');
+      span.textContent = word;
+      block.appendChild(span);
+      if (idx < tokens.length - 1) {
+        block.appendChild(document.createTextNode(' '));
+      }
+      return span;
+    });
+    return { container: block.closest('[data-p]') || block, words: words };
+  });
+
+  var root = document.documentElement;
+  var tracks = Array.from(document.querySelectorAll('[data-p="track"]'));
+  var views = Array.from(document.querySelectorAll('[data-p="view"]'));
+  var workSection = document.getElementById('work');
+  var approachSection = document.getElementById('approach');
+  var approachNodes = approachSection ? Array.from(approachSection.querySelectorAll('.approach-node')) : [];
+  var approachSteps = approachSection ? Array.from(approachSection.querySelectorAll('.approach-step')) : [];
+  var favourSection = document.getElementById('favour');
+  var favourSteps = favourSection ? Array.from(favourSection.querySelectorAll('.favour-step')) : [];
+  var favourCanvas = document.getElementById('favour-scrub-canvas');
+  var favourCtx = favourCanvas ? favourCanvas.getContext('2d') : null;
+  var lastScrollSlide = -1;
+  var vh = window.innerHeight || 900;
+  var trackMetrics = [];
+  var viewMetrics = [];
+  var ticking = false;
+  var lastScrollY = window.scrollY || window.pageYOffset || 0;
+  var velResetTimer = null;
+
+  function drawFavourScrubFrame(p) {
+    if (!favourCtx || !favourCanvas) return;
+    var w = favourCanvas.width;
+    var h = favourCanvas.height;
+    favourCtx.clearRect(0, 0, w, h);
+
+    var cy = h * 0.5;
+    var spread = (1 - Math.sin(p * Math.PI)) * 110 + 18;
+    var cx1 = w * 0.5 - spread;
+    var cx2 = w * 0.5 + spread;
+    var r = 20 + Math.sin(p * Math.PI) * 11;
+
+    // Background coordinate crosshair
+    favourCtx.strokeStyle = 'rgba(252, 251, 250, 0.07)';
+    favourCtx.lineWidth = 1;
+    favourCtx.beginPath();
+    favourCtx.moveTo(16, cy);
+    favourCtx.lineTo(w - 16, cy);
+    favourCtx.moveTo(w * 0.5, 12);
+    favourCtx.lineTo(w * 0.5, h - 12);
+    favourCtx.stroke();
+
+    // Connecting exchange vector
+    favourCtx.strokeStyle = 'rgba(182, 173, 144, 0.4)';
+    favourCtx.lineWidth = 1.5;
+    favourCtx.setLineDash([4, 4]);
+    favourCtx.beginPath();
+    favourCtx.moveTo(cx1, cy);
+    favourCtx.lineTo(cx2, cy);
+    favourCtx.stroke();
+    favourCtx.setLineDash([]);
+
+    // Left orbital node (Client idea)
+    favourCtx.strokeStyle = '#d4955b';
+    favourCtx.lineWidth = 2.2;
+    favourCtx.beginPath();
+    favourCtx.arc(cx1, cy, r, p * Math.PI * 2, p * Math.PI * 2 + Math.PI * 1.45);
+    favourCtx.stroke();
+
+    // Right orbital node (Pickle Corp craft)
+    favourCtx.strokeStyle = '#9db079';
+    favourCtx.lineWidth = 2.2;
+    favourCtx.beginPath();
+    favourCtx.arc(cx2, cy, r, -p * Math.PI * 2, -p * Math.PI * 2 + Math.PI * 1.45);
+    favourCtx.stroke();
+
+    // Center convergence knot & outer ring
+    favourCtx.strokeStyle = 'rgba(252, 251, 250, 0.25)';
+    favourCtx.lineWidth = 1;
+    favourCtx.beginPath();
+    favourCtx.arc(w * 0.5, cy, 8 + Math.sin(p * Math.PI) * 14, 0, Math.PI * 2);
+    favourCtx.stroke();
+
+    favourCtx.fillStyle = '#fcfbfa';
+    favourCtx.beginPath();
+    favourCtx.arc(w * 0.5, cy, 3 + Math.sin(p * Math.PI) * 4, 0, Math.PI * 2);
+    favourCtx.fill();
+
+    // Phase telemetry label
+    var phase = p < 0.35 ? 'PHASE 01 · DIALOGUE' : (p < 0.7 ? 'PHASE 02 · CONVERGENCE' : 'PHASE 03 · HANDOVER');
+    favourCtx.fillStyle = 'rgba(182, 173, 144, 0.75)';
+    favourCtx.font = '600 9px "Plus Jakarta Sans", sans-serif';
+    favourCtx.fillText(phase, 14, 18);
+  }
+
+  function getDocTop(el) {
+    var y = 0;
+    var cur = el;
+    while (cur) {
+      y += cur.offsetTop || 0;
+      cur = cur.offsetParent;
+    }
+    return y;
+  }
+
+  function cacheMetrics() {
+    vh = window.innerHeight || 900;
+    trackMetrics = tracks.map(function (el) {
+      return { el: el, top: getDocTop(el), height: el.offsetHeight || 1, total: Math.max(vh * 0.65, el.offsetHeight - vh) };
+    });
+    viewMetrics = views.map(function (el) {
+      return { el: el, top: getDocTop(el), height: el.offsetHeight || 1 };
+    });
+  }
+
+  function applyScrollFrame() {
+    ticking = false;
+    var y = window.scrollY || window.pageYOffset || 0;
+    var rawVel = y - lastScrollY;
+    lastScrollY = y;
+    var clampedVel = Math.max(-18, Math.min(18, rawVel * 0.35));
+    root.style.setProperty('--scroll-vel', clampedVel.toFixed(2));
+    clearTimeout(velResetTimer);
+    velResetTimer = setTimeout(function () {
+      root.style.setProperty('--scroll-vel', '0');
+    }, 90);
+
+    for (var i = 0; i < trackMetrics.length; i++) {
+      var t = trackMetrics[i];
+      var tp = t.el === workSection
+        ? Math.max(0, Math.min(1, (y + vh * 0.2 - t.top) / Math.max(1, t.height - vh * 0.45)))
+        : Math.max(0, Math.min(1, (y - t.top) / t.total));
+      t.el.style.setProperty('--p', tp.toFixed(4));
+
+      // Auto-advance Featured Systems slide on vertical scroll
+      if (t.el === workSection && window.innerWidth >= 900 && typeof window.activateWorkSlide === 'function') {
+        var slideIdx = Math.min(3, Math.floor(tp * 4));
+        if (slideIdx !== lastScrollSlide) {
+          lastScrollSlide = slideIdx;
+          window.activateWorkSlide(String(slideIdx));
+        }
+      }
+    }
+
+    for (var j = 0; j < viewMetrics.length; j++) {
+      var v = viewMetrics[j];
+      var vp = Math.max(0, Math.min(1, (y + vh - v.top) / (vh + v.height)));
+      v.el.style.setProperty('--p', vp.toFixed(4));
+
+      if (v.el === favourSection) {
+        drawFavourScrubFrame(vp);
+        for (var f = 0; f < favourSteps.length; f++) {
+          if (vp >= 0.16 + f * 0.12) {
+            favourSteps[f].setAttribute('data-favour-on', 'true');
+          } else {
+            favourSteps[f].removeAttribute('data-favour-on');
+          }
+        }
+      }
+      if (v.el === approachSection && approachNodes.length) {
+        var drawP = Math.max(0, Math.min(1, vp * 1.45));
+        for (var n = 0; n < approachNodes.length; n++) {
+          var threshold = (n + 1) * 0.25;
+          if (drawP >= threshold) {
+            approachNodes[n].setAttribute('data-node-on', 'true');
+            if (approachSteps[n]) approachSteps[n].setAttribute('data-step-on', 'true');
+          } else {
+            approachNodes[n].removeAttribute('data-node-on');
+            if (approachSteps[n]) approachSteps[n].removeAttribute('data-step-on');
+          }
+        }
+      }
+    }
+
+    for (var k = 0; k < scrubEntries.length; k++) {
+      var entry = scrubEntries[k];
+      var pVal = parseFloat(entry.container.style.getPropertyValue('--p') || '0');
+      var isTrack = entry.container.getAttribute('data-p') === 'track';
+      var progress = isTrack
+        ? Math.max(0, Math.min(1, (pVal - 0.08) / 0.77))
+        : Math.max(0, Math.min(1, (pVal - 0.14) / 0.38));
+      var activeCount = Math.round(progress * entry.words.length);
+      for (var w = 0; w < entry.words.length; w++) {
+        if (w < activeCount) {
+          entry.words[w].setAttribute('data-on', 'true');
+        } else {
+          entry.words[w].removeAttribute('data-on');
+        }
+      }
+    }
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(applyScrollFrame);
+    }
+  }
+
+  cacheMetrics();
+  applyScrollFrame();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () {
+    cacheMetrics();
+    applyScrollFrame();
+  }, { passive: true });
+
+  // Consistent, responsive desktop scroll-speed reducer (0.55x velocity, snappy 0.24 lerp)
+  var isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+  if (!isTouchDevice) {
+    var currentY = window.scrollY || 0;
+    var targetY = currentY;
+    var wheelAnimating = false;
+
+    function stepWheelScroll() {
+      var diff = targetY - currentY;
+      currentY += diff * 0.24;
+      window.scrollTo({ top: Math.round(currentY), behavior: 'instant' });
+
+      if (Math.abs(diff) > 0.5) {
+        window.requestAnimationFrame(stepWheelScroll);
+      } else {
+        window.scrollTo({ top: Math.round(targetY), behavior: 'instant' });
+        currentY = targetY;
+        wheelAnimating = false;
+      }
+    }
+
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || e.target.closest('.favour-tabs-nav, textarea, [data-scrollable]')) return;
+      e.preventDefault();
+
+      var maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      if (!wheelAnimating) {
+        currentY = window.scrollY || 0;
+        targetY = currentY;
+      }
+      targetY = Math.max(0, Math.min(maxY, targetY + e.deltaY * 0.55));
+
+      if (!wheelAnimating) {
+        wheelAnimating = true;
+        window.requestAnimationFrame(stepWheelScroll);
+      }
+    }, { passive: false });
+
+    window.addEventListener('scroll', function () {
+      if (!wheelAnimating) {
+        currentY = window.scrollY || 0;
+        targetY = currentY;
+      }
+    }, { passive: true });
+  }
+
+  // Floating cursor peek card on Featured Systems & Services
+  var peekEl = document.getElementById('hover-peek');
+  var hasFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (peekEl && hasFinePointer) {
+    var peekTargets = document.querySelectorAll('.work-card, .service-item');
+    peekTargets.forEach(function (card) {
+      card.addEventListener('mouseenter', function () {
+        var numEl = card.querySelector('.work-card-num, .service-num');
+        var titleEl = card.querySelector('.work-card-title, .service-title');
+        var label = (numEl ? numEl.textContent.trim() + ' — ' : '') + (titleEl ? titleEl.textContent.trim() : 'Inspect');
+        peekEl.textContent = label + ' ↗';
+        peekEl.setAttribute('data-open', 'true');
+      });
+      card.addEventListener('mouseleave', function () {
+        peekEl.setAttribute('data-open', 'false');
+      });
+    });
+
+    window.addEventListener('mousemove', function (e) {
+      peekEl.style.setProperty('--mx', e.clientX + 'px');
+      peekEl.style.setProperty('--my', e.clientY + 'px');
+    }, { passive: true });
+  }
+}());
+
+/* ── Featured Systems Editorial Split Showcase ───────────────────────────── */
+(function initWorkShowcase() {
+  var cards = Array.from(document.querySelectorAll('.work-card[data-work-index]'));
+  var panels = Array.from(document.querySelectorAll('.work-stage-panel[data-stage-panel]'));
+  var dots = Array.from(document.querySelectorAll('.work-stage-dot[data-stage-dot]'));
+  var labelEl = document.getElementById('work-stage-label');
+  if (!cards.length || !panels.length) return;
+
+  function activate(idx) {
+    cards.forEach(function (c) {
+      c.classList.toggle('is-active', c.getAttribute('data-work-index') === idx);
+    });
+    panels.forEach(function (p) {
+      p.classList.toggle('is-active', p.getAttribute('data-stage-panel') === idx);
+    });
+    dots.forEach(function (d) {
+      d.classList.toggle('is-active', d.getAttribute('data-stage-dot') === idx);
+    });
+    var activeCard = cards.find(function (c) {
+      return c.getAttribute('data-work-index') === idx;
+    });
+    if (labelEl && activeCard) {
+      var num = activeCard.querySelector('.work-card-num');
+      var title = activeCard.querySelector('.work-card-title');
+      if (num && title) {
+        labelEl.textContent = num.textContent.trim() + ' — ' + title.textContent.trim();
+      }
+    }
+  }
+
+  window.activateWorkSlide = activate;
+
+  dots.forEach(function (dot) {
+    dot.addEventListener('click', function () {
+      activate(dot.getAttribute('data-stage-dot'));
+    });
+  });
+
+  cards.forEach(function (card) {
+    var idx = card.getAttribute('data-work-index');
+    card.addEventListener('mouseenter', function () { activate(idx); });
+    card.addEventListener('focusin', function () { activate(idx); });
+    card.addEventListener('click', function (e) {
+      if (!e.target.closest('a')) activate(idx);
+    });
+  });
+}());
+
+/* ── Team Collective Roster Spotlight ────────────────────────────────────── */
+(function initTeamRoster() {
+  var cards = Array.from(document.querySelectorAll('.team-card[data-team-index]'));
+  var numEl = document.getElementById('team-spotlight-num');
+  var roleEl = document.getElementById('team-spotlight-role');
+  var nameEl = document.getElementById('team-spotlight-name');
+  var descEl = document.getElementById('team-spotlight-desc');
+  var avatarEl = document.getElementById('team-spotlight-avatar');
+  if (!cards.length) return;
+
+  var avatarClasses = ['avatar-thanvi', 'avatar-azan', 'avatar-viren'];
+  var initials = ['T', 'A', 'V'];
+
+  function activateMember(idx) {
+    var i = parseInt(idx, 10) || 0;
+    cards.forEach(function (c) {
+      c.classList.toggle('is-active', c.getAttribute('data-team-index') === idx);
+    });
+    var active = cards[i];
+    if (!active) return;
+
+    if (numEl) numEl.textContent = '0' + (i + 1) + ' / 03';
+    if (roleEl) roleEl.textContent = (active.querySelector('.team-role') || {}).textContent || '';
+    if (nameEl) nameEl.textContent = (active.querySelector('.team-name') || {}).textContent || '';
+    if (descEl) descEl.textContent = (active.querySelector('.team-desc') || {}).textContent.trim() || '';
+    if (avatarEl) {
+      avatarEl.className = 'team-avatar ' + (avatarClasses[i] || 'avatar-thanvi');
+      avatarEl.textContent = initials[i] || 'T';
+    }
+  }
+
+  cards.forEach(function (card) {
+    var idx = card.getAttribute('data-team-index');
+    card.addEventListener('mouseenter', function () { activateMember(idx); });
+    card.addEventListener('focusin', function () { activateMember(idx); });
+    card.addEventListener('click', function () { activateMember(idx); });
+  });
+}());
+
 /* ── Mobile menu ─────────────────────────────────────────────────────────── */
 (function initMobileMenu() {
   var burger = document.getElementById('burger');
@@ -314,6 +692,18 @@ if (prefersReducedMotion) {
 
   document.body.classList.add('intro-active');
   var dismissed = false;
+  var counterEl = document.getElementById('intro-counter');
+  var startTime = performance.now();
+
+  function tickCounter(now) {
+    if (dismissed || !counterEl) return;
+    var pct = Math.min(100, Math.round(((now - startTime) / 1650) * 100));
+    counterEl.textContent = (pct < 10 ? '0' : '') + pct + '%';
+    if (pct < 100) {
+      requestAnimationFrame(tickCounter);
+    }
+  }
+  if (counterEl) requestAnimationFrame(tickCounter);
 
   function dismissIntro() {
     if (dismissed) return;
@@ -403,129 +793,6 @@ if (prefersReducedMotion) {
       }
     });
   });
-}());
-
-/* ── Slower, Luxurious Smooth Scroll Architecture ────────────────────────── */
-(function initSlowerScroll() {
-  if (prefersReducedMotion) return;
-
-  // 1. Deliberate, graceful smooth scrolling for all anchor links (1000ms duration)
-  function smoothScrollTo(targetY, duration) {
-    var startY = window.pageYOffset || document.documentElement.scrollTop;
-    var distance = targetY - startY;
-    var startTime = null;
-
-    function easeInOutCubic(t) {
-      return t < 0.5
-        ? 4 * t * t * t
-        : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    }
-
-    function step(timestamp) {
-      if (!startTime) startTime = timestamp;
-      var elapsed = timestamp - startTime;
-      var progress = Math.min(elapsed / duration, 1);
-      var ease = easeInOutCubic(progress);
-
-      window.scrollTo(0, startY + distance * ease);
-
-      if (progress < 1) {
-        window.requestAnimationFrame(step);
-      }
-    }
-
-    window.requestAnimationFrame(step);
-  }
-
-  // Intercept in-page anchor links for slower, elegant scroll pacing
-  document.addEventListener('click', function (e) {
-    var link = e.target.closest('a[href^="#"]');
-    if (!link) return;
-
-    var hash = link.getAttribute('href');
-    if (hash === '#' || hash === '') return;
-
-    var targetEl = document.querySelector(hash);
-    if (!targetEl) return;
-
-    e.preventDefault();
-    var navHeight = 72;
-    var targetPosition = targetEl.getBoundingClientRect().top + window.pageYOffset - navHeight;
-    if (targetPosition < 0) targetPosition = 0;
-
-    // Slower, weighted duration (950ms - 1200ms based on distance)
-    var dist = Math.abs(targetPosition - (window.pageYOffset || 0));
-    var duration = Math.min(Math.max(dist * 0.45, 900), 1300);
-
-    smoothScrollTo(targetPosition, duration);
-
-    // Update history URL without jump
-    if (history.pushState) {
-      history.pushState(null, null, hash);
-    }
-  });
-
-  // 2. Silky, Weighted Desktop Wheel Dampener (Slower Page Scroll Velocity)
-  // Only applies on non-touch devices to ensure native touch feel on smartphones
-  var isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-  if (isTouchDevice) return;
-
-  var currentY = window.pageYOffset || 0;
-  var targetY = currentY;
-  var isAnimating = false;
-  var maxScroll = 0;
-
-  function updateMaxScroll() {
-    maxScroll = Math.max(
-      document.body.scrollHeight,
-      document.documentElement.scrollHeight
-    ) - window.innerHeight;
-  }
-
-  updateMaxScroll();
-  window.addEventListener('resize', updateMaxScroll, { passive: true });
-
-  window.addEventListener('wheel', function (e) {
-    // If user is inside a scrollable child element, do not intercept
-    var scrollableChild = e.target.closest('.favour-tabs-nav, textarea, [data-scrollable]');
-    if (scrollableChild) return;
-
-    e.preventDefault();
-    updateMaxScroll();
-
-    // Scale delta down by 0.58 so scrolling feels weighted and deliberate, not rushed
-    var delta = e.deltaY * 0.58;
-    targetY = Math.max(0, Math.min(targetY + delta, maxScroll));
-
-    if (!isAnimating) {
-      isAnimating = true;
-      currentY = window.pageYOffset || 0;
-      window.requestAnimationFrame(lerpScroll);
-    }
-  }, { passive: false });
-
-  function lerpScroll() {
-    var diff = targetY - currentY;
-    // Silky smooth dampening factor
-    currentY += diff * 0.082;
-    window.scrollTo(0, Math.round(currentY));
-
-    if (Math.abs(diff) > 0.6) {
-      window.requestAnimationFrame(lerpScroll);
-    } else {
-      window.scrollTo(0, Math.round(targetY));
-      currentY = targetY;
-      isAnimating = false;
-    }
-  }
-
-  // Keep target in sync if user drags scrollbar directly
-  window.addEventListener('scroll', function () {
-    if (!isAnimating) {
-      currentY = window.pageYOffset || 0;
-      targetY = currentY;
-    }
-  }, { passive: true });
 }());
 
 /* ── Official Studio Stamp (Integrated at Page End) ──────────────────────── */
