@@ -1169,12 +1169,163 @@ html[data-theme="dark"] .m-check-btn[aria-pressed="true"] .m-check-num {
   background: var(--dm-mint);
   color: var(--dm-abyss);
 }
+#m-copy-email,
+html[data-theme="dark"] #m-copy-email {
+  background: transparent;
+  color: #fcfbfa;
+  border: 1px solid rgba(252, 251, 250, 0.45);
+}
 #m-copy-email:hover,
 #m-copy-email:focus-visible,
-#m-copy-email:active {
+#m-copy-email:active,
+html[data-theme="dark"] #m-copy-email:hover,
+html[data-theme="dark"] #m-copy-email:focus-visible,
+html[data-theme="dark"] #m-copy-email:active {
   background: #fcfbfa;
   color: #141210;
   border-color: #fcfbfa;
+}
+
+/* ── Mobile Flashy Overhaul (Shockwaves, Sheen & Luminous Active Cards) ── */
+.m-tap-shockwave {
+  position: fixed;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  border: 2px solid #ce8b45;
+  pointer-events: none;
+  z-index: 9998;
+  animation: mTapWave 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes mTapWave {
+  0% { transform: scale(0.3); opacity: 0.95; }
+  100% { transform: scale(3); opacity: 0; }
+}
+@keyframes mSheenSweep {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.m-hero-h1 .alt {
+  background: linear-gradient(90deg, #656d4a, #ce8b45, #656d4a);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: mSheenSweep 4.5s ease infinite;
+}
+html[data-theme="dark"] .m-hero-h1 .alt {
+  background: linear-gradient(90deg, #ce8b45, #f7f1ea, #ce8b45);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.m-hero-bg-num { color: rgba(88, 47, 14, 0.085); }
+html[data-theme="dark"] .m-hero-bg-num { color: rgba(206, 139, 69, 0.12); }
+.m-cta-bg { color: rgba(252, 251, 250, 0.07); }
+html[data-theme="dark"] .m-cta-bg { color: rgba(206, 139, 69, 0.11); }
+
+@media (prefers-reduced-motion: reduce) {
+  .m-tap-shockwave,
+  .m-hero-h1 .alt {
+    animation: none !important;
+  }
+}
+
+/* ── Mobile Extra Scroll + Continuous Animations ── */
+.m-hero,
+#contact {
+  position: relative;
+}
+.m-ambient-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.m-hero > *:not(.m-ambient-canvas):not(.m-hero-bg-num),
+#contact > *:not(.m-ambient-canvas):not(.m-cta-bg) {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes m-orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes m-dot-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.45); opacity: 0.45; }
+}
+@keyframes m-dash-flow {
+  from { stroke-dashoffset: 48; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes m-tab-in {
+  from { opacity: 0.4; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.m-hero-stamp svg {
+  animation: m-orbit-spin 22s linear infinite;
+}
+.m-cta-status-dot,
+.m-card-num::before {
+  animation: m-dot-pulse 2s ease-in-out infinite;
+}
+.m-hero-bg-num {
+  transform: translate3d(calc(var(--hero-p, 0) * -28px), calc(var(--hero-p, 0) * 32px), 0)
+             scale(calc(1 + var(--hero-p, 0) * 0.25))
+             rotate(calc(var(--hero-p, 0) * -8deg));
+}
+.m-hero-h1 {
+  transform: translate3d(0, calc(var(--hero-p, 0) * -18px), 0);
+}
+.m-hero-lead {
+  transform: translate3d(calc(var(--hero-p, 0) * -14px), calc(var(--hero-p, 0) * -10px), 0);
+}
+.m-cta-bg {
+  transform: translate3d(calc((var(--p, 0.5) - 0.5) * 48px), 0, 0)
+             scale(calc(0.84 + var(--p, 0.5) * 0.36))
+             rotate(calc((var(--p, 0.5) - 0.5) * 10deg));
+}
+.m-avatar {
+  position: relative;
+}
+.m-avatar::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px dashed rgba(157, 176, 121, 0.45);
+  animation: m-orbit-spin 16s linear infinite;
+  pointer-events: none;
+}
+html[data-theme="dark"] .m-avatar::after {
+  border-color: rgba(206, 139, 69, 0.48);
+}
+
+.m-btn:active,
+.m-tab-btn:active,
+.m-type-pill:active,
+.m-check-btn:active {
+  transform: scale(0.97);
+  transition: transform 0.12s ease;
+}
+
+.m-tab-panel {
+  animation: m-tab-in 0.28s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-hero-stamp svg,
+  .m-cta-status-dot,
+  .m-avatar::after {
+    animation: none !important;
+  }
 }
 html[data-theme="dark"] [data-scrub-words] [data-w] { color: rgba(244, 248, 245, 0.6); }
 html[data-theme="dark"] [data-scrub-words] [data-w][data-on="true"] { color: #f7f1ea; }

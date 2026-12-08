@@ -283,3 +283,127 @@
     });
   });
 }());
+
+/* ── Mobile 60fps Ambient Canvases (Hero Reticles & Contact Constellation) ── */
+(function initMobileAmbientCanvases() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  function setupCanvas(id, hostEl, mode) {
+    var canvas = document.getElementById(id);
+    if (!canvas || !hostEl) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    var w = 0, h = 0, active = false, rafId = null;
+    var pts = [];
+    for (var i = 0; i < (mode === 'hero' ? 14 : 18); i++) {
+      pts.push({
+        x: Math.random(), y: Math.random(),
+        vx: (Math.random() - 0.5) * 0.0006,
+        vy: (Math.random() - 0.5) * 0.0006,
+        r: mode === 'hero' ? (10 + (i % 3) * 6) : (1.5 + (i % 3) * 0.6)
+      });
+    }
+    function resize() {
+      var rect = hostEl.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = Math.max(280, rect.width);
+      h = Math.max(240, rect.height);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function step(now) {
+      if (!active) { rafId = null; return; }
+      ctx.clearRect(0, 0, w, h);
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      var t = (now || 0) * 0.001;
+      var lineCol = isDark ? 'rgba(206, 139, 69, 0.24)' : 'rgba(101, 109, 74, 0.22)';
+      var dotCol = isDark ? 'rgba(206, 139, 69, 0.45)' : 'rgba(212, 149, 91, 0.42)';
+
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0.05 || p.x > 0.95) p.vx *= -1;
+        if (p.y < 0.05 || p.y > 0.95) p.vy *= -1;
+        var px = p.x * w, py = p.y * h;
+        if (mode === 'hero') {
+          ctx.strokeStyle = dotCol;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(px, py, p.r, t * (i % 2 ? 0.5 : -0.5), t * (i % 2 ? 0.5 : -0.5) + Math.PI * 1.2);
+          ctx.stroke();
+        } else {
+          for (var j = i + 1; j < pts.length; j++) {
+            var q = pts[j];
+            var dist = Math.hypot((p.x - q.x) * w, (p.y - q.y) * h);
+            if (dist < 120) {
+              ctx.strokeStyle = lineCol;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(px, py);
+              ctx.lineTo(q.x * w, q.y * h);
+              ctx.stroke();
+            }
+          }
+          ctx.fillStyle = dotCol;
+          ctx.beginPath();
+          ctx.arc(px, py, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      rafId = requestAnimationFrame(step);
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          active = e.isIntersecting;
+          if (active && !rafId) { resize(); rafId = requestAnimationFrame(step); }
+        });
+      }, { threshold: 0.02 }).observe(hostEl);
+    } else {
+      active = true; resize(); rafId = requestAnimationFrame(step);
+    }
+    window.addEventListener('resize', function () { if (active) resize(); }, { passive: true });
+  }
+
+  setupCanvas('m-hero-canvas', document.querySelector('.m-hero'), 'hero');
+  setupCanvas('m-cta-canvas', document.getElementById('contact'), 'cta');
+}());
+
+/* ── Mobile Tap Shockwaves & Tactile Web Audio Micro-Ticks ────────────────── */
+(function initMobileFlashyFX() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var audioCtx = null;
+  function playTick(isCta) {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      var now = audioCtx.currentTime;
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = isCta ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(isCta ? 540 : 680, now);
+      osc.frequency.exponentialRampToValueAtTime(isCta ? 810 : 320, now + 0.045);
+      gain.gain.setValueAtTime(0.035, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.065);
+    } catch (e) {}
+  }
+
+  document.addEventListener('pointerdown', function (e) {
+    var wave = document.createElement('span');
+    wave.className = 'm-tap-shockwave';
+    wave.style.left = e.clientX + 'px';
+    wave.style.top = e.clientY + 'px';
+    document.body.appendChild(wave);
+    setTimeout(function () { if (wave.parentNode) wave.parentNode.removeChild(wave); }, 480);
+
+    var target = e.target && e.target.closest('button, a, [role="tab"]');
+    if (target) playTick(target.classList.contains('m-btn'));
+  });
+}());

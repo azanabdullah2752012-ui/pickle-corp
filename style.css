@@ -4777,6 +4777,164 @@ html[data-theme="dark"] .hero-scroll-cue-label {
   }
 }
 
+/* ── 30: FLASHY STUDIO OVERHAUL (Reticle, Shockwaves, Bold Watermarks & Glows) ── */
+@media (hover: hover) and (pointer: fine) {
+  .cursor-reticle {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 28px;
+    height: 28px;
+    margin: -14px 0 0 -14px;
+    border: 1.5px solid rgba(206, 139, 69, 0.72);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+    transition: width 0.2s var(--v-ease), height 0.2s var(--v-ease), margin 0.2s var(--v-ease), border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+    will-change: transform;
+  }
+  .cursor-reticle.is-visible {
+    opacity: 1;
+  }
+  .cursor-reticle.is-hovering {
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+    border-color: #ce8b45;
+    background: rgba(206, 139, 69, 0.1);
+  }
+  .cursor-reticle.is-clicking {
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border-color: #fcfbfa;
+  }
+}
+
+.click-shockwave {
+  position: fixed;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  border: 2px solid #ce8b45;
+  pointer-events: none;
+  z-index: 9998;
+  animation: clickShockwave 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes clickShockwave {
+  0% { transform: scale(0.3); opacity: 0.95; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+
+/* Bold Watermarks */
+.hero-bg-num {
+  color: rgba(88, 47, 14, 0.085);
+}
+html[data-theme="dark"] .hero-bg-num {
+  color: rgba(206, 139, 69, 0.11);
+}
+.work-bg-num {
+  color: rgba(252, 251, 250, 0.07);
+}
+html[data-theme="dark"] .work-bg-num {
+  color: rgba(206, 139, 69, 0.11);
+}
+.cta-bg-text {
+  color: rgba(252, 251, 250, 0.07);
+}
+html[data-theme="dark"] .cta-bg-text {
+  color: rgba(206, 139, 69, 0.1);
+}
+
+/* Luminous Active Card Highlights */
+.work-deck-card.is-active,
+.craft-card.is-active,
+.favour-step[data-favour-on="true"],
+.approach-step[data-step-on="true"],
+.service-item[data-service-on="true"] {
+  box-shadow: 0 22px 54px -20px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(206, 139, 69, 0.28);
+}
+
+/* Kinetic Golden Sheen on Hero "better" & CTA Emphasis */
+@keyframes textSheenSweep {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+html[data-motion="on"] .hero-headline .word-alt {
+  background: linear-gradient(90deg, #656d4a, #ce8b45, #656d4a);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: textSheenSweep 5s ease infinite;
+}
+html[data-theme="dark"][data-motion="on"] .hero-headline .word-alt {
+  background: linear-gradient(90deg, #ce8b45, #f7f1ea, #ce8b45);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .click-shockwave,
+  .hero-headline .word-alt {
+    animation: none !important;
+  }
+  .cursor-reticle {
+    display: none !important;
+  }
+}
+
+/* ── 29: EXTRA DESKTOP AMBIENT & INTERACTIVE MICRO-ANIMATIONS ── */
+@keyframes dotPulseLive {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.45); opacity: 0.45; }
+}
+@keyframes tabPanelEnter {
+  from { opacity: 0.35; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+html[data-motion="on"] .work-card-status-dot,
+html[data-motion="on"] .services-active-dot {
+  animation: dotPulseLive 2.2s ease-in-out infinite;
+}
+html[data-motion="on"] .favour-tab-panel.active {
+  animation: tabPanelEnter 0.28s var(--v-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary,
+  .btn-cream {
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::after,
+  .btn-cream::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.22) 50%, transparent 75%);
+    transform: translateX(-120%);
+    transition: transform 0.55s var(--v-ease);
+    pointer-events: none;
+  }
+  .btn-primary:hover::after,
+  .btn-cream:hover::after {
+    transform: translateX(120%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-card-status-dot,
+  .services-active-dot {
+    animation: none !important;
+  }
+}
+
 /* ── 28: PINNED STICKY TRACK FOR #favour (1:1 Scroll Sync) ── */
 .favour[data-p="track"] {
   overflow-x: clip;

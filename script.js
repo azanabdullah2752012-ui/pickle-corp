@@ -1139,7 +1139,7 @@ window.addEventListener('beforeprint', function () {
   if (!ctx) return;
 
   var nodes = [];
-  var count = 20;
+  var count = 28;
   var w = 0;
   var h = 0;
   var active = false;
@@ -1193,7 +1193,7 @@ window.addEventListener('beforeprint', function () {
         var b = nodes[j];
         var dist = Math.hypot(a.x - b.x, a.y - b.y);
         if (dist < 170) {
-          var alpha = (1 - dist / 170) * 0.26;
+          var alpha = (1 - dist / 170) * 0.34;
           ctx.strokeStyle = 'rgba(' + lineRgb + ', ' + alpha.toFixed(3) + ')';
           ctx.lineWidth = 1;
           ctx.beginPath();
@@ -1244,6 +1244,82 @@ window.addEventListener('beforeprint', function () {
   }, { passive: true });
 }());
 
+/* ── Flashy Studio FX: Precision Reticle, Click Shockwaves & Tactile Synth ── */
+(function initFlashyStudioFX() {
+  if (prefersReducedMotion) return;
+
+  // 1. Gesture-unlocked Web Audio micro-ticks
+  var audioCtx = null;
+  function playUiTick(kind) {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      var now = audioCtx.currentTime;
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = kind === 'chime' ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(kind === 'chime' ? 540 : 680, now);
+      osc.frequency.exponentialRampToValueAtTime(kind === 'chime' ? 810 : 320, now + 0.045);
+      gain.gain.setValueAtTime(0.035, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.065);
+    } catch (e) {}
+  }
+
+  // 2. Click Shockwave Rings
+  document.addEventListener('pointerdown', function (e) {
+    var wave = document.createElement('span');
+    wave.className = 'click-shockwave';
+    wave.style.left = e.clientX + 'px';
+    wave.style.top = e.clientY + 'px';
+    document.body.appendChild(wave);
+    setTimeout(function () {
+      if (wave.parentNode) wave.parentNode.removeChild(wave);
+    }, 520);
+
+    var interactive = e.target && e.target.closest('button, a, [role="tab"], [data-work-index], [data-team-index]');
+    if (interactive) {
+      var isCta = interactive.classList.contains('btn') || interactive.classList.contains('nav-cta');
+      playUiTick(isCta ? 'chime' : 'tick');
+    }
+  });
+
+  // 3. Desktop Precision Cursor Reticle
+  var reticle = document.getElementById('cursor-reticle');
+  if (!reticle || !window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  var rx = -100, ry = -100, tx = -100, ty = -100;
+  var reticleRaf = null;
+  function moveReticle() {
+    rx += (tx - rx) * 0.22;
+    ry += (ty - ry) * 0.22;
+    reticle.style.transform = 'translate3d(' + rx.toFixed(1) + 'px, ' + ry.toFixed(1) + 'px, 0)';
+    if (Math.abs(tx - rx) > 0.2 || Math.abs(ty - ry) > 0.2) {
+      reticleRaf = window.requestAnimationFrame(moveReticle);
+    } else {
+      reticleRaf = null;
+    }
+  }
+
+  window.addEventListener('mousemove', function (e) {
+    tx = e.clientX;
+    ty = e.clientY;
+    reticle.classList.add('is-visible');
+    var hoverEl = e.target && e.target.closest('a, button, [role="tab"], .work-deck-card, .team-card');
+    reticle.classList.toggle('is-hovering', !!hoverEl);
+    if (!reticleRaf) reticleRaf = window.requestAnimationFrame(moveReticle);
+  }, { passive: true });
+
+  window.addEventListener('mousedown', function () { reticle.classList.add('is-clicking'); });
+  window.addEventListener('mouseup', function () { reticle.classList.remove('is-clicking'); });
+  document.addEventListener('mouseleave', function () { reticle.classList.remove('is-visible'); });
+}());
+
 /* ── Hero Ambient Architectural Coordinate Canvas ────────────────────────── */
 (function initHeroAmbientCanvas() {
   var canvas = document.getElementById('hero-ambient-canvas');
@@ -1257,11 +1333,12 @@ window.addEventListener('beforeprint', function () {
   var active = false;
   var rafId = null;
   var pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
+  var heroNodes = [];
   var marks = [
-    { rx: 0.14, ry: 0.24, r: 16, speed: 0.4 },
-    { rx: 0.84, ry: 0.22, r: 22, speed: -0.35 },
-    { rx: 0.78, ry: 0.72, r: 14, speed: 0.5 },
-    { rx: 0.22, ry: 0.76, r: 18, speed: -0.45 }
+    { rx: 0.14, ry: 0.24, r: 18, speed: 0.55 },
+    { rx: 0.84, ry: 0.22, r: 26, speed: -0.45 },
+    { rx: 0.78, ry: 0.72, r: 16, speed: 0.65 },
+    { rx: 0.22, ry: 0.76, r: 22, speed: -0.55 }
   ];
 
   function resize() {
@@ -1274,18 +1351,67 @@ window.addEventListener('beforeprint', function () {
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!heroNodes.length) {
+      for (var n = 0; n < 26; n++) {
+        heroNodes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.52,
+          vy: (Math.random() - 0.5) * 0.52,
+          r: 1.6 + Math.random() * 1.8
+        });
+      }
+    }
   }
 
   function step(now) {
     if (!active) { rafId = null; return; }
-    pointer.x += (pointer.tx - pointer.x) * 0.08;
-    pointer.y += (pointer.ty - pointer.y) * 0.08;
+    pointer.x += (pointer.tx - pointer.x) * 0.1;
+    pointer.y += (pointer.ty - pointer.y) * 0.1;
     var p = parseFloat(hero.style.getPropertyValue('--p') || '0') || 0;
     var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    var lineColor = isDark ? 'rgba(139, 187, 146, 0.11)' : 'rgba(101, 109, 74, 0.11)';
-    var accentColor = isDark ? 'rgba(212, 149, 91, 0.22)' : 'rgba(88, 47, 14, 0.14)';
+    var lineColor = isDark ? 'rgba(206, 139, 69, 0.22)' : 'rgba(101, 109, 74, 0.2)';
+    var accentColor = isDark ? 'rgba(206, 139, 69, 0.42)' : 'rgba(142, 95, 41, 0.34)';
+    var px = pointer.x * w;
+    var py = pointer.y * h;
 
     ctx.clearRect(0, 0, w, h);
+
+    // Interactive particle vector constellation
+    for (var hi = 0; hi < heroNodes.length; hi++) {
+      var a = heroNodes[hi];
+      a.x += a.vx * (1 + p * 1.4);
+      a.y += a.vy * (1 + p * 1.4);
+      if (a.x < 0 || a.x > w) a.vx *= -1;
+      if (a.y < 0 || a.y > h) a.vy *= -1;
+
+      var pdx = px - a.x;
+      var pdy = py - a.y;
+      var pdist = Math.hypot(pdx, pdy);
+      if (pdist > 0 && pdist < 180) {
+        a.x -= (pdx / pdist) * 0.55;
+        a.y -= (pdy / pdist) * 0.55;
+      }
+
+      for (var hj = hi + 1; hj < heroNodes.length; hj++) {
+        var b = heroNodes[hj];
+        var dist = Math.hypot(a.x - b.x, a.y - b.y);
+        if (dist < 175) {
+          var alpha = (1 - dist / 175) * 0.24;
+          ctx.strokeStyle = isDark ? 'rgba(206, 139, 69, ' + alpha.toFixed(3) + ')' : 'rgba(101, 109, 74, ' + alpha.toFixed(3) + ')';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+
+      ctx.fillStyle = accentColor;
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
 
     // Parallaxed crosshair guide lines
     var gx = w * (0.28 + (pointer.x - 0.5) * 0.04 + p * 0.08);
@@ -1350,6 +1476,82 @@ window.addEventListener('beforeprint', function () {
   window.addEventListener('resize', function () {
     if (active) resize();
   }, { passive: true });
+}());
+
+/* ── Flashy Studio FX: Precision Reticle, Click Shockwaves & Tactile Synth ── */
+(function initFlashyStudioFX() {
+  if (prefersReducedMotion) return;
+
+  // 1. Gesture-unlocked Web Audio micro-ticks
+  var audioCtx = null;
+  function playUiTick(kind) {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      var now = audioCtx.currentTime;
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = kind === 'chime' ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(kind === 'chime' ? 540 : 680, now);
+      osc.frequency.exponentialRampToValueAtTime(kind === 'chime' ? 810 : 320, now + 0.045);
+      gain.gain.setValueAtTime(0.035, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.065);
+    } catch (e) {}
+  }
+
+  // 2. Click Shockwave Rings
+  document.addEventListener('pointerdown', function (e) {
+    var wave = document.createElement('span');
+    wave.className = 'click-shockwave';
+    wave.style.left = e.clientX + 'px';
+    wave.style.top = e.clientY + 'px';
+    document.body.appendChild(wave);
+    setTimeout(function () {
+      if (wave.parentNode) wave.parentNode.removeChild(wave);
+    }, 520);
+
+    var interactive = e.target && e.target.closest('button, a, [role="tab"], [data-work-index], [data-team-index]');
+    if (interactive) {
+      var isCta = interactive.classList.contains('btn') || interactive.classList.contains('nav-cta');
+      playUiTick(isCta ? 'chime' : 'tick');
+    }
+  });
+
+  // 3. Desktop Precision Cursor Reticle
+  var reticle = document.getElementById('cursor-reticle');
+  if (!reticle || !window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  var rx = -100, ry = -100, tx = -100, ty = -100;
+  var reticleRaf = null;
+  function moveReticle() {
+    rx += (tx - rx) * 0.22;
+    ry += (ty - ry) * 0.22;
+    reticle.style.transform = 'translate3d(' + rx.toFixed(1) + 'px, ' + ry.toFixed(1) + 'px, 0)';
+    if (Math.abs(tx - rx) > 0.2 || Math.abs(ty - ry) > 0.2) {
+      reticleRaf = window.requestAnimationFrame(moveReticle);
+    } else {
+      reticleRaf = null;
+    }
+  }
+
+  window.addEventListener('mousemove', function (e) {
+    tx = e.clientX;
+    ty = e.clientY;
+    reticle.classList.add('is-visible');
+    var hoverEl = e.target && e.target.closest('a, button, [role="tab"], .work-deck-card, .team-card');
+    reticle.classList.toggle('is-hovering', !!hoverEl);
+    if (!reticleRaf) reticleRaf = window.requestAnimationFrame(moveReticle);
+  }, { passive: true });
+
+  window.addEventListener('mousedown', function () { reticle.classList.add('is-clicking'); });
+  window.addEventListener('mouseup', function () { reticle.classList.remove('is-clicking'); });
+  document.addEventListener('mouseleave', function () { reticle.classList.remove('is-visible'); });
 }());
 
 /* ── Contact Launchpad Interactive Controls (Copy Email & Brief Checklist) ── */
