@@ -57,7 +57,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="style.css?v=36" />
+  <link rel="stylesheet" href="style.css?v=55" />
 </head>
 <body>
 
@@ -189,6 +189,7 @@
     <section class="hero" data-p="track" aria-label="Introduction">
       <div class="hero-stage">
       <div class="hero-kinetic-frame" aria-hidden="true"></div>
+      <canvas id="hero-ambient-canvas" class="hero-ambient-canvas" aria-hidden="true"></canvas>
 
       <!-- Large ghost background number -->
       <div class="hero-bg-num" aria-hidden="true">01</div>
@@ -251,6 +252,10 @@
         </div>
 
       </div>
+      <div class="hero-scroll-cue" aria-hidden="true">
+        <span class="hero-scroll-cue-label">Scroll to explore</span>
+        <span class="hero-scroll-cue-line"></span>
+      </div>
       </div>
     </section>
 
@@ -302,14 +307,29 @@
             <p class="services-left-desc reveal reveal-delay-2" data-scrub-words>
               We focus on what we do best rather than claiming to do everything. We build three core categories of digital craft with care.
             </p>
+            <div class="services-active-index" aria-live="polite">
+              <span class="services-active-dot" aria-hidden="true"></span>
+              <span class="services-active-num" id="services-active-num">001</span>
+              <span class="services-active-sep" aria-hidden="true">/</span>
+              <span class="services-active-name" id="services-active-name">Website Development</span>
+            </div>
           </div>
 
           <div class="services-grid" role="list">
 
-            <div class="service-item reveal" role="listitem">
+            <div class="service-item is-active reveal" data-service-idx="0" data-service-on="true" role="listitem">
               <span class="service-num type-mono">001</span>
               <div>
-                <h3 class="service-title">Website Development</h3>
+                <div class="service-head-row">
+                  <h3 class="service-title">Website Development</h3>
+                  <svg class="service-glyph service-glyph-1" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <rect x="4" y="6" width="28" height="24" rx="3" stroke="currentColor" stroke-width="1.5"/>
+                    <line x1="4" y1="13" x2="32" y2="13" stroke="currentColor" stroke-width="1.2" opacity="0.6"/>
+                    <rect class="sg-pane" x="8" y="17" width="10" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+                    <line x1="21" y1="18" x2="28" y2="18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                    <line x1="21" y1="23" x2="26" y2="23" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+                  </svg>
+                </div>
                 <p class="service-desc">
                   Full websites, from portfolio showcases to multi-page platforms. Fast, accessible, and handcrafted without page-builder shortcuts.
                 </p>
@@ -322,10 +342,17 @@
               </div>
             </div>
 
-            <div class="service-item reveal reveal-delay-1" role="listitem">
+            <div class="service-item reveal reveal-delay-1" data-service-idx="1" role="listitem">
               <span class="service-num type-mono">002</span>
               <div>
-                <h3 class="service-title">Landing Page Development</h3>
+                <div class="service-head-row">
+                  <h3 class="service-title">Landing Page Development</h3>
+                  <svg class="service-glyph service-glyph-2" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <circle class="sg-ring" cx="18" cy="18" r="12" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4"/>
+                    <circle cx="18" cy="18" r="6" stroke="currentColor" stroke-width="1.4"/>
+                    <circle cx="18" cy="18" r="2.2" fill="currentColor"/>
+                  </svg>
+                </div>
                 <p class="service-desc">
                   Single-purpose pages that convert. For startup pitches, robotics competitions, school clubs, crowdfunding, or any idea that needs a home on the internet.
                 </p>
@@ -337,10 +364,18 @@
               </div>
             </div>
 
-            <div class="service-item reveal reveal-delay-2" role="listitem">
+            <div class="service-item reveal reveal-delay-2" data-service-idx="2" role="listitem">
               <span class="service-num type-mono">003</span>
               <div>
-                <h3 class="service-title">Custom Digital Experiences</h3>
+                <div class="service-head-row">
+                  <h3 class="service-title">Custom Digital Experiences</h3>
+                  <svg class="service-glyph service-glyph-3" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <path class="sg-curve" d="M 6 26 Q 14 8 20 18 T 30 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="48"/>
+                    <circle cx="6" cy="26" r="2.5" fill="currentColor"/>
+                    <circle cx="20" cy="18" r="2.5" stroke="currentColor" stroke-width="1.5" fill="var(--bg-cream)"/>
+                    <circle cx="30" cy="10" r="2.5" fill="currentColor"/>
+                  </svg>
+                </div>
                 <p class="service-desc">
                   Interactive tools, creative experiments, and anything that doesn't fit a template. If the idea is interesting, we'll figure out how to build it.
                 </p>
@@ -360,16 +395,27 @@
     <!-- ══════════════════════════════════════════ 03B: KINETIC MANIFESTO ══ -->
     <section id="manifesto" class="manifesto" data-p="track" aria-label="Studio Manifesto">
       <div class="manifesto-stage">
+        <div class="manifesto-bg-ring" aria-hidden="true"></div>
         <div class="manifesto-track-top" aria-hidden="true">
           NO TEMPLATES • NO BORING SITES • JUST REAL BUILDS • NO TEMPLATES • NO BORING SITES •
         </div>
 
         <div class="manifesto-aperture">
           <div class="manifesto-aperture-inner">
-            <span class="eyebrow eyebrow-cream">How We Roll</span>
+            <div class="manifesto-card-top">
+              <span class="eyebrow eyebrow-cream">How We Roll</span>
+              <svg class="manifesto-emblem" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <path d="M14 5 L14 23 M5 14 L23 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                <circle cx="14" cy="14" r="3" fill="currentColor"/>
+              </svg>
+            </div>
             <p class="manifesto-statement" data-scrub-words>
               We build real websites, apps, and experiments from scratch—no boring templates, no fake fluff.
             </p>
+            <div class="manifesto-progress-track" aria-hidden="true">
+              <div class="manifesto-progress-fill"></div>
+            </div>
           </div>
         </div>
 
@@ -382,193 +428,205 @@
     <!-- ══════════════════════════════════════════════════ 04: WORK ══ -->
     <section id="work" class="work section-pad" data-p="track" aria-labelledby="work-heading">
       <div class="work-sticky">
-      <div class="container">
+        <div class="work-bg-num" id="work-bg-num" aria-hidden="true">01</div>
+        <div class="container">
 
-        <div class="work-header">
-          <div>
-            <div class="eyebrow eyebrow-cream reveal">Selected Builds</div>
-            <h2 class="type-h2 work-title reveal reveal-delay-1" id="work-heading">Featured Systems</h2>
-          </div>
-          <p class="reveal reveal-delay-2" data-scrub-words style="color: var(--c5-tan); font-size: 0.95rem; max-width: 440px; line-height: 1.6;">
-            Interactive software, client-side cryptography, and visual engines. Each build is deployed, tested under real constraints, and open to inspect.
-          </p>
-        </div>
+          <div class="work-header">
+            <div>
+              <div class="eyebrow eyebrow-cream reveal">Selected Builds</div>
+              <h2 class="type-h2 work-title reveal reveal-delay-1" id="work-heading">Featured Systems</h2>
+            </div>
 
-        <div class="work-showcase">
+            <div class="work-header-right">
+              <p class="reveal reveal-delay-2" data-scrub-words style="color: var(--c5-tan); font-size: 0.95rem; max-width: 440px; line-height: 1.6;">
+                Interactive software, client-side cryptography, and visual engines. Each build is deployed, tested under real constraints, and open to inspect.
+              </p>
 
-          <!-- Left Sticky Preview Stage -->
-          <div class="work-stage" data-p="view" aria-live="polite">
-            <div class="work-stage-frame">
-              <div class="work-stage-bar">
-                <span class="work-stage-label" id="work-stage-label">01 / 04 — Pickle Studio Canvas</span>
-                <div class="work-stage-dots" role="group" aria-label="Project slide selector">
-                  <button type="button" class="work-stage-dot is-active" data-stage-dot="0" aria-label="Show project 1"></button>
-                  <button type="button" class="work-stage-dot" data-stage-dot="1" aria-label="Show project 2"></button>
-                  <button type="button" class="work-stage-dot" data-stage-dot="2" aria-label="Show project 3"></button>
-                  <button type="button" class="work-stage-dot" data-stage-dot="3" aria-label="Show project 4"></button>
+              <div class="work-deck-controls" aria-label="Featured systems navigation">
+                <div class="work-deck-nav" role="tablist" aria-label="Jump to system">
+                  <button type="button" class="work-deck-btn is-active" data-work-jump="0" role="tab" aria-selected="true">01 Studio</button>
+                  <button type="button" class="work-deck-btn" data-work-jump="1" role="tab" aria-selected="false">02 SafeSpace</button>
+                  <button type="button" class="work-deck-btn" data-work-jump="2" role="tab" aria-selected="false">03 Nuvio</button>
+                  <button type="button" class="work-deck-btn" data-work-jump="3" role="tab" aria-selected="false">04 Foundu</button>
                 </div>
-                <span class="work-card-status">
-                  <span class="work-card-status-dot" aria-hidden="true"></span>
-                  Live
-                </span>
-              </div>
-
-              <div class="work-stage-viewport">
-                <!-- Panel 0: Pickle Studio -->
-                <div class="work-stage-panel is-active" data-stage-panel="0">
-                  <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <rect width="400" height="220" fill="#141210"/>
-                    <rect width="48" height="220" fill="#1e1b18"/>
-                    <rect x="8" y="12" width="32" height="32" rx="3" fill="#333d29"/>
-                    <rect x="8" y="52" width="32" height="32" rx="3" fill="transparent" stroke="#dcd6cc" stroke-width="1" opacity="0.6"/>
-                    <rect x="8" y="92" width="32" height="32" rx="3" fill="transparent" stroke="#dcd6cc" stroke-width="1" opacity="0.6"/>
-                    <rect x="8" y="132" width="32" height="32" rx="3" fill="transparent" stroke="#dcd6cc" stroke-width="1" opacity="0.6"/>
-                    <rect x="60" y="10" width="260" height="200" rx="2" fill="#1a1714" stroke="#2a2520" stroke-width="1"/>
-                    <pattern id="grid" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-                      <circle cx="1" cy="1" r="0.8" fill="#dcd6cc" opacity="0.25"/>
-                    </pattern>
-                    <rect x="60" y="10" width="260" height="200" fill="url(#grid)"/>
-                    <rect x="90" y="40" width="80" height="56" rx="3" fill="none" stroke="#d4955b" stroke-width="1.5"/>
-                    <circle cx="220" cy="80" r="38" fill="none" stroke="#9db079" stroke-width="1.5"/>
-                    <path d="M 130 140 L 230 170 L 280 140" fill="none" stroke="#dcd6cc" stroke-width="1.5" opacity="0.75"/>
-                    <rect x="87" y="37" width="6" height="6" fill="#fcfbfa"/>
-                    <rect x="167" y="37" width="6" height="6" fill="#fcfbfa"/>
-                    <rect x="87" y="93" width="6" height="6" fill="#fcfbfa"/>
-                    <rect x="167" y="93" width="6" height="6" fill="#fcfbfa"/>
-                    <rect x="90" y="30" width="52" height="11" rx="2" fill="#582f0e"/>
-                    <text x="94" y="39" font-family="monospace" font-size="7" fill="#fcfbfa" font-weight="600">Rectangle</text>
-                    <rect x="330" y="10" width="82" height="200" rx="2" fill="#1e1b18"/>
-                    <rect x="336" y="20" width="70" height="1" fill="#dcd6cc" opacity="0.2"/>
-                    <text x="336" y="34" font-family="'Plus Jakarta Sans', sans-serif" font-size="6.5" fill="#fcfbfa" font-weight="600">Properties</text>
-                    <text x="336" y="52" font-family="monospace" font-size="5.5" fill="#dcd6cc">W  80 · H  56</text>
-                    <text x="336" y="66" font-family="monospace" font-size="5.5" fill="#dcd6cc">X  30 · Y  30</text>
-                  </svg>
+                <div class="work-slideshow-rail" aria-hidden="true">
+                  <div class="work-slideshow-fill"></div>
                 </div>
-
-                <!-- Panel 1: SafeSpace -->
-                <div class="work-stage-panel" data-stage-panel="1">
-                  <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <rect width="400" height="220" fill="#141210"/>
-                    <rect x="162" y="60" width="76" height="60" rx="6" fill="none" stroke="#9db079" stroke-width="1.5"/>
-                    <path d="M 178 60 Q 178 36 200 36 Q 222 36 222 60" fill="none" stroke="#9db079" stroke-width="1.5"/>
-                    <circle cx="200" cy="85" r="6" fill="#9db079"/>
-                    <line x1="200" y1="91" x2="200" y2="104" stroke="#9db079" stroke-width="1.5"/>
-                    <rect x="60" y="145" width="280" height="10" rx="2" fill="#1e1b18"/>
-                    <text x="68" y="153.5" font-family="monospace" font-size="6.5" fill="#fcfbfa">0x7f4b82d9 · AES-256-GCM · Client-side only</text>
-                    <rect x="60" y="162" width="200" height="10" rx="2" fill="#1e1b18"/>
-                    <text x="68" y="170.5" font-family="monospace" font-size="6.5" fill="#dcd6cc">No IP logging · Zero tracking</text>
-                    <text x="200" y="30" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" fill="#fcfbfa" text-anchor="middle" font-weight="600">Encrypted report</text>
-                  </svg>
-                </div>
-
-                <!-- Panel 2: Nuvio -->
-                <div class="work-stage-panel" data-stage-panel="2">
-                  <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <rect width="400" height="220" fill="#141210"/>
-                    <rect x="60" y="20" width="130" height="180" rx="4" fill="#1e1b18" stroke="#2a2520" stroke-width="1"/>
-                    <rect x="60" y="20" width="130" height="36" rx="4" fill="#333d29"/>
-                    <text x="75" y="43" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" fill="#fcfbfa" font-weight="700">Nuvio</text>
-                    <text x="145" y="43" font-family="monospace" font-size="6" fill="#dcd6cc">Nov 06</text>
-                    <line x1="68" y1="68" x2="182" y2="68" stroke="#dcd6cc" stroke-width="0.5" opacity="0.3"/>
-                    <text x="68" y="82" font-family="'Plus Jakarta Sans', sans-serif" font-size="6.5" fill="#fcfbfa">Today's habits</text>
-                    <rect x="68" y="88" width="10" height="10" rx="2" fill="#9db079"/>
-                    <text x="82" y="97" font-family="monospace" font-size="6" fill="#dcd6cc">Morning pages</text>
-                    <rect x="68" y="104" width="10" height="10" rx="2" fill="#9db079"/>
-                    <text x="82" y="113" font-family="monospace" font-size="6" fill="#dcd6cc">Code 30 mins</text>
-                    <rect x="68" y="120" width="10" height="10" rx="2" fill="none" stroke="#dcd6cc" stroke-width="0.8" opacity="0.6"/>
-                    <text x="82" y="129" font-family="monospace" font-size="6" fill="#dcd6cc">Evening walk</text>
-                    <rect x="210" y="80" width="4" height="60" rx="2" fill="#d4955b" opacity="0.9"/>
-                    <rect x="222" y="60" width="4" height="100" rx="2" fill="#d4955b" opacity="0.75"/>
-                    <rect x="234" y="90" width="4" height="40" rx="2" fill="#d4955b" opacity="0.85"/>
-                    <rect x="246" y="50" width="4" height="120" rx="2" fill="#d4955b" opacity="0.7"/>
-                    <rect x="258" y="75" width="4" height="70" rx="2" fill="#d4955b" opacity="0.9"/>
-                    <rect x="270" y="95" width="4" height="30" rx="2" fill="#d4955b" opacity="0.6"/>
-                    <rect x="282" y="65" width="4" height="90" rx="2" fill="#d4955b" opacity="0.85"/>
-                    <text x="240" y="175" font-family="'Plus Jakarta Sans', sans-serif" font-size="6.5" fill="#fcfbfa" text-anchor="middle">3D ambient soundscape</text>
-                  </svg>
-                </div>
-
-                <!-- Panel 3: Foundu Math -->
-                <div class="work-stage-panel" data-stage-panel="3">
-                  <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <rect width="400" height="220" fill="#141210"/>
-                    <line x1="80" y1="180" x2="340" y2="180" stroke="#dcd6cc" stroke-width="1" opacity="0.4"/>
-                    <line x1="80" y1="30" x2="80" y2="180" stroke="#dcd6cc" stroke-width="1" opacity="0.4"/>
-                    <path d="M 100 165 Q 150 160 180 130 Q 210 100 240 80 Q 280 50 320 40" fill="none" stroke="#d4955b" stroke-width="2"/>
-                    <line x1="150" y1="168" x2="260" y2="68" stroke="#dcd6cc" stroke-width="1" stroke-dasharray="5 3" opacity="0.8"/>
-                    <circle cx="200" cy="115" r="5" fill="#fcfbfa" stroke="#d4955b" stroke-width="1.5"/>
-                    <text x="84" y="192" font-family="monospace" font-size="6" fill="#dcd6cc">0</text>
-                    <text x="204" y="109" font-family="monospace" font-size="6" fill="#fcfbfa" opacity="0.95">P</text>
-                    <text x="258" y="62" font-family="monospace" font-size="6" fill="#fcfbfa">tangent</text>
-                    <text x="296" y="38" font-family="monospace" font-size="6" fill="#d4955b">f(x)</text>
-                    <rect x="100" y="195" width="220" height="6" rx="3" fill="#2a2520"/>
-                    <rect x="100" y="195" width="130" height="6" rx="3" fill="#9db079"/>
-                    <circle cx="230" cy="198" r="6" fill="#fcfbfa"/>
-                  </svg>
-                </div>
-              </div>
-
-              <div class="work-slideshow-rail" aria-hidden="true">
-                <div class="work-slideshow-fill"></div>
               </div>
             </div>
           </div>
 
-          <!-- Right Editorial Project Index -->
-          <div class="work-index">
+          <div class="work-deck-viewport">
+            <div class="work-deck-track">
 
-            <article class="work-card is-active" data-p="view" data-work-index="0" tabindex="0">
-              <div class="work-card-top">
-                <span class="work-card-num">01 / 04</span>
-                <span class="work-card-stack">React 19 · Canvas 2D · WebGL</span>
-              </div>
-              <h3 class="work-card-title">Pickle Studio Canvas</h3>
-              <p class="work-card-desc">A 60fps vector layout and drawing engine built without external rendering libraries, powered by the raw Canvas 2D API, custom hit-testing, and a reactive state tree.</p>
-              <a href="https://azanabdullah2752012-ui.github.io/builder/" target="_blank" rel="noopener noreferrer" class="work-card-link">
-                Open project <span aria-hidden="true">↗</span>
-              </a>
-            </article>
+              <!-- 01: Pickle Studio Canvas -->
+              <article class="work-card work-deck-card is-active" data-work-index="0" tabindex="0">
+                <div class="work-card-media">
+                  <div class="work-card-bar">
+                    <span class="work-card-num">01 / 04</span>
+                    <span class="work-card-status"><span class="work-card-status-dot" aria-hidden="true"></span>Live</span>
+                  </div>
+                  <svg class="work-svg work-svg-studio" viewBox="0 0 480 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="480" height="230" fill="#11100e"/>
+                    <rect width="46" height="230" fill="#1a1815"/>
+                    <rect x="9" y="14" width="28" height="28" rx="4" fill="#333d29"/>
+                    <rect x="9" y="52" width="28" height="28" rx="4" fill="none" stroke="#dcd6cc" stroke-opacity="0.35"/>
+                    <rect x="9" y="90" width="28" height="28" rx="4" fill="none" stroke="#dcd6cc" stroke-opacity="0.35"/>
+                    <rect x="9" y="128" width="28" height="28" rx="4" fill="none" stroke="#dcd6cc" stroke-opacity="0.35"/>
+                    <pattern id="studio-grid-2" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+                      <circle cx="1" cy="1" r="0.85" fill="#dcd6cc" opacity="0.22"/>
+                    </pattern>
+                    <rect x="58" y="12" width="320" height="206" rx="4" fill="#161411" stroke="#2c2722"/>
+                    <rect x="58" y="12" width="320" height="206" fill="url(#studio-grid-2)"/>
+                    <g class="studio-anim-shape">
+                      <rect x="96" y="46" width="110" height="72" rx="4" fill="rgba(212,149,91,0.08)" stroke="#d4955b" stroke-width="1.8"/>
+                      <rect x="92" y="42" width="7" height="7" fill="#fcfbfa"/>
+                      <rect x="203" y="42" width="7" height="7" fill="#fcfbfa"/>
+                      <rect x="92" y="115" width="7" height="7" fill="#fcfbfa"/>
+                      <rect x="203" y="115" width="7" height="7" fill="#fcfbfa"/>
+                      <rect x="96" y="30" width="60" height="13" rx="2" fill="#582f0e"/>
+                      <text x="102" y="39.5" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.5" fill="#fcfbfa" font-weight="700">Vector Frame</text>
+                    </g>
+                    <circle class="studio-anim-orb" cx="282" cy="96" r="46" fill="rgba(157,176,121,0.07)" stroke="#9db079" stroke-width="1.8" stroke-dasharray="6 4"/>
+                    <path class="studio-anim-path" d="M 140 162 Q 220 198 334 150" fill="none" stroke="#dcd6cc" stroke-width="1.6" stroke-dasharray="220" stroke-linecap="round"/>
+                    <rect x="388" y="12" width="80" height="206" rx="4" fill="#1a1815" stroke="#2c2722"/>
+                    <text x="398" y="34" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" fill="#fcfbfa" font-weight="700">Inspector</text>
+                    <line x1="398" y1="44" x2="458" y2="44" stroke="#dcd6cc" stroke-opacity="0.16"/>
+                    <text x="398" y="62" font-family="'Plus Jakarta Sans', sans-serif" font-size="7" fill="#9db079" font-weight="600">FPS 60.0</text>
+                    <text x="398" y="80" font-family="'Plus Jakarta Sans', sans-serif" font-size="7" fill="#dcd6cc" opacity="0.8">W 110 · H 72</text>
+                    <text x="398" y="96" font-family="'Plus Jakarta Sans', sans-serif" font-size="7" fill="#dcd6cc" opacity="0.8">Nodes 14</text>
+                  </svg>
+                </div>
+                <div class="work-card-body">
+                  <div class="work-card-top">
+                    <span class="work-card-stack">React 19 · Canvas 2D · WebGL</span>
+                  </div>
+                  <h3 class="work-card-title">Pickle Studio Canvas</h3>
+                  <p class="work-card-desc">A 60fps vector layout and drawing engine built without external rendering libraries, powered by the raw Canvas 2D API, custom hit-testing, and a reactive state tree.</p>
+                  <a href="https://azanabdullah2752012-ui.github.io/builder/" target="_blank" rel="noopener noreferrer" class="work-card-link">
+                    Open project <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
 
-            <article class="work-card" data-p="view" data-work-index="1" tabindex="0">
-              <div class="work-card-top">
-                <span class="work-card-num">02 / 04</span>
-                <span class="work-card-stack">Web Crypto API · AES-256-GCM · Vanilla JS</span>
-              </div>
-              <h3 class="work-card-title">SafeSpace Portal</h3>
-              <p class="work-card-desc">Anonymous student reporting platform with client-side AES-256-GCM encryption where servers never receive unencrypted content. Built for a school addressing bullying.</p>
-              <a href="https://azanabdullah2752012-ui.github.io/anti-bullying/" target="_blank" rel="noopener noreferrer" class="work-card-link">
-                Open project <span aria-hidden="true">↗</span>
-              </a>
-            </article>
+              <!-- 02: SafeSpace Portal -->
+              <article class="work-card work-deck-card" data-work-index="1" tabindex="0">
+                <div class="work-card-media">
+                  <div class="work-card-bar">
+                    <span class="work-card-num">02 / 04</span>
+                    <span class="work-card-status"><span class="work-card-status-dot" aria-hidden="true"></span>Live</span>
+                  </div>
+                  <svg class="work-svg work-svg-safespace" viewBox="0 0 480 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="480" height="230" fill="#11100e"/>
+                    <circle class="safe-ring-outer" cx="240" cy="96" r="64" fill="none" stroke="#9db079" stroke-opacity="0.32" stroke-width="1.5" stroke-dasharray="10 8"/>
+                    <circle class="safe-ring-inner" cx="240" cy="96" r="48" fill="none" stroke="#d4955b" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 10"/>
+                    <rect x="206" y="76" width="68" height="54" rx="7" fill="#161411" stroke="#9db079" stroke-width="1.8"/>
+                    <path d="M 220 76 Q 220 52 240 52 Q 260 52 260 76" fill="none" stroke="#9db079" stroke-width="2"/>
+                    <circle class="safe-core" cx="240" cy="99" r="6.5" fill="#9db079"/>
+                    <line x1="240" y1="105" x2="240" y2="117" stroke="#9db079" stroke-width="2" stroke-linecap="round"/>
+                    <rect x="84" y="168" width="312" height="16" rx="3" fill="#1a1815" stroke="#2c2722"/>
+                    <text x="96" y="179" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" fill="#fcfbfa" font-weight="600">0x7f4b82d9 · AES-256-GCM · Client-side sealed</text>
+                    <rect x="128" y="192" width="224" height="14" rx="3" fill="#1a1815"/>
+                    <text x="240" y="201.5" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.5" fill="#9db079" text-anchor="middle" font-weight="600">Zero IP Logging · Zero Plaintext Storage</text>
+                  </svg>
+                </div>
+                <div class="work-card-body">
+                  <div class="work-card-top">
+                    <span class="work-card-stack">Web Crypto API · AES-256-GCM · Vanilla JS</span>
+                  </div>
+                  <h3 class="work-card-title">SafeSpace Portal</h3>
+                  <p class="work-card-desc">Anonymous student reporting platform with client-side AES-256-GCM encryption where servers never receive unencrypted content. Built for a school addressing bullying.</p>
+                  <a href="https://azanabdullah2752012-ui.github.io/anti-bullying/" target="_blank" rel="noopener noreferrer" class="work-card-link">
+                    Open project <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
 
-            <article class="work-card" data-p="view" data-work-index="2" tabindex="0">
-              <div class="work-card-top">
-                <span class="work-card-num">03 / 04</span>
-                <span class="work-card-stack">React 19 · Three.js · Web Audio</span>
-              </div>
-              <h3 class="work-card-title">Nuvio Journal &amp; OS</h3>
-              <p class="work-card-desc">A calm habit tracker with generative Three.js ambient soundscapes, offline persistence, and a minimal journaling interface designed for focus.</p>
-              <a href="https://azanabdullah2752012-ui.github.io/nuvio/" target="_blank" rel="noopener noreferrer" class="work-card-link">
-                Open project <span aria-hidden="true">↗</span>
-              </a>
-            </article>
+              <!-- 03: Nuvio Journal & OS -->
+              <article class="work-card work-deck-card" data-work-index="2" tabindex="0">
+                <div class="work-card-media">
+                  <div class="work-card-bar">
+                    <span class="work-card-num">03 / 04</span>
+                    <span class="work-card-status"><span class="work-card-status-dot" aria-hidden="true"></span>Live</span>
+                  </div>
+                  <svg class="work-svg work-svg-nuvio" viewBox="0 0 480 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="480" height="230" fill="#11100e"/>
+                    <rect x="44" y="22" width="170" height="186" rx="6" fill="#181613" stroke="#2c2722"/>
+                    <rect x="44" y="22" width="170" height="40" rx="6" fill="#333d29"/>
+                    <text x="60" y="47" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" fill="#fcfbfa" font-weight="800">Nuvio OS</text>
+                    <text x="164" y="46" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.5" fill="#dcd6cc" font-weight="600">Focus</text>
+                    <rect x="60" y="80" width="12" height="12" rx="3" fill="#9db079"/>
+                    <text x="80" y="90" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" fill="#fcfbfa">Morning pages</text>
+                    <rect x="60" y="104" width="12" height="12" rx="3" fill="#9db079"/>
+                    <text x="80" y="114" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" fill="#fcfbfa">Deep work 45m</text>
+                    <rect x="60" y="128" width="12" height="12" rx="3" fill="none" stroke="#dcd6cc" stroke-opacity="0.55"/>
+                    <text x="80" y="138" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" fill="#dcd6cc" opacity="0.8">Evening reflection</text>
+                    <rect x="60" y="158" width="138" height="28" rx="4" fill="#12110f" stroke="#2c2722"/>
+                    <text x="70" y="175" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.5" fill="#d4955b" font-weight="600">Offline IndexedDB Synced</text>
+                    <g class="nuvio-bars">
+                      <rect class="nuvio-bar nb-1" x="256" y="72" width="8" height="78" rx="4" fill="#d4955b"/>
+                      <rect class="nuvio-bar nb-2" x="276" y="50" width="8" height="122" rx="4" fill="#9db079"/>
+                      <rect class="nuvio-bar nb-3" x="296" y="84" width="8" height="54" rx="4" fill="#d4955b"/>
+                      <rect class="nuvio-bar nb-4" x="316" y="40" width="8" height="142" rx="4" fill="#9db079"/>
+                      <rect class="nuvio-bar nb-5" x="336" y="64" width="8" height="94" rx="4" fill="#d4955b"/>
+                      <rect class="nuvio-bar nb-6" x="356" y="88" width="8" height="46" rx="4" fill="#9db079"/>
+                      <rect class="nuvio-bar nb-7" x="376" y="56" width="8" height="110" rx="4" fill="#d4955b"/>
+                      <rect class="nuvio-bar nb-8" x="396" y="76" width="8" height="70" rx="4" fill="#9db079"/>
+                    </g>
+                    <text x="330" y="198" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" fill="#dcd6cc" text-anchor="middle" font-weight="600">Three.js + Web Audio Ambient Engine</text>
+                  </svg>
+                </div>
+                <div class="work-card-body">
+                  <div class="work-card-top">
+                    <span class="work-card-stack">React 19 · Three.js · Web Audio</span>
+                  </div>
+                  <h3 class="work-card-title">Nuvio Journal &amp; OS</h3>
+                  <p class="work-card-desc">A calm habit tracker with generative Three.js ambient soundscapes, offline persistence, and a minimal journaling interface designed for focus.</p>
+                  <a href="https://azanabdullah2752012-ui.github.io/nuvio/" target="_blank" rel="noopener noreferrer" class="work-card-link">
+                    Open project <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
 
-            <article class="work-card" data-p="view" data-work-index="3" tabindex="0">
-              <div class="work-card-top">
-                <span class="work-card-num">04 / 04</span>
-                <span class="work-card-stack">Native SVG · Calculus Engine · 60 FPS</span>
-              </div>
-              <h3 class="work-card-title">Foundu Math</h3>
-              <p class="work-card-desc">A visual calculus engine for exploring derivatives, tangent lines, and geometric relationships in real time by scrubbing interactive mathematical curves.</p>
-              <a href="https://azanabdullah2752012-ui.github.io/FoundU/" target="_blank" rel="noopener noreferrer" class="work-card-link">
-                Open project <span aria-hidden="true">↗</span>
-              </a>
-            </article>
+              <!-- 04: Foundu Math -->
+              <article class="work-card work-deck-card" data-work-index="3" tabindex="0">
+                <div class="work-card-media">
+                  <div class="work-card-bar">
+                    <span class="work-card-num">04 / 04</span>
+                    <span class="work-card-status"><span class="work-card-status-dot" aria-hidden="true"></span>Live</span>
+                  </div>
+                  <svg class="work-svg work-svg-foundu" viewBox="0 0 480 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="480" height="230" fill="#11100e"/>
+                    <line x1="68" y1="184" x2="418" y2="184" stroke="#dcd6cc" stroke-opacity="0.32" stroke-width="1.2"/>
+                    <line x1="68" y1="28" x2="68" y2="184" stroke="#dcd6cc" stroke-opacity="0.32" stroke-width="1.2"/>
+                    <path d="M 88 168 Q 160 156 218 112 Q 280 64 396 42" fill="none" stroke="#d4955b" stroke-width="2.4" stroke-linecap="round"/>
+                    <g class="foundu-tangent-group">
+                      <line x1="140" y1="164" x2="310" y2="54" stroke="#9db079" stroke-width="1.6" stroke-dasharray="6 4"/>
+                      <circle cx="225" cy="109" r="6" fill="#fcfbfa" stroke="#d4955b" stroke-width="2"/>
+                      <text x="236" y="102" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" fill="#fcfbfa" font-weight="700">P(x, f(x))</text>
+                    </g>
+                    <text x="382" y="34" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.5" fill="#d4955b" font-weight="700">f(x)</text>
+                    <text x="80" y="198" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.5" fill="#dcd6cc" opacity="0.8">dy/dx Live Tangent Scrub</text>
+                    <rect x="190" y="194" width="228" height="6" rx="3" fill="#23201c"/>
+                    <rect class="foundu-scrub-bar" x="190" y="194" width="140" height="6" rx="3" fill="#9db079"/>
+                  </svg>
+                </div>
+                <div class="work-card-body">
+                  <div class="work-card-top">
+                    <span class="work-card-stack">Native SVG · Calculus Engine · 60 FPS</span>
+                  </div>
+                  <h3 class="work-card-title">Foundu Math</h3>
+                  <p class="work-card-desc">A visual calculus engine for exploring derivatives, tangent lines, and geometric relationships in real time by scrubbing interactive mathematical curves.</p>
+                  <a href="https://azanabdullah2752012-ui.github.io/FoundU/" target="_blank" rel="noopener noreferrer" class="work-card-link">
+                    Open project <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
 
+            </div>
           </div>
 
         </div>
-      </div>
       </div>
     </section>
 
@@ -590,6 +648,7 @@
           <svg class="approach-path-svg" viewBox="0 0 1000 56" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
             <path d="M 40 28 C 180 6, 320 50, 500 28 C 680 6, 820 50, 960 28" stroke="rgba(88, 47, 14, 0.14)" stroke-width="2" stroke-dasharray="4 6"/>
             <path class="approach-path-draw" d="M 40 28 C 180 6, 320 50, 500 28 C 680 6, 820 50, 960 28" stroke="#656d4a" stroke-width="2.5" stroke-linecap="round" pathLength="1000"/>
+            <path class="approach-path-flow" d="M 40 28 C 180 6, 320 50, 500 28 C 680 6, 820 50, 960 28" stroke="rgba(212, 149, 91, 0.55)" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 28"/>
             <circle class="approach-node approach-node-1" cx="166" cy="22" r="5" fill="#656d4a"/>
             <circle class="approach-node approach-node-2" cx="500" cy="28" r="5" fill="#656d4a"/>
             <circle class="approach-node approach-node-3" cx="834" cy="34" r="5" fill="#656d4a"/>
@@ -607,6 +666,7 @@
             <p class="step-desc">
               We start by understanding your underlying objectives rather than surface requests: uncovering the audience, core requirements, and clear success criteria for the project.
             </p>
+            <div class="approach-step-meter" aria-hidden="true"><div class="approach-step-meter-fill"></div></div>
           </div>
 
           <div class="approach-step reveal reveal-delay-1">
@@ -618,6 +678,7 @@
             <p class="step-desc">
               We define deliverables clearly and align on a balanced creative contribution in return. If technical requirements evolve, we discuss adjustments proactively.
             </p>
+            <div class="approach-step-meter" aria-hidden="true"><div class="approach-step-meter-fill"></div></div>
           </div>
 
           <div class="approach-step reveal reveal-delay-2">
@@ -629,6 +690,7 @@
             <p class="step-desc">
               We engineer clean, accessible, responsive interfaces, test thoroughly across devices, and deliver complete documentation for seamless ownership.
             </p>
+            <div class="approach-step-meter" aria-hidden="true"><div class="approach-step-meter-fill"></div></div>
           </div>
 
         </div>
@@ -645,32 +707,63 @@
               <div class="eyebrow eyebrow-espresso">Under The Hood</div>
               <h2 class="type-h2" id="craft-reel-heading">How we build it.</h2>
             </div>
-            <div class="craft-reel-rail" aria-hidden="true">
-              <div class="craft-reel-fill"></div>
+            <div class="craft-reel-meta">
+              <span class="craft-reel-counter" id="craft-reel-counter">01 / 04</span>
+              <div class="craft-reel-rail" aria-hidden="true">
+                <div class="craft-reel-fill"></div>
+              </div>
             </div>
           </div>
 
           <div class="craft-reel-viewport">
             <div class="craft-reel-track">
-              <article class="craft-card">
+              <article class="craft-card is-active" data-craft-idx="0">
+                <div class="craft-card-viz" aria-hidden="true">
+                  <svg viewBox="0 0 240 64" fill="none">
+                    <line x1="8" y1="32" x2="232" y2="32" stroke="currentColor" stroke-opacity="0.16" stroke-dasharray="3 4"/>
+                    <path class="craft-wave-path" d="M 12 32 Q 46 8 80 32 T 148 32 T 216 32" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="260"/>
+                    <circle class="craft-wave-dot" cx="114" cy="32" r="4.5" fill="currentColor"/>
+                  </svg>
+                </div>
                 <span class="craft-card-num">01 // SMOOTH CANVAS</span>
                 <h3 class="craft-card-title">Fast, custom visuals</h3>
                 <p class="craft-card-desc">We code animations and interactive canvases from scratch so everything runs at a smooth 60fps.</p>
               </article>
 
-              <article class="craft-card">
+              <article class="craft-card" data-craft-idx="1">
+                <div class="craft-card-viz" aria-hidden="true">
+                  <svg viewBox="0 0 240 64" fill="none">
+                    <rect x="76" y="10" width="88" height="44" rx="4" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+                    <circle class="craft-seal-ring" cx="120" cy="32" r="14" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4"/>
+                    <circle cx="120" cy="32" r="4" fill="currentColor"/>
+                  </svg>
+                </div>
                 <span class="craft-card-num">02 // REAL PRIVACY</span>
                 <h3 class="craft-card-title">Safe by default</h3>
                 <p class="craft-card-desc">Private stuff stays on your device. No sketchy tracking, no creepy data collection.</p>
               </article>
 
-              <article class="craft-card">
+              <article class="craft-card" data-craft-idx="2">
+                <div class="craft-card-viz" aria-hidden="true">
+                  <svg viewBox="0 0 240 64" fill="none">
+                    <path d="M 16 48 C 68 48, 86 14, 132 24 C 174 32, 192 14, 224 16" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.5"/>
+                    <path class="craft-spring-path" d="M 16 48 C 68 48, 86 14, 132 24 C 174 32, 192 14, 224 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="240"/>
+                    <circle class="craft-spring-bead" cx="132" cy="24" r="4" fill="currentColor"/>
+                  </svg>
+                </div>
                 <span class="craft-card-num">03 // CLEAN MOTION</span>
                 <h3 class="craft-card-title">Scrolls that feel alive</h3>
                 <p class="craft-card-desc">Pages that move, stretch, and react as you scroll—without lagging your browser.</p>
               </article>
 
-              <article class="craft-card">
+              <article class="craft-card" data-craft-idx="3">
+                <div class="craft-card-viz" aria-hidden="true">
+                  <svg viewBox="0 0 240 64" fill="none">
+                    <rect class="craft-frame-lg" x="48" y="8" width="96" height="48" rx="3" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.3"/>
+                    <rect class="craft-frame-sm" x="156" y="14" width="34" height="42" rx="3" stroke="currentColor" stroke-width="1.6"/>
+                    <line x1="166" y1="50" x2="180" y2="50" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
                 <span class="craft-card-num">04 // WORKS EVERYWHERE</span>
                 <h3 class="craft-card-title">Built for any screen</h3>
                 <p class="craft-card-desc">Works with a keyboard, looks sharp on phones and laptops, and loads fast.</p>
@@ -685,216 +778,227 @@
     <section id="favour" class="favour section-pad" data-p="view" aria-labelledby="favour-heading">
       <div class="container">
 
-        <div class="favour-layout">
-
-          <div class="favour-left">
+        <!-- Top Editorial Header Row -->
+        <div class="favour-stage-header">
+          <div class="favour-stage-title-col">
             <div class="eyebrow eyebrow-cream reveal">The Favour System</div>
             <h2 class="type-h2 favour-headline reveal reveal-delay-1" id="favour-heading">
-              Value exchanged.<br>Shared investment.<br>Direct collaboration.
+              Value exchanged.<br>Shared investment.
             </h2>
-            <p class="favour-desc reveal reveal-delay-2">
-              Pickle Corp operates on a collaborative studio model. Rather than standardized price sheets, projects are grounded in a mutual exchange that provides genuine value to both sides.
-            </p>
+          </div>
 
-            <blockquote class="favour-pull reveal reveal-delay-3" data-scrub-words>
+          <div class="favour-stage-quote-col">
+            <blockquote class="favour-pull reveal reveal-delay-2" data-scrub-words>
               "The best projects don't start with a quote. They start with a conversation."
             </blockquote>
+            <p class="favour-desc reveal reveal-delay-3">
+              Pickle Corp operates on a collaborative studio model. Rather than standardized price sheets, every build is grounded in a mutual exchange that creates real value for both sides.
+            </p>
+          </div>
+        </div>
 
-            <div class="favour-scrub-wrap" aria-hidden="true">
-              <canvas id="favour-scrub-canvas" width="420" height="110"></canvas>
-              <span class="favour-scrub-caption">Scroll-scrubbed exchange sequence</span>
+        <!-- Wide Scroll-Scrubbed 4-Station Exchange Timeline Canvas -->
+        <div class="favour-timeline-panel reveal" aria-hidden="true">
+          <div class="favour-timeline-top">
+            <span class="favour-timeline-tag">Scroll-Scrubbed Exchange Protocol</span>
+            <span class="favour-scrub-pct" id="favour-scrub-pct">0%</span>
+          </div>
+          <canvas id="favour-scrub-canvas" width="1120" height="104"></canvas>
+        </div>
+
+        <!-- 4-Column Architectural Exchange Cards -->
+        <div class="favour-steps reveal">
+          <div class="favour-step" data-favour-idx="0">
+            <div class="favour-step-top">
+              <span class="favour-step-num">01</span>
+              <svg class="favour-step-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 12h4l2-5 4 10 2-5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="favour-step-title">You explain your idea</h3>
+            <p class="favour-step-desc">Tell us what you're building, who it's for, and what you need. Context drives clarity.</p>
+          </div>
+
+          <div class="favour-step" data-favour-idx="1">
+            <div class="favour-step-top">
+              <span class="favour-step-num">02</span>
+              <svg class="favour-step-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="9" cy="12" r="5" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="15" cy="12" r="5" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <h3 class="favour-step-title">We discuss it together</h3>
+            <p class="favour-step-desc">We verify feasibility, shape the technical scope, and align expectations early.</p>
+          </div>
+
+          <div class="favour-step" data-favour-idx="2">
+            <div class="favour-step-top">
+              <span class="favour-step-num">03</span>
+              <svg class="favour-step-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 9h12l-3-3M19 15H7l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="favour-step-title">We agree on a favour</h3>
+            <p class="favour-step-desc">Instead of invoices, we exchange skills, introductions, access, or project support.</p>
+          </div>
+
+          <div class="favour-step" data-favour-idx="3">
+            <div class="favour-step-top">
+              <span class="favour-step-num">04</span>
+              <svg class="favour-step-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 18L18 6M10 6h8v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="favour-step-title">We build &amp; hand over</h3>
+            <p class="favour-step-desc">We engineer the complete build and hand over full ownership and documentation.</p>
+          </div>
+        </div>
+
+        <!-- Full-Width Split Interactive Favour Explorer Console -->
+        <div class="favour-playground favour-console reveal reveal-delay-1" id="favour-playground">
+          <div class="favour-console-sidebar">
+            <div class="favour-console-head">
+              <span class="favour-tabs-title">Interactive Favour Explorer</span>
+              <span class="favour-tabs-badge">Select a domain</span>
+            </div>
+
+            <div class="favour-tabs-nav" role="tablist" aria-label="Project domains and favours">
+              <button
+                class="favour-tab-btn active"
+                role="tab"
+                id="tab-btn-robotics"
+                data-tab="tab-robotics"
+                aria-selected="true"
+                aria-controls="tab-robotics"
+              >
+                <span class="favour-tab-code">01</span> Robotics &amp; STEM
+              </button>
+              <button
+                class="favour-tab-btn"
+                role="tab"
+                id="tab-btn-startup"
+                data-tab="tab-startup"
+                aria-selected="false"
+                aria-controls="tab-startup"
+              >
+                <span class="favour-tab-code">02</span> Student Startups
+              </button>
+              <button
+                class="favour-tab-btn"
+                role="tab"
+                id="tab-btn-portfolio"
+                data-tab="tab-portfolio"
+                aria-selected="false"
+                aria-controls="tab-portfolio"
+              >
+                <span class="favour-tab-code">03</span> Portfolios &amp; Tools
+              </button>
+              <button
+                class="favour-tab-btn"
+                role="tab"
+                id="tab-btn-clubs"
+                data-tab="tab-clubs"
+                aria-selected="false"
+                aria-controls="tab-clubs"
+              >
+                <span class="favour-tab-code">04</span> Clubs &amp; Schools
+              </button>
             </div>
           </div>
 
-          <div>
-            <div class="favour-steps reveal">
-              <div class="favour-step">
-                <span class="favour-step-num type-mono">01</span>
-                <div>
-                  <h3 class="favour-step-title">You explain your idea</h3>
-                  <p class="favour-step-desc">Tell us what you're building, who it's for, and what you need. The more context, the better the conversation.</p>
-                </div>
-              </div>
-              <div class="favour-step">
-                <span class="favour-step-num type-mono">02</span>
-                <div>
-                  <h3 class="favour-step-title">We discuss it together</h3>
-                  <p class="favour-step-desc">We establish feasibility, identify project parameters, and verify mutual expectations before entering development.</p>
-                </div>
-              </div>
-              <div class="favour-step">
-                <span class="favour-step-num type-mono">03</span>
-                <div>
-                  <h3 class="favour-step-title">We agree on a favour</h3>
-                  <p class="favour-step-desc">Instead of monetary invoices, we exchange skills, introductions, platform access, or meaningful project support.</p>
-                </div>
-              </div>
-              <div class="favour-step">
-                <span class="favour-step-num type-mono">04</span>
-                <div>
-                  <h3 class="favour-step-title">We build and hand over</h3>
-                  <p class="favour-step-desc">We work on the project according to the agreed scope and hand it over with the context you need to actually use it.</p>
-                </div>
-              </div>
+          <div class="favour-console-main">
+            <div class="favour-bridge-viz" aria-hidden="true">
+              <span class="favour-bridge-node">YOUR PROJECT</span>
+              <svg class="favour-bridge-svg" viewBox="0 0 260 18" fill="none">
+                <line x1="4" y1="9" x2="256" y2="9" stroke="currentColor" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="4 4"/>
+                <circle class="favour-bridge-pulse" cx="130" cy="9" r="3.5" fill="currentColor"/>
+              </svg>
+              <span class="favour-bridge-node">AGREED FAVOUR</span>
             </div>
 
-            <div class="favour-playground reveal reveal-delay-1" id="favour-playground">
-              <div class="favour-tabs-header">
-                <span class="favour-tabs-title">Interactive Favour Explorer</span>
-                <span class="favour-tabs-badge">Select a domain below</span>
-              </div>
-
-              <div class="favour-tabs-nav" role="tablist" aria-label="Project domains and favours">
-                <button
-                  class="favour-tab-btn active"
-                  role="tab"
-                  id="tab-btn-robotics"
-                  data-tab="tab-robotics"
-                  aria-selected="true"
-                  aria-controls="tab-robotics"
-                >
-                  Robotics &amp; STEM
-                </button>
-                <button
-                  class="favour-tab-btn"
-                  role="tab"
-                  id="tab-btn-startup"
-                  data-tab="tab-startup"
-                  aria-selected="false"
-                  aria-controls="tab-startup"
-                >
-                  Student Startups
-                </button>
-                <button
-                  class="favour-tab-btn"
-                  role="tab"
-                  id="tab-btn-portfolio"
-                  data-tab="tab-portfolio"
-                  aria-selected="false"
-                  aria-controls="tab-portfolio"
-                >
-                  Portfolios &amp; Tools
-                </button>
-                <button
-                  class="favour-tab-btn"
-                  role="tab"
-                  id="tab-btn-clubs"
-                  data-tab="tab-clubs"
-                  aria-selected="false"
-                  aria-controls="tab-clubs"
-                >
-                  Clubs &amp; Schools
-                </button>
-              </div>
-
-              <!-- Tab 1: Robotics & STEM -->
-              <div
-                class="favour-tab-panel active"
-                id="tab-robotics"
-                role="tabpanel"
-                aria-labelledby="tab-btn-robotics"
-              >
-                <div class="favour-panel-grid">
-                  <div>
-                    <h4 class="favour-panel-col-title">What Pickle Corp Builds</h4>
-                    <p class="favour-panel-col-body">
-                      High-impact competition landing pages, interactive robot telemetry visualizers, sponsor pitch showcases, and team media hubs engineered for engineering competitions.
-                    </p>
-                  </div>
-                  <div>
-                    <h4 class="favour-panel-col-title">Typical Agreed Favour</h4>
-                    <p class="favour-panel-col-body">
-                      Pickle Corp sponsor mark placed on the robot chassis or team banner, a shoutout in tournament recap media, or 1-on-1 testing feedback on our canvas graphics engines.
-                    </p>
-                  </div>
+            <!-- Tab 1: Robotics & STEM -->
+            <div class="favour-tab-panel active" id="tab-robotics" role="tabpanel" aria-labelledby="tab-btn-robotics">
+              <div class="favour-panel-grid">
+                <div class="favour-panel-box">
+                  <h4 class="favour-panel-col-title">What Pickle Corp Builds</h4>
+                  <p class="favour-panel-col-body">
+                    High-impact competition landing pages, interactive robot telemetry visualizers, sponsor pitch showcases, and team media hubs engineered for engineering competitions.
+                  </p>
                 </div>
-                <a href="#contact" class="favour-panel-cta">
-                  Start a robotics or STEM project <span aria-hidden="true">→</span>
-                </a>
-              </div>
-
-              <!-- Tab 2: Student Startups -->
-              <div
-                class="favour-tab-panel"
-                id="tab-startup"
-                role="tabpanel"
-                aria-labelledby="tab-btn-startup"
-                hidden
-              >
-                <div class="favour-panel-grid">
-                  <div>
-                    <h4 class="favour-panel-col-title">What Pickle Corp Builds</h4>
-                    <p class="favour-panel-col-body">
-                      Conversion-focused waitlist landing pages, interactive product simulators, and investor-ready prototype websites that look like a $50k venture studio made them.
-                    </p>
-                  </div>
-                  <div>
-                    <h4 class="favour-panel-col-title">Typical Agreed Favour</h4>
-                    <p class="favour-panel-col-body">
-                      Structured beta testing session with your target audience, co-hosting a student build workshop, or collaborating on open-source libraries.
-                    </p>
-                  </div>
+                <div class="favour-panel-box">
+                  <h4 class="favour-panel-col-title">Typical Agreed Favour</h4>
+                  <p class="favour-panel-col-body">
+                    Pickle Corp sponsor mark placed on the robot chassis or team banner, a shoutout in tournament recap media, or 1-on-1 testing feedback on our canvas graphics engines.
+                  </p>
                 </div>
-                <a href="#contact" class="favour-panel-cta">
-                  Start a startup pitch project <span aria-hidden="true">→</span>
-                </a>
               </div>
-
-              <!-- Tab 3: Creative Portfolios & Tools -->
-              <div
-                class="favour-tab-panel"
-                id="tab-portfolio"
-                role="tabpanel"
-                aria-labelledby="tab-btn-portfolio"
-                hidden
-              >
-                <div class="favour-panel-grid">
-                  <div>
-                    <h4 class="favour-panel-col-title">What Pickle Corp Builds</h4>
-                    <p class="favour-panel-col-body">
-                      Bespoke personal portfolio websites, generative audio/visual instruments, custom interactive essays, and creative tools with zero templates.
-                    </p>
-                  </div>
-                  <div>
-                    <h4 class="favour-panel-col-title">Typical Agreed Favour</h4>
-                    <p class="favour-panel-col-body">
-                      Contributing a custom illustration, 3D asset, or sound design track to a future Pickle Corp collective piece, or introducing us to talented student makers.
-                    </p>
-                  </div>
-                </div>
-                <a href="#contact" class="favour-panel-cta">
-                  Start a portfolio or tool project <span aria-hidden="true">→</span>
-                </a>
-              </div>
-
-              <!-- Tab 4: Clubs & Schools -->
-              <div
-                class="favour-tab-panel"
-                id="tab-clubs"
-                role="tabpanel"
-                aria-labelledby="tab-btn-clubs"
-                hidden
-              >
-                <div class="favour-panel-grid">
-                  <div>
-                    <h4 class="favour-panel-col-title">What Pickle Corp Builds</h4>
-                    <p class="favour-panel-col-body">
-                      Client-side encrypted reporting platforms (like SafeSpace), club election voting portals, school event calendars, and community publication hubs.
-                    </p>
-                  </div>
-                  <div>
-                    <h4 class="favour-panel-col-title">Typical Agreed Favour</h4>
-                    <p class="favour-panel-col-body">
-                      Campus showcase feature, student community awareness, or sharing our collective's work with school clubs and engineering societies.
-                    </p>
-                  </div>
-                </div>
-                <a href="#contact" class="favour-panel-cta">
-                  Start a community or club project <span aria-hidden="true">→</span>
-                </a>
-              </div>
+              <a href="#contact" class="favour-panel-cta">
+                Start a robotics or STEM project <span aria-hidden="true">→</span>
+              </a>
             </div>
 
+            <!-- Tab 2: Student Startups -->
+            <div class="favour-tab-panel" id="tab-startup" role="tabpanel" aria-labelledby="tab-btn-startup" hidden>
+              <div class="favour-panel-grid">
+                <div class="favour-panel-box">
+                  <h4 class="favour-panel-col-title">What Pickle Corp Builds</h4>
+                  <p class="favour-panel-col-body">
+                    Conversion-focused waitlist landing pages, interactive product simulators, and investor-ready prototype websites that look like a $50k venture studio made them.
+                  </p>
+                </div>
+                <div class="favour-panel-box">
+                  <h4 class="favour-panel-col-title">Typical Agreed Favour</h4>
+                  <p class="favour-panel-col-body">
+                    Structured beta testing session with your target audience, co-hosting a student build workshop, or collaborating on open-source libraries.
+                  </p>
+                </div>
+              </div>
+              <a href="#contact" class="favour-panel-cta">
+                Start a startup pitch project <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <!-- Tab 3: Creative Portfolios & Tools -->
+            <div class="favour-tab-panel" id="tab-portfolio" role="tabpanel" aria-labelledby="tab-btn-portfolio" hidden>
+              <div class="favour-panel-grid">
+                <div class="favour-panel-box">
+                  <h4 class="favour-panel-col-title">What Pickle Corp Builds</h4>
+                  <p class="favour-panel-col-body">
+                    Custom editorial portfolios, WebGL/Canvas interactive art playgrounds, musician listening rooms, and bespoke browser utilities with zero generic templates.
+                  </p>
+                </div>
+                <div class="favour-panel-box">
+                  <h4 class="favour-panel-col-title">Typical Agreed Favour</h4>
+                  <p class="favour-panel-col-body">
+                    Visual assets, sound design for our experiments, domain expertise, or cross-disciplinary collaboration on upcoming Pickle Corp releases.
+                  </p>
+                </div>
+              </div>
+              <a href="#contact" class="favour-panel-cta">
+                Start a portfolio or tool project <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <!-- Tab 4: Clubs & Schools -->
+            <div class="favour-tab-panel" id="tab-clubs" role="tabpanel" aria-labelledby="tab-btn-clubs" hidden>
+              <div class="favour-panel-grid">
+                <div class="favour-panel-box">
+                  <h4 class="favour-panel-col-title">What Pickle Corp Builds</h4>
+                  <p class="favour-panel-col-body">
+                    Client-side encrypted reporting platforms (like SafeSpace), club election voting portals, school event calendars, and community publication hubs.
+                  </p>
+                </div>
+                <div class="favour-panel-box">
+                  <h4 class="favour-panel-col-title">Typical Agreed Favour</h4>
+                  <p class="favour-panel-col-body">
+                    Campus showcase feature, student community awareness, or sharing our collective's work with school clubs and engineering societies.
+                  </p>
+                </div>
+              </div>
+              <a href="#contact" class="favour-panel-cta">
+                Start a community or club project <span aria-hidden="true">→</span>
+              </a>
+            </div>
           </div>
         </div>
 
@@ -920,13 +1024,23 @@
                 <span class="team-spotlight-num" id="team-spotlight-num">01 / 03</span>
                 <span class="team-spotlight-role" id="team-spotlight-role">CEO &amp; Coordination</span>
               </div>
-              <div class="team-spotlight-body">
+              <div class="team-spotlight-body" id="team-spotlight-body">
                 <div class="team-avatar avatar-thanvi" id="team-spotlight-avatar" aria-hidden="true">T</div>
                 <div>
                   <h3 class="team-spotlight-name" id="team-spotlight-name">Thanvi</h3>
                   <p class="team-spotlight-desc" id="team-spotlight-desc">
                     Keeps the collective aligned and projects moving forward. Thanvi connects creative strategy to execution, ensuring momentum, clear communication, and seamless coordination.
                   </p>
+                </div>
+              </div>
+              <div class="team-spotlight-footer">
+                <div class="team-spotlight-nav" role="group" aria-label="Select team member">
+                  <button type="button" class="team-spotlight-btn is-active" data-team-jump="0">01 Thanvi</button>
+                  <button type="button" class="team-spotlight-btn" data-team-jump="1">02 Azan</button>
+                  <button type="button" class="team-spotlight-btn" data-team-jump="2">03 Viren</button>
+                </div>
+                <div class="team-spotlight-rail" aria-hidden="true">
+                  <div class="team-spotlight-rail-fill" id="team-spotlight-rail-fill"></div>
                 </div>
               </div>
             </div>
@@ -1010,74 +1124,104 @@
     <!-- ═══════════════════════════════════════════════════ 08: CTA ══ -->
     <section id="contact" class="cta-section section-pad" data-p="view" aria-labelledby="cta-heading">
 
+      <!-- Ambient kinetic vector canvas -->
+      <canvas id="cta-ambient-canvas" class="cta-ambient-canvas" aria-hidden="true"></canvas>
+
       <!-- Ghost background text -->
       <div class="cta-bg-text" aria-hidden="true">Go.</div>
 
       <div class="container cta-inner">
 
-        <span class="cta-label reveal">Start a Project</span>
+        <div class="cta-col-left">
+          <div class="cta-status-pill reveal">
+            <span class="cta-status-dot" aria-hidden="true"></span>
+            <span>Start a Project · Open for New Builds</span>
+          </div>
 
-        <h2 class="cta-headline reveal reveal-delay-1" id="cta-heading">
-          Got an idea?<br>
-          <em>Let's talk about it.</em>
-        </h2>
+          <h2 class="cta-headline reveal reveal-delay-1" id="cta-heading">
+            Got an idea?<br>
+            <em>Let's talk about it.</em>
+          </h2>
 
-        <p class="cta-sub reveal reveal-delay-2" data-scrub-words>
-          Reach out directly. Tell us what you're building, who it's for, and what kind of favour you have in mind. We'll take it from there.
-        </p>
+          <p class="cta-sub reveal reveal-delay-2" data-scrub-words>
+            Reach out directly. Tell us what you're building, who it's for, and what kind of favour you have in mind. We'll take it from there.
+          </p>
 
-        <div class="cta-actions reveal reveal-delay-3">
-          <a
-            href="mailto:pickle.corp.studio@gmail.com?subject=Project%20Idea%20for%20Pickle%20Corp&body=Hi%20Pickle%20Corp%2C%0A%0AHere's%20what%20I'm%20building%3A%0A%0AWho%20it's%20for%3A%0A%0AThe%20favour%20I%20have%20in%20mind%3A%0A"
-            class="btn btn-cream"
-          >
-            Email us
-            <span class="btn-arrow" aria-hidden="true">→</span>
-          </a>
-          <a
-            href="https://wa.me/917010059290?text=Hi%20Pickle%20Corp!%20I%20have%20an%20idea%20for%20a%20project%20and%20wanted%20to%20talk%20about%20working%20together."
-            class="btn btn-outline-cream"
-            id="whatsapp-btn"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Message Pickle Corp on WhatsApp (+91 70100 59290)"
-          >
-            WhatsApp
-            <span class="btn-arrow" aria-hidden="true">↗</span>
-          </a>
+          <div class="cta-actions reveal reveal-delay-3">
+            <a
+              href="mailto:pickle.corp.studio@gmail.com?subject=Project%20Idea%20for%20Pickle%20Corp&body=Hi%20Pickle%20Corp%2C%0A%0AHere's%20what%20I'm%20building%3A%0A%0AWho%20it's%20for%3A%0A%0AThe%20favour%20I%20have%20in%20mind%3A%0A"
+              class="btn btn-cream"
+              id="cta-email-btn"
+            >
+              Email us
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a
+              href="https://wa.me/917010059290?text=Hi%20Pickle%20Corp!%20I%20have%20an%20idea%20for%20a%20project%20and%20wanted%20to%20talk%20about%20working%20together."
+              class="btn btn-outline-cream"
+              id="whatsapp-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Message Pickle Corp on WhatsApp (+91 70100 59290)"
+            >
+              WhatsApp
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+            <button type="button" class="btn btn-outline-cream cta-copy-btn" id="cta-copy-email" data-email="pickle.corp.studio@gmail.com">
+              <span id="cta-copy-label">Copy email</span>
+            </button>
+          </div>
         </div>
 
-        <div class="cta-what-to-include reveal reveal-delay-4">
-          <p class="cta-include-title">What to include in your message</p>
-          <ul class="cta-include-list">
-            <li class="cta-include-item">
-              <span class="cta-include-mark" aria-hidden="true">01</span>
-              A short description of your idea and what you're trying to do
-            </li>
-            <li class="cta-include-item">
-              <span class="cta-include-mark" aria-hidden="true">02</span>
-              Who the project is for and roughly how complex you think it is
-            </li>
-            <li class="cta-include-item">
-              <span class="cta-include-mark" aria-hidden="true">03</span>
-              What kind of favour you have in mind (open to exploration)
-            </li>
-            <li class="cta-include-item">
-              <span class="cta-include-mark" aria-hidden="true">04</span>
-              Any references, examples, or existing materials that are relevant
-            </li>
-          </ul>
-        </div>
+        <div class="cta-col-right">
+          <div class="cta-what-to-include reveal reveal-delay-4">
+            <div class="cta-include-head">
+              <p class="cta-include-title">What to include in your message</p>
+              <span class="cta-include-counter" id="cta-include-counter">0 / 4 checked</span>
+            </div>
+            <div class="cta-type-pills" role="group" aria-label="Select project type">
+              <button type="button" class="cta-type-pill is-active" data-project-type="Website">Website</button>
+              <button type="button" class="cta-type-pill" data-project-type="Landing Page">Landing Page</button>
+              <button type="button" class="cta-type-pill" data-project-type="Custom Tool">Custom Tool</button>
+              <button type="button" class="cta-type-pill" data-project-type="Experiment">Experiment</button>
+            </div>
+            <ul class="cta-include-list">
+              <li class="cta-include-item">
+                <button type="button" class="cta-check-btn" aria-pressed="false">
+                  <span class="cta-include-mark" aria-hidden="true">01</span>
+                  <span>A short description of your idea and what you're trying to do</span>
+                </button>
+              </li>
+              <li class="cta-include-item">
+                <button type="button" class="cta-check-btn" aria-pressed="false">
+                  <span class="cta-include-mark" aria-hidden="true">02</span>
+                  <span>Who the project is for and roughly how complex you think it is</span>
+                </button>
+              </li>
+              <li class="cta-include-item">
+                <button type="button" class="cta-check-btn" aria-pressed="false">
+                  <span class="cta-include-mark" aria-hidden="true">03</span>
+                  <span>What kind of favour you have in mind (open to exploration)</span>
+                </button>
+              </li>
+              <li class="cta-include-item">
+                <button type="button" class="cta-check-btn" aria-pressed="false">
+                  <span class="cta-include-mark" aria-hidden="true">04</span>
+                  <span>Any references, examples, or existing materials that are relevant</span>
+                </button>
+              </li>
+            </ul>
+          </div>
 
-        <!-- Official Studio Stamp — Positioned near contact, unboxed, tilted at an angle, zero location -->
-        <div
-          class="contact-stamp-stage reveal reveal-delay-4"
-          id="stamp-stage"
-          role="button"
-          tabindex="0"
-          title="Click to stamp again"
-          aria-label="Pickle Corp Studio Verified Stamp"
-        >
+          <!-- Official Studio Stamp — Positioned near contact, unboxed, tilted at an angle, zero location -->
+          <div
+            class="contact-stamp-stage reveal reveal-delay-4"
+            id="stamp-stage"
+            role="button"
+            tabindex="0"
+            title="Click to stamp again"
+            aria-label="Pickle Corp Studio Verified Stamp"
+          >
           <!-- Top-down plunger (drops from overhead, visible only during slam) -->
           <div class="stamp-plunger" id="stamp-plunger" aria-hidden="true">
             <div class="plunger-shadow"></div>
@@ -1120,6 +1264,7 @@
               <img src="logo-torch.png" alt="" width="16" height="38" class="seal-torch-img" />
             </div>
           </div>
+        </div>
         </div>
 
       </div>
@@ -1173,12 +1318,13 @@
       <div class="footer-bottom">
         <span class="footer-copy">© 2024 Pickle Corp. Creative Technology Collective.</span>
         <span class="footer-philosophy">Ideas deserve better than staying ideas.</span>
+        <a href="#" class="footer-top-link">Back to top <span aria-hidden="true">↑</span></a>
       </div>
 
     </div>
   </footer>
 
   <div id="hover-peek" class="hover-peek" aria-hidden="true"></div>
-  <script src="script.js?v=36"></script>
+  <script src="script.js?v=54"></script>
 </body>
 </html>

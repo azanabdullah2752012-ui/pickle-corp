@@ -115,13 +115,29 @@ updateNav();
   var root = document.documentElement;
   var tracks = Array.from(document.querySelectorAll('[data-p="track"]'));
   var views = Array.from(document.querySelectorAll('[data-p="view"]'));
+  var servicesSection = document.getElementById('services');
+  var serviceItems = servicesSection ? Array.from(servicesSection.querySelectorAll('.service-item[data-service-idx]')) : [];
+  var serviceActiveNum = document.getElementById('services-active-num');
+  var serviceActiveName = document.getElementById('services-active-name');
+  var lastScrollService = -1;
   var workSection = document.getElementById('work');
+  var workCards = workSection ? Array.from(workSection.querySelectorAll('.work-deck-card')) : [];
+  var workBgNum = document.getElementById('work-bg-num');
   var approachSection = document.getElementById('approach');
   var approachNodes = approachSection ? Array.from(approachSection.querySelectorAll('.approach-node')) : [];
   var approachSteps = approachSection ? Array.from(approachSection.querySelectorAll('.approach-step')) : [];
+  var craftSection = document.getElementById('craft-reel');
+  var craftCards = craftSection ? Array.from(craftSection.querySelectorAll('.craft-card[data-craft-idx]')) : [];
+  var craftCounter = document.getElementById('craft-reel-counter');
+  var lastScrollCraft = -1;
   var favourSection = document.getElementById('favour');
+  var teamSection = document.getElementById('team');
+  var contactSection = document.getElementById('contact');
+  var includeItems = contactSection ? Array.from(contactSection.querySelectorAll('.cta-include-item')) : [];
+  var lastScrollTeam = -1;
   var favourSteps = favourSection ? Array.from(favourSection.querySelectorAll('.favour-step')) : [];
   var favourCanvas = document.getElementById('favour-scrub-canvas');
+  var favourPctEl = document.getElementById('favour-scrub-pct');
   var favourCtx = favourCanvas ? favourCanvas.getContext('2d') : null;
   var lastScrollSlide = -1;
   var vh = window.innerHeight || 900;
@@ -133,67 +149,73 @@ updateNav();
 
   function drawFavourScrubFrame(p) {
     if (!favourCtx || !favourCanvas) return;
-    var w = favourCanvas.width;
-    var h = favourCanvas.height;
+    if (favourPctEl) favourPctEl.textContent = Math.round(p * 100) + '%';
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var cssW = 1120;
+    var cssH = 104;
+    if (favourCanvas.width !== cssW * dpr || favourCanvas.height !== cssH * dpr) {
+      favourCanvas.width = cssW * dpr;
+      favourCanvas.height = cssH * dpr;
+    }
+    favourCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var w = cssW;
+    var h = cssH;
     favourCtx.clearRect(0, 0, w, h);
 
-    var cy = h * 0.5;
-    var spread = (1 - Math.sin(p * Math.PI)) * 110 + 18;
-    var cx1 = w * 0.5 - spread;
-    var cx2 = w * 0.5 + spread;
-    var r = 20 + Math.sin(p * Math.PI) * 11;
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var primaryNode = isDark ? '#ce8b45' : '#d4955b';
+    var secondaryNode = isDark ? '#8e5f29' : '#9db079';
+    var labels = ['01 · EXPLAIN', '02 · DISCUSS', '03 · AGREE', '04 · HANDOVER'];
+    var padX = 90;
+    var spanW = w - padX * 2;
+    var cy = 46;
 
-    // Background coordinate crosshair
-    favourCtx.strokeStyle = 'rgba(252, 251, 250, 0.07)';
-    favourCtx.lineWidth = 1;
+    // Base dashed track
+    favourCtx.strokeStyle = 'rgba(252, 251, 250, 0.14)';
+    favourCtx.lineWidth = 2;
+    favourCtx.setLineDash([5, 6]);
     favourCtx.beginPath();
-    favourCtx.moveTo(16, cy);
-    favourCtx.lineTo(w - 16, cy);
-    favourCtx.moveTo(w * 0.5, 12);
-    favourCtx.lineTo(w * 0.5, h - 12);
-    favourCtx.stroke();
-
-    // Connecting exchange vector
-    favourCtx.strokeStyle = 'rgba(182, 173, 144, 0.4)';
-    favourCtx.lineWidth = 1.5;
-    favourCtx.setLineDash([4, 4]);
-    favourCtx.beginPath();
-    favourCtx.moveTo(cx1, cy);
-    favourCtx.lineTo(cx2, cy);
+    favourCtx.moveTo(padX, cy);
+    favourCtx.lineTo(w - padX, cy);
     favourCtx.stroke();
     favourCtx.setLineDash([]);
 
-    // Left orbital node (Client idea)
-    favourCtx.strokeStyle = '#d4955b';
-    favourCtx.lineWidth = 2.2;
+    // Active progress beam
+    var beamX = padX + spanW * p;
+    favourCtx.strokeStyle = primaryNode;
+    favourCtx.lineWidth = 2.5;
     favourCtx.beginPath();
-    favourCtx.arc(cx1, cy, r, p * Math.PI * 2, p * Math.PI * 2 + Math.PI * 1.45);
+    favourCtx.moveTo(padX, cy);
+    favourCtx.lineTo(beamX, cy);
     favourCtx.stroke();
 
-    // Right orbital node (Pickle Corp craft)
-    favourCtx.strokeStyle = '#9db079';
-    favourCtx.lineWidth = 2.2;
-    favourCtx.beginPath();
-    favourCtx.arc(cx2, cy, r, -p * Math.PI * 2, -p * Math.PI * 2 + Math.PI * 1.45);
-    favourCtx.stroke();
+    // 4 Station Nodes
+    for (var i = 0; i < 4; i++) {
+      var sx = padX + (spanW / 3) * i;
+      var active = p >= 0.12 + i * 0.16;
+      favourCtx.strokeStyle = active ? primaryNode : 'rgba(252, 251, 250, 0.25)';
+      favourCtx.lineWidth = 2;
+      favourCtx.beginPath();
+      favourCtx.arc(sx, cy, active ? 13 : 9, 0, Math.PI * 2);
+      favourCtx.stroke();
 
-    // Center convergence knot & outer ring
-    favourCtx.strokeStyle = 'rgba(252, 251, 250, 0.25)';
-    favourCtx.lineWidth = 1;
-    favourCtx.beginPath();
-    favourCtx.arc(w * 0.5, cy, 8 + Math.sin(p * Math.PI) * 14, 0, Math.PI * 2);
-    favourCtx.stroke();
+      favourCtx.fillStyle = active ? secondaryNode : 'rgba(252, 251, 250, 0.2)';
+      favourCtx.beginPath();
+      favourCtx.arc(sx, cy, 4.5, 0, Math.PI * 2);
+      favourCtx.fill();
 
+      favourCtx.fillStyle = active ? '#f7f1ea' : 'rgba(223, 210, 197, 0.55)';
+      favourCtx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+      favourCtx.textAlign = 'center';
+      favourCtx.fillText(labels[i], sx, cy + 34);
+    }
+    favourCtx.textAlign = 'left';
+
+    // Traveling glowing orb along beam
     favourCtx.fillStyle = '#fcfbfa';
     favourCtx.beginPath();
-    favourCtx.arc(w * 0.5, cy, 3 + Math.sin(p * Math.PI) * 4, 0, Math.PI * 2);
+    favourCtx.arc(beamX, cy, 6, 0, Math.PI * 2);
     favourCtx.fill();
-
-    // Phase telemetry label
-    var phase = p < 0.35 ? 'PHASE 01 · DIALOGUE' : (p < 0.7 ? 'PHASE 02 · CONVERGENCE' : 'PHASE 03 · HANDOVER');
-    favourCtx.fillStyle = 'rgba(182, 173, 144, 0.75)';
-    favourCtx.font = '600 9px "Plus Jakarta Sans", sans-serif';
-    favourCtx.fillText(phase, 14, 18);
   }
 
   function getDocTop(el) {
@@ -230,30 +252,72 @@ updateNav();
 
     for (var i = 0; i < trackMetrics.length; i++) {
       var t = trackMetrics[i];
-      var tp = t.el === workSection
-        ? Math.max(0, Math.min(1, (y + vh * 0.2 - t.top) / Math.max(1, t.height - vh * 0.45)))
-        : Math.max(0, Math.min(1, (y - t.top) / t.total));
+      var tp = Math.max(0, Math.min(1, (y - t.top) / t.total));
       t.el.style.setProperty('--p', tp.toFixed(4));
 
-      // Auto-advance Featured Systems slide on vertical scroll
-      if (t.el === workSection && window.innerWidth >= 900 && typeof window.activateWorkSlide === 'function') {
+      // Auto-advance Featured Systems active card & per-card 3D scroll focus
+      if (t.el === workSection && window.innerWidth >= 900) {
+        var focusFloat = tp * 3;
+        for (var wc = 0; wc < workCards.length; wc++) {
+          var dist = wc - focusFloat;
+          workCards[wc].style.setProperty('--card-d', dist.toFixed(3));
+          workCards[wc].style.setProperty('--card-abs', Math.min(1.5, Math.abs(dist)).toFixed(3));
+        }
         var slideIdx = Math.min(3, Math.floor(tp * 4));
         if (slideIdx !== lastScrollSlide) {
           lastScrollSlide = slideIdx;
-          window.activateWorkSlide(String(slideIdx));
+          if (workBgNum) workBgNum.textContent = '0' + (slideIdx + 1);
+          if (typeof window.activateWorkSlide === 'function') {
+            window.activateWorkSlide(String(slideIdx));
+          }
+        }
+      }
+      if (t.el === craftSection && craftCards.length) {
+        var craftIdx = Math.min(3, Math.floor(tp * 4));
+        if (craftIdx !== lastScrollCraft) {
+          lastScrollCraft = craftIdx;
+          for (var cc = 0; cc < craftCards.length; cc++) {
+            craftCards[cc].classList.toggle('is-active', cc === craftIdx);
+          }
+          if (craftCounter) craftCounter.textContent = '0' + (craftIdx + 1) + ' / 04';
         }
       }
     }
 
     for (var j = 0; j < viewMetrics.length; j++) {
       var v = viewMetrics[j];
-      var vp = Math.max(0, Math.min(1, (y + vh - v.top) / (vh + v.height)));
+      var vp;
+      if (v.el === favourSection) {
+        var fStart = v.top - vh * 0.72;
+        var fEnd = v.top + Math.max(100, v.height - vh * 0.85);
+        vp = Math.max(0, Math.min(1, (y - fStart) / Math.max(1, fEnd - fStart)));
+      } else {
+        vp = Math.max(0, Math.min(1, (y + vh - v.top) / (vh + v.height)));
+      }
       v.el.style.setProperty('--p', vp.toFixed(4));
 
+      if (v.el === servicesSection && serviceItems.length && !window.__serviceManualLock) {
+        var sIdx = vp < 0.42 ? 0 : (vp < 0.62 ? 1 : 2);
+        if (sIdx !== lastScrollService) {
+          lastScrollService = sIdx;
+          for (var si = 0; si < serviceItems.length; si++) {
+            if (si === sIdx) {
+              serviceItems[si].setAttribute('data-service-on', 'true');
+            } else {
+              serviceItems[si].removeAttribute('data-service-on');
+            }
+          }
+          if (serviceActiveNum) serviceActiveNum.textContent = '00' + (sIdx + 1);
+          if (serviceActiveName && serviceItems[sIdx]) {
+            var st = serviceItems[sIdx].querySelector('.service-title');
+            if (st) serviceActiveName.textContent = st.textContent.trim();
+          }
+        }
+      }
       if (v.el === favourSection) {
         drawFavourScrubFrame(vp);
         for (var f = 0; f < favourSteps.length; f++) {
-          if (vp >= 0.16 + f * 0.12) {
+          if (vp >= 0.12 + f * 0.22) {
             favourSteps[f].setAttribute('data-favour-on', 'true');
           } else {
             favourSteps[f].removeAttribute('data-favour-on');
@@ -270,6 +334,22 @@ updateNav();
           } else {
             approachNodes[n].removeAttribute('data-node-on');
             if (approachSteps[n]) approachSteps[n].removeAttribute('data-step-on');
+          }
+        }
+      }
+      if (v.el === teamSection && !window.__teamManualLock && typeof window.activateTeamMember === 'function') {
+        var memberIdx = vp < 0.42 ? 0 : (vp < 0.62 ? 1 : 2);
+        if (memberIdx !== lastScrollTeam) {
+          lastScrollTeam = memberIdx;
+          window.activateTeamMember(String(memberIdx));
+        }
+      }
+      if (v.el === contactSection && includeItems.length) {
+        for (var ci = 0; ci < includeItems.length; ci++) {
+          if (vp >= 0.22 + ci * 0.08) {
+            includeItems[ci].setAttribute('data-include-on', 'true');
+          } else {
+            includeItems[ci].removeAttribute('data-include-on');
           }
         }
       }
@@ -379,41 +459,40 @@ updateNav();
   }
 }());
 
-/* ── Featured Systems Editorial Split Showcase ───────────────────────────── */
+/* ── Featured Systems Horizontal 3D Deck Showcase ────────────────────────── */
 (function initWorkShowcase() {
+  var workEl = document.getElementById('work');
   var cards = Array.from(document.querySelectorAll('.work-card[data-work-index]'));
-  var panels = Array.from(document.querySelectorAll('.work-stage-panel[data-stage-panel]'));
-  var dots = Array.from(document.querySelectorAll('.work-stage-dot[data-stage-dot]'));
-  var labelEl = document.getElementById('work-stage-label');
-  if (!cards.length || !panels.length) return;
+  var jumpBtns = Array.from(document.querySelectorAll('.work-deck-btn[data-work-jump]'));
+  if (!cards.length) return;
 
   function activate(idx) {
     cards.forEach(function (c) {
       c.classList.toggle('is-active', c.getAttribute('data-work-index') === idx);
     });
-    panels.forEach(function (p) {
-      p.classList.toggle('is-active', p.getAttribute('data-stage-panel') === idx);
+    jumpBtns.forEach(function (btn) {
+      var isMatch = btn.getAttribute('data-work-jump') === idx;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
     });
-    dots.forEach(function (d) {
-      d.classList.toggle('is-active', d.getAttribute('data-stage-dot') === idx);
-    });
-    var activeCard = cards.find(function (c) {
-      return c.getAttribute('data-work-index') === idx;
-    });
-    if (labelEl && activeCard) {
-      var num = activeCard.querySelector('.work-card-num');
-      var title = activeCard.querySelector('.work-card-title');
-      if (num && title) {
-        labelEl.textContent = num.textContent.trim() + ' — ' + title.textContent.trim();
-      }
-    }
   }
 
   window.activateWorkSlide = activate;
 
-  dots.forEach(function (dot) {
-    dot.addEventListener('click', function () {
-      activate(dot.getAttribute('data-stage-dot'));
+  jumpBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var idx = btn.getAttribute('data-work-jump');
+      activate(idx);
+      if (workEl && window.innerWidth >= 900) {
+        var top = workEl.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
+        var vh = window.innerHeight || 900;
+        var total = Math.max(vh * 0.65, workEl.offsetHeight - vh);
+        var stops = [0.02, 0.34, 0.66, 0.98];
+        var targetP = stops[parseInt(idx, 10) || 0] || 0;
+        window.scrollTo({ top: top + total * targetP, behavior: 'smooth' });
+      } else if (cards[parseInt(idx, 10) || 0]) {
+        cards[parseInt(idx, 10) || 0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
     });
   });
 
@@ -430,6 +509,8 @@ updateNav();
 /* ── Team Collective Roster Spotlight ────────────────────────────────────── */
 (function initTeamRoster() {
   var cards = Array.from(document.querySelectorAll('.team-card[data-team-index]'));
+  var jumpBtns = Array.from(document.querySelectorAll('.team-spotlight-btn[data-team-jump]'));
+  var railFillEl = document.getElementById('team-spotlight-rail-fill');
   var numEl = document.getElementById('team-spotlight-num');
   var roleEl = document.getElementById('team-spotlight-role');
   var nameEl = document.getElementById('team-spotlight-name');
@@ -445,6 +526,12 @@ updateNav();
     cards.forEach(function (c) {
       c.classList.toggle('is-active', c.getAttribute('data-team-index') === idx);
     });
+    jumpBtns.forEach(function (btn) {
+      btn.classList.toggle('is-active', btn.getAttribute('data-team-jump') === idx);
+    });
+    if (railFillEl) {
+      railFillEl.style.transform = 'scaleX(' + ((i + 1) / 3).toFixed(3) + ')';
+    }
     var active = cards[i];
     if (!active) return;
 
@@ -458,11 +545,20 @@ updateNav();
     }
   }
 
+  window.activateTeamMember = activateMember;
+
+  jumpBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      window.__teamManualLock = true;
+      activateMember(btn.getAttribute('data-team-jump'));
+    });
+  });
+
   cards.forEach(function (card) {
     var idx = card.getAttribute('data-team-index');
-    card.addEventListener('mouseenter', function () { activateMember(idx); });
-    card.addEventListener('focusin', function () { activateMember(idx); });
-    card.addEventListener('click', function () { activateMember(idx); });
+    card.addEventListener('mouseenter', function () { window.__teamManualLock = true; activateMember(idx); });
+    card.addEventListener('focusin', function () { window.__teamManualLock = true; activateMember(idx); });
+    card.addEventListener('click', function () { window.__teamManualLock = true; activateMember(idx); });
   });
 }());
 
@@ -1004,4 +1100,313 @@ window.addEventListener('beforeprint', function () {
     }
   } catch (e) {}
 })();
+
+/* ── Cursor-Tracking Card Sheen & Magnetic CTAs ──────────────────────────── */
+(function initCursorCraft() {
+  if (prefersReducedMotion) return;
+  if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  var sheenCards = document.querySelectorAll('.work-card, .craft-card, .team-card, .service-item, .approach-step, .favour-step');
+  sheenCards.forEach(function (card) {
+    card.addEventListener('mousemove', function (e) {
+      var rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - rect.left).toFixed(1) + 'px');
+      card.style.setProperty('--my', (e.clientY - rect.top).toFixed(1) + 'px');
+    });
+  });
+
+  var magnets = document.querySelectorAll('.btn, .nav-cta');
+  magnets.forEach(function (btn) {
+    btn.addEventListener('mousemove', function (e) {
+      var rect = btn.getBoundingClientRect();
+      var dx = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 10;
+      var dy = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 6;
+      btn.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0)';
+    });
+    btn.addEventListener('mouseleave', function () {
+      btn.style.transform = '';
+    });
+  });
+}());
+
+/* ── Contact Section Ambient 60fps Vector Constellation ──────────────────── */
+(function initCtaAmbientCanvas() {
+  var canvas = document.getElementById('cta-ambient-canvas');
+  var section = document.getElementById('contact');
+  if (!canvas || !section || prefersReducedMotion) return;
+  var ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  var nodes = [];
+  var count = 20;
+  var w = 0;
+  var h = 0;
+  var active = false;
+  var rafId = null;
+  var pointer = { x: -9999, y: -9999 };
+
+  function resize() {
+    var rect = section.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = Math.max(320, rect.width);
+    h = Math.max(320, rect.height);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!nodes.length) {
+      for (var i = 0; i < count; i++) {
+        nodes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.38,
+          vy: (Math.random() - 0.5) * 0.38,
+          r: 1.5 + Math.random() * 1.6
+        });
+      }
+    }
+  }
+
+  function step() {
+    if (!active) { rafId = null; return; }
+    ctx.clearRect(0, 0, w, h);
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var lineRgb = isDark ? '206, 139, 69' : '157, 176, 121';
+    var nodeFill = isDark ? 'rgba(206, 139, 69, 0.52)' : 'rgba(212, 149, 91, 0.48)';
+
+    for (var i = 0; i < nodes.length; i++) {
+      var a = nodes[i];
+      a.x += a.vx;
+      a.y += a.vy;
+      if (a.x < 0 || a.x > w) a.vx *= -1;
+      if (a.y < 0 || a.y > h) a.vy *= -1;
+
+      var pdx = pointer.x - a.x;
+      var pdy = pointer.y - a.y;
+      var pdist = Math.hypot(pdx, pdy);
+      if (pdist > 0 && pdist < 160) {
+        a.x -= (pdx / pdist) * 0.35;
+        a.y -= (pdy / pdist) * 0.35;
+      }
+
+      for (var j = i + 1; j < nodes.length; j++) {
+        var b = nodes[j];
+        var dist = Math.hypot(a.x - b.x, a.y - b.y);
+        if (dist < 170) {
+          var alpha = (1 - dist / 170) * 0.26;
+          ctx.strokeStyle = 'rgba(' + lineRgb + ', ' + alpha.toFixed(3) + ')';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+
+      ctx.fillStyle = nodeFill;
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    rafId = window.requestAnimationFrame(step);
+  }
+
+  section.addEventListener('mousemove', function (e) {
+    var rect = section.getBoundingClientRect();
+    pointer.x = e.clientX - rect.left;
+    pointer.y = e.clientY - rect.top;
+  });
+  section.addEventListener('mouseleave', function () {
+    pointer.x = -9999;
+    pointer.y = -9999;
+  });
+
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        active = entry.isIntersecting;
+        if (active && !rafId) {
+          resize();
+          rafId = window.requestAnimationFrame(step);
+        }
+      });
+    }, { threshold: 0.05 });
+    obs.observe(section);
+  } else {
+    active = true;
+    resize();
+    rafId = window.requestAnimationFrame(step);
+  }
+
+  window.addEventListener('resize', function () {
+    if (active) resize();
+  }, { passive: true });
+}());
+
+/* ── Hero Ambient Architectural Coordinate Canvas ────────────────────────── */
+(function initHeroAmbientCanvas() {
+  var canvas = document.getElementById('hero-ambient-canvas');
+  var hero = document.querySelector('.hero');
+  if (!canvas || !hero || prefersReducedMotion) return;
+  var ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  var w = 0;
+  var h = 0;
+  var active = false;
+  var rafId = null;
+  var pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
+  var marks = [
+    { rx: 0.14, ry: 0.24, r: 16, speed: 0.4 },
+    { rx: 0.84, ry: 0.22, r: 22, speed: -0.35 },
+    { rx: 0.78, ry: 0.72, r: 14, speed: 0.5 },
+    { rx: 0.22, ry: 0.76, r: 18, speed: -0.45 }
+  ];
+
+  function resize() {
+    var stage = canvas.parentElement;
+    if (!stage) return;
+    var rect = stage.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = Math.max(320, rect.width);
+    h = Math.max(320, rect.height);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function step(now) {
+    if (!active) { rafId = null; return; }
+    pointer.x += (pointer.tx - pointer.x) * 0.08;
+    pointer.y += (pointer.ty - pointer.y) * 0.08;
+    var p = parseFloat(hero.style.getPropertyValue('--p') || '0') || 0;
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var lineColor = isDark ? 'rgba(139, 187, 146, 0.11)' : 'rgba(101, 109, 74, 0.11)';
+    var accentColor = isDark ? 'rgba(212, 149, 91, 0.22)' : 'rgba(88, 47, 14, 0.14)';
+
+    ctx.clearRect(0, 0, w, h);
+
+    // Parallaxed crosshair guide lines
+    var gx = w * (0.28 + (pointer.x - 0.5) * 0.04 + p * 0.08);
+    var gy = h * (0.42 + (pointer.y - 0.5) * 0.04 - p * 0.06);
+    ctx.strokeStyle = lineColor;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 8]);
+    ctx.beginPath();
+    ctx.moveTo(gx, 24);
+    ctx.lineTo(gx, h - 24);
+    ctx.moveTo(24, gy);
+    ctx.lineTo(w - 24, gy);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Rotating architectural reticles
+    var t = (now || 0) * 0.001;
+    for (var i = 0; i < marks.length; i++) {
+      var m = marks[i];
+      var mx = w * m.rx + (pointer.x - 0.5) * 18 * (i % 2 === 0 ? 1 : -1);
+      var my = h * m.ry + (pointer.y - 0.5) * 14 - p * 26 * (i % 2 === 0 ? 1 : -1);
+      var ang = t * m.speed + p * Math.PI * 1.5;
+
+      ctx.strokeStyle = accentColor;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(mx, my, m.r, ang, ang + Math.PI * 1.2);
+      ctx.stroke();
+
+      ctx.fillStyle = accentColor;
+      ctx.beginPath();
+      ctx.arc(mx, my, 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    rafId = window.requestAnimationFrame(step);
+  }
+
+  hero.addEventListener('mousemove', function (e) {
+    var rect = hero.getBoundingClientRect();
+    pointer.tx = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
+    pointer.ty = Math.max(0, Math.min(1, (e.clientY - rect.top) / Math.max(1, rect.height)));
+  });
+
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        active = entry.isIntersecting;
+        if (active && !rafId) {
+          resize();
+          rafId = window.requestAnimationFrame(step);
+        }
+      });
+    }, { threshold: 0.02 });
+    obs.observe(hero);
+  } else {
+    active = true;
+    resize();
+    rafId = window.requestAnimationFrame(step);
+  }
+
+  window.addEventListener('resize', function () {
+    if (active) resize();
+  }, { passive: true });
+}());
+
+/* ── Contact Launchpad Interactive Controls (Copy Email & Brief Checklist) ── */
+(function initContactLaunchpad() {
+  var copyBtn = document.getElementById('cta-copy-email');
+  var copyLabel = document.getElementById('cta-copy-label');
+  if (copyBtn && copyLabel) {
+    copyBtn.addEventListener('click', function () {
+      var email = copyBtn.getAttribute('data-email') || 'pickle.corp.studio@gmail.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).catch(function () {});
+      }
+      copyLabel.textContent = 'Copied!';
+      setTimeout(function () {
+        copyLabel.textContent = 'Copy email';
+      }, 2000);
+    });
+  }
+
+  var checkBtns = Array.from(document.querySelectorAll('.cta-check-btn'));
+  var counterEl = document.getElementById('cta-include-counter');
+  var typePills = Array.from(document.querySelectorAll('.cta-type-pill[data-project-type]'));
+  var emailBtn = document.getElementById('cta-email-btn');
+  var selectedType = 'Website';
+
+  function updateMailtoHref() {
+    if (!emailBtn) return;
+    var subject = encodeURIComponent(selectedType + ' Project Idea for Pickle Corp');
+    var body = encodeURIComponent(
+      'Hi Pickle Corp,\n\nProject type: ' + selectedType +
+      '\n\nHere\'s what I\'m building:\n\nWho it\'s for:\n\nThe favour I have in mind:\n'
+    );
+    emailBtn.setAttribute('href', 'mailto:pickle.corp.studio@gmail.com?subject=' + subject + '&body=' + body);
+  }
+
+  if (typePills.length) {
+    typePills.forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        selectedType = pill.getAttribute('data-project-type') || 'Website';
+        typePills.forEach(function (p) {
+          p.classList.toggle('is-active', p === pill);
+        });
+        updateMailtoHref();
+      });
+    });
+  }
+
+  if (checkBtns.length) {
+    checkBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var next = btn.getAttribute('aria-pressed') !== 'true';
+        btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+        var checked = checkBtns.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).length;
+        if (counterEl) {
+          counterEl.textContent = checked === checkBtns.length ? '4 / 4 ready!' : (checked + ' / ' + checkBtns.length + ' checked');
+        }
+      });
+    });
+  }
+}());
 

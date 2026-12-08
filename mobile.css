@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    PICKLE CORP™ — mobile.css
    Bespoke Mobile Experience (<= 768px)
-   Locked Light Tokens (DESIGN.md) + Abyssal Teal Dark Mode (#092328)
+   Locked Light Tokens (DESIGN.md) + Abyssal Teal Dark Mode (#1f1712)
    ═══════════════════════════════════════════════════════════════════════════ */
 
 :root {
@@ -964,57 +964,57 @@ html[data-theme="dark"] #team .m-row::after {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   MOBILE DARK MODE — Abyssal Teal (#092328), Pine (#12544F), Emerald (#2A835F), Mint (#8BBB92)
+   MOBILE DARK MODE — Abyssal Teal (#1f1712), Pine (#3a2c21), Emerald (#8e5f29), Mint (#ce8b45)
    ═══════════════════════════════════════════════════════════════════════════ */
 html[data-theme="dark"] {
-  --dm-deep:    #06181c;
-  --dm-abyss:   #092328;
-  --dm-surface: #0d3336;
-  --dm-pine:    #12544F;
-  --dm-emerald: #2A835F;
-  --dm-mint:    #8BBB92;
+  --dm-deep:    #16100c;
+  --dm-abyss:   #1f1712;
+  --dm-surface: #2b2019;
+  --dm-pine:    #3a2c21;
+  --dm-emerald: #8e5f29;
+  --dm-mint:    #ce8b45;
 }
 html[data-theme="dark"] body {
   background: var(--dm-abyss);
-  color: #f4f8f5;
+  color: #f7f1ea;
 }
 html[data-theme="dark"] .m-scroll-bar { background: var(--dm-mint); }
 html[data-theme="dark"] .m-nav {
-  background: rgba(9, 35, 40, 0.92);
-  border-bottom-color: rgba(139, 187, 146, 0.18);
+  background: rgba(31, 23, 18, 0.92);
+  border-bottom-color: rgba(206, 139, 69, 0.18);
 }
 html[data-theme="dark"] .m-logo-name,
-html[data-theme="dark"] .m-icon-btn { color: #f4f8f5; }
-html[data-theme="dark"] .m-icon-btn { border-color: rgba(139, 187, 146, 0.25); }
+html[data-theme="dark"] .m-icon-btn { color: #f7f1ea; }
+html[data-theme="dark"] .m-icon-btn { border-color: rgba(206, 139, 69, 0.25); }
 html[data-theme="dark"] .m-hero {
   background:
-    radial-gradient(ellipse 80% 55% at 15% 12%, rgba(42, 131, 95, 0.22), transparent 65%),
+    radial-gradient(ellipse 80% 55% at 15% 12%, rgba(142, 95, 41, 0.22), transparent 65%),
     var(--dm-abyss);
-  border-bottom-color: rgba(139, 187, 146, 0.16);
+  border-bottom-color: rgba(206, 139, 69, 0.16);
 }
-html[data-theme="dark"] .m-hero-bg-num { color: rgba(139, 187, 146, 0.08); }
-html[data-theme="dark"] .m-hero-stamp text { fill: #f4f8f5; }
-html[data-theme="dark"] .m-ticker { background: var(--dm-pine); color: #f4f8f5; }
-html[data-theme="dark"] .m-sec { border-bottom-color: rgba(139, 187, 146, 0.16); }
+html[data-theme="dark"] .m-hero-bg-num { color: rgba(206, 139, 69, 0.08); }
+html[data-theme="dark"] .m-hero-stamp text { fill: #f7f1ea; }
+html[data-theme="dark"] .m-ticker { background: var(--dm-pine); color: #f7f1ea; }
+html[data-theme="dark"] .m-sec { border-bottom-color: rgba(206, 139, 69, 0.16); }
 html[data-theme="dark"] .m-sec-dark,
 html[data-theme="dark"] .m-sec-forest { background: var(--dm-deep); }
 html[data-theme="dark"] .m-sec-espresso { background: var(--dm-pine); }
 html[data-theme="dark"] .m-manifesto-box {
   background: var(--dm-abyss);
-  border-color: rgba(139, 187, 146, 0.26);
+  border-color: rgba(206, 139, 69, 0.26);
 }
 html[data-theme="dark"] .m-eyebrow,
 html[data-theme="dark"] .m-hero-h1 .alt,
 html[data-theme="dark"] .m-card-num { color: var(--dm-mint); }
 html[data-theme="dark"] .m-hero-h1 .alt::after { background: var(--dm-emerald); }
 html[data-theme="dark"] .m-lead,
-html[data-theme="dark"] .m-card-desc { color: #c4d8c8; }
+html[data-theme="dark"] .m-card-desc { color: #dfd2c5; }
 html[data-theme="dark"] .m-list,
-html[data-theme="dark"] .m-row { border-color: rgba(139, 187, 146, 0.16); }
+html[data-theme="dark"] .m-row { border-color: rgba(206, 139, 69, 0.16); }
 html[data-theme="dark"] .m-row-accent,
 html[data-theme="dark"] .m-craft-card {
   background: var(--dm-surface);
-  border-color: rgba(139, 187, 146, 0.2);
+  border-color: rgba(206, 139, 69, 0.2);
 }
 html[data-theme="dark"] .m-row-accent[data-step-on="true"] {
   border-color: var(--dm-mint);
@@ -1024,8 +1024,8 @@ html[data-theme="dark"] .m-btn-primary {
   color: var(--dm-abyss);
 }
 html[data-theme="dark"] .m-btn-outline {
-  border-color: rgba(139, 187, 146, 0.4);
-  color: #f4f8f5;
+  border-color: rgba(206, 139, 69, 0.4);
+  color: #f7f1ea;
 }
 html[data-theme="dark"] .m-tab-btn.active,
 html[data-theme="dark"] .m-work-dot.active {
@@ -1033,7 +1033,7 @@ html[data-theme="dark"] .m-work-dot.active {
   color: var(--dm-abyss);
   border-color: var(--dm-mint);
 }
-html[data-theme="dark"] .m-team-num { color: rgba(139, 187, 146, 0.55); }
+html[data-theme="dark"] .m-team-num { color: rgba(206, 139, 69, 0.55); }
 html[data-theme="dark"] .m-footer { background: var(--dm-deep); }
 html[data-theme="dark"] [data-scrub-words] [data-w] { color: rgba(244, 248, 245, 0.6); }
-html[data-theme="dark"] [data-scrub-words] [data-w][data-on="true"] { color: #f4f8f5; }
+html[data-theme="dark"] [data-scrub-words] [data-w][data-on="true"] { color: #f7f1ea; }
