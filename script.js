@@ -282,18 +282,29 @@ updateNav();
           if (craftCounter) craftCounter.textContent = '0' + (craftIdx + 1) + ' / 04';
         }
       }
+      // Favour System 1:1 pinned scroll sync (or in-view fallback on short/mobile screens)
+      if (t.el === favourSection) {
+        var fp = tp;
+        if (window.innerWidth < 900 || vh < 780) {
+          var fStart = t.top - vh * 0.25;
+          var fEnd = t.top + 80;
+          fp = Math.max(0, Math.min(1, (y - fStart) / Math.max(1, fEnd - fStart)));
+          t.el.style.setProperty('--p', fp.toFixed(4));
+        }
+        drawFavourScrubFrame(fp);
+        for (var f = 0; f < favourSteps.length; f++) {
+          if (fp >= 0.12 + f * 0.22) {
+            favourSteps[f].setAttribute('data-favour-on', 'true');
+          } else {
+            favourSteps[f].removeAttribute('data-favour-on');
+          }
+        }
+      }
     }
 
     for (var j = 0; j < viewMetrics.length; j++) {
       var v = viewMetrics[j];
-      var vp;
-      if (v.el === favourSection) {
-        var fStart = v.top - vh * 0.72;
-        var fEnd = v.top + Math.max(100, v.height - vh * 0.85);
-        vp = Math.max(0, Math.min(1, (y - fStart) / Math.max(1, fEnd - fStart)));
-      } else {
-        vp = Math.max(0, Math.min(1, (y + vh - v.top) / (vh + v.height)));
-      }
+      var vp = Math.max(0, Math.min(1, (y + vh - v.top) / (vh + v.height)));
       v.el.style.setProperty('--p', vp.toFixed(4));
 
       if (v.el === servicesSection && serviceItems.length && !window.__serviceManualLock) {
@@ -311,16 +322,6 @@ updateNav();
           if (serviceActiveName && serviceItems[sIdx]) {
             var st = serviceItems[sIdx].querySelector('.service-title');
             if (st) serviceActiveName.textContent = st.textContent.trim();
-          }
-        }
-      }
-      if (v.el === favourSection) {
-        drawFavourScrubFrame(vp);
-        for (var f = 0; f < favourSteps.length; f++) {
-          if (vp >= 0.12 + f * 0.22) {
-            favourSteps[f].setAttribute('data-favour-on', 'true');
-          } else {
-            favourSteps[f].removeAttribute('data-favour-on');
           }
         }
       }
