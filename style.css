@@ -1197,7 +1197,11 @@ html[data-theme="dark"] .approach-step[data-step-on="true"] {
 }
 
 .team-roster {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   border-top: 1px solid var(--border);
+  padding-top: 16px;
 }
 
 .team-roster:hover .team-card:not(:hover) {
@@ -2048,7 +2052,7 @@ html[data-theme="dark"] .hover-peek {
 .services-grid {
   display: flex;
   flex-direction: column;
-  gap: 0;
+  gap: 16px;
 }
 
 .service-item {
@@ -2312,9 +2316,9 @@ html[data-theme="dark"] .hover-peek {
 .approach-steps {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
+  gap: 14px;
+  background: transparent;
+  border: none;
 }
 
 .approach-step {
@@ -6110,19 +6114,19 @@ html[data-motion="on"] .services[data-p="view"] .sg-curve {
   }
   html[data-motion="on"] .approach[data-p="view"] .approach-step:nth-child(1) {
     transform: perspective(1000px)
-      translate3d(calc((var(--p, 0.5) - 0.5) * -36px), calc((1 - clamp(0, calc(var(--p, 0.5) * 2.2), 1)) * 30px), 0)
+      translate3d(0, calc((1 - clamp(0, calc(var(--p, 0.5) * 2.2), 1)) * 30px), 0)
       rotateX(calc((1 - clamp(0, calc(var(--p, 0.5) * 2.2), 1)) * 10deg))
       scale(calc(0.93 + clamp(0, calc(var(--p, 0.5) * 2.2), 1) * 0.07));
   }
   html[data-motion="on"] .approach[data-p="view"] .approach-step:nth-child(2) {
     transform: perspective(1000px)
-      translate3d(calc((var(--p, 0.5) - 0.5) * 36px), calc((1 - clamp(0, calc(var(--p, 0.5) * 1.9), 1)) * 44px), 0)
+      translate3d(0, calc((1 - clamp(0, calc(var(--p, 0.5) * 1.9), 1)) * 44px), 0)
       rotateX(calc((1 - clamp(0, calc(var(--p, 0.5) * 1.9), 1)) * 12deg))
       scale(calc(0.93 + clamp(0, calc(var(--p, 0.5) * 1.9), 1) * 0.07));
   }
   html[data-motion="on"] .approach[data-p="view"] .approach-step:nth-child(3) {
     transform: perspective(1000px)
-      translate3d(calc((var(--p, 0.5) - 0.5) * -36px), calc((1 - clamp(0, calc(var(--p, 0.5) * 1.65), 1)) * 58px), 0)
+      translate3d(0, calc((1 - clamp(0, calc(var(--p, 0.5) * 1.65), 1)) * 58px), 0)
       rotateX(calc((1 - clamp(0, calc(var(--p, 0.5) * 1.65), 1)) * 14deg))
       scale(calc(0.93 + clamp(0, calc(var(--p, 0.5) * 1.65), 1) * 0.07));
   }
@@ -6307,11 +6311,27 @@ html[data-theme="dark"] .hero-headline .word-serif::after {
       skewX(calc(var(--scroll-vel, 0) * -0.58deg));
   }
 
-  /* Favour: 3D cascade across the 4 exchange steps */
+  /* Favour: 3D cascade across the 4 exchange steps (zero downward collision) */
   html[data-motion="on"] .favour[data-p="track"] .favour-step {
     transform: perspective(900px)
-      translate3d(0, calc((1 - clamp(0, calc(var(--p, 0) * 2.2), 1)) * 28px), 0)
-      rotateX(calc((1 - clamp(0, calc(var(--p, 0) * 2.2), 1)) * 10deg));
+      rotateX(calc((1 - clamp(0, calc(var(--p, 0) * 2.2), 1)) * 10deg))
+      scale(calc(0.95 + clamp(0, calc(var(--p, 0) * 2.2), 1) * 0.05));
+  }
+  .favour-steps {
+    margin-bottom: 24px;
+  }
+  @media (max-height: 820px) {
+    .favour {
+      height: auto !important;
+      min-height: auto !important;
+    }
+    .favour-sticky {
+      position: relative !important;
+      top: 0 !important;
+      height: auto !important;
+      padding-top: 88px;
+      padding-bottom: 48px;
+    }
   }
   .favour-step.is-active {
     border-color: rgba(206, 139, 69, 0.65);

@@ -504,14 +504,22 @@ a { color: inherit; }
 }
 
 /* ── Services (#services): Alternating Shear, Line Draw & Tag Motion ────────── */
+#services {
+  overflow-x: clip;
+}
+#services .m-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
 #services .m-row:nth-child(odd) {
   transform: perspective(750px)
-             translate3d(calc((1 - clamp(0, calc(var(--p, 1) * 2.3), 1)) * -34px), calc((1 - clamp(0, calc(var(--p, 1) * 2.3), 1)) * 24px), 0)
+             translate3d(calc((1 - clamp(0, calc(var(--p, 1) * 2.3), 1)) * -16px), 0, 0)
              rotateY(calc((1 - clamp(0, calc(var(--p, 1) * 2.3), 1)) * -6deg));
 }
 #services .m-row:nth-child(even) {
   transform: perspective(750px)
-             translate3d(calc((1 - clamp(0, calc(var(--p, 1) * 2.3), 1)) * 34px), calc((1 - clamp(0, calc(var(--p, 1) * 2.3), 1)) * 24px), 0)
+             translate3d(calc((1 - clamp(0, calc(var(--p, 1) * 2.3), 1)) * 16px), 0, 0)
              rotateY(calc((1 - clamp(0, calc(var(--p, 1) * 2.3), 1)) * 6deg));
 }
 #services .m-row::after {
