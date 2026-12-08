@@ -1277,20 +1277,30 @@ html[data-theme="dark"] .m-cta-bg { color: rgba(206, 139, 69, 0.11); }
   animation: m-dot-pulse 2s ease-in-out infinite;
 }
 .m-hero-bg-num {
-  transform: translate3d(calc(var(--hero-p, 0) * -28px), calc(var(--hero-p, 0) * 32px), 0)
-             scale(calc(1 + var(--hero-p, 0) * 0.25))
-             rotate(calc(var(--hero-p, 0) * -8deg));
+  transform: translate3d(calc(var(--hero-p, 0) * -42px), calc(var(--hero-p, 0) * 44px), 0)
+             scale(calc(1 + var(--hero-p, 0) * 0.65))
+             rotate(calc(var(--hero-p, 0) * -14deg));
 }
 .m-hero-h1 {
-  transform: translate3d(0, calc(var(--hero-p, 0) * -18px), 0);
+  transform: perspective(900px)
+             translate3d(0, calc(var(--hero-p, 0) * -28px), 0)
+             rotateX(calc(var(--hero-p, 0) * -10deg));
 }
 .m-hero-lead {
-  transform: translate3d(calc(var(--hero-p, 0) * -14px), calc(var(--hero-p, 0) * -10px), 0);
+  transform: translate3d(calc(var(--hero-p, 0) * -20px), calc(var(--hero-p, 0) * -14px), 0);
+}
+.m-manifesto-box {
+  transform: scale(calc(0.88 + clamp(0, calc(var(--p, 0.5) * 1.4), 1) * 0.14));
+}
+.m-row,
+.m-row-accent,
+.m-craft-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
 }
 .m-cta-bg {
-  transform: translate3d(calc((var(--p, 0.5) - 0.5) * 48px), 0, 0)
-             scale(calc(0.84 + var(--p, 0.5) * 0.36))
-             rotate(calc((var(--p, 0.5) - 0.5) * 10deg));
+  transform: translate3d(calc((var(--p, 0.5) - 0.5) * 64px), 0, 0)
+             scale(calc(0.76 + var(--p, 0.5) * 0.48))
+             rotate(calc((var(--p, 0.5) - 0.5) * 14deg));
 }
 .m-avatar {
   position: relative;

@@ -1420,9 +1420,9 @@ window.addEventListener('beforeprint', function () {
         var b = heroNodes[hj];
         var dist = Math.hypot(a.x - b.x, a.y - b.y);
         if (dist < 175) {
-          var alpha = (1 - dist / 175) * 0.24;
+          var alpha = (1 - dist / 175) * 0.34;
           ctx.strokeStyle = isDark ? 'rgba(206, 139, 69, ' + alpha.toFixed(3) + ')' : 'rgba(101, 109, 74, ' + alpha.toFixed(3) + ')';
-          ctx.lineWidth = 1;
+          ctx.lineWidth = 1.1;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
@@ -1450,8 +1450,19 @@ window.addEventListener('beforeprint', function () {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Rotating architectural reticles
+    // Rotating architectural reticles + scroll-expanding orbital radar rings
     var t = (now || 0) * 0.001;
+    var orbitR1 = Math.min(w, h) * (0.18 + p * 0.14);
+    var orbitR2 = Math.min(w, h) * (0.28 + p * 0.22);
+    ctx.strokeStyle = isDark ? 'rgba(206, 139, 69, 0.16)' : 'rgba(101, 109, 74, 0.14)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(gx, gy, orbitR1, t * 0.45, t * 0.45 + Math.PI * 1.15);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(gx, gy, orbitR2, -t * 0.32, -t * 0.32 + Math.PI * 0.85);
+    ctx.stroke();
+
     for (var i = 0; i < marks.length; i++) {
       var m = marks[i];
       var mx = w * m.rx + (pointer.x - 0.5) * 18 * (i % 2 === 0 ? 1 : -1);
