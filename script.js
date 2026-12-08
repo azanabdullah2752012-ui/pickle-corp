@@ -245,6 +245,8 @@ updateNav();
     lastScrollY = y;
     var clampedVel = Math.max(-18, Math.min(18, rawVel * 0.35));
     root.style.setProperty('--scroll-vel', clampedVel.toFixed(2));
+    var maxDocScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+    root.style.setProperty('--doc-p', Math.max(0, Math.min(1, y / maxDocScroll)).toFixed(4));
     clearTimeout(velResetTimer);
     velResetTimer = setTimeout(function () {
       root.style.setProperty('--scroll-vel', '0');
@@ -1271,7 +1273,7 @@ window.addEventListener('beforeprint', function () {
     } catch (e) {}
   }
 
-  // 2. Click Shockwave Rings
+  // 2. Click Shockwave Rings + Geometric Spark Burst
   document.addEventListener('pointerdown', function (e) {
     var wave = document.createElement('span');
     wave.className = 'click-shockwave';
@@ -1281,6 +1283,20 @@ window.addEventListener('beforeprint', function () {
     setTimeout(function () {
       if (wave.parentNode) wave.parentNode.removeChild(wave);
     }, 520);
+
+    for (var sp = 0; sp < 6; sp++) {
+      var spark = document.createElement('span');
+      spark.className = 'click-spark';
+      spark.style.left = e.clientX + 'px';
+      spark.style.top = e.clientY + 'px';
+      spark.style.setProperty('--spark-ang', (sp * 60 + (Math.random() * 18 - 9)).toFixed(1) + 'deg');
+      document.body.appendChild(spark);
+      (function (el) {
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 400);
+      })(spark);
+    }
 
     var interactive = e.target && e.target.closest('button, a, [role="tab"], [data-work-index], [data-team-index]');
     if (interactive) {
@@ -1377,11 +1393,12 @@ window.addEventListener('beforeprint', function () {
 
     ctx.clearRect(0, 0, w, h);
 
-    // Interactive particle vector constellation
+    // Interactive particle vector constellation + scroll velocity energy
+    var velBoost = Math.min(2.6, Math.abs(parseFloat(document.documentElement.style.getPropertyValue('--scroll-vel') || '0')) * 0.14);
     for (var hi = 0; hi < heroNodes.length; hi++) {
       var a = heroNodes[hi];
-      a.x += a.vx * (1 + p * 1.4);
-      a.y += a.vy * (1 + p * 1.4);
+      a.x += a.vx * (1 + p * 1.4 + velBoost);
+      a.y += a.vy * (1 + p * 1.4 + velBoost);
       if (a.x < 0 || a.x > w) a.vx *= -1;
       if (a.y < 0 || a.y > h) a.vy *= -1;
 
@@ -1389,8 +1406,14 @@ window.addEventListener('beforeprint', function () {
       var pdy = py - a.y;
       var pdist = Math.hypot(pdx, pdy);
       if (pdist > 0 && pdist < 180) {
-        a.x -= (pdx / pdist) * 0.55;
-        a.y -= (pdy / pdist) * 0.55;
+        a.x -= (pdx / pdist) * 0.65;
+        a.y -= (pdy / pdist) * 0.65;
+        ctx.strokeStyle = accentColor;
+        ctx.lineWidth = 0.7;
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(a.x, a.y);
+        ctx.stroke();
       }
 
       for (var hj = hi + 1; hj < heroNodes.length; hj++) {
@@ -1505,7 +1528,7 @@ window.addEventListener('beforeprint', function () {
     } catch (e) {}
   }
 
-  // 2. Click Shockwave Rings
+  // 2. Click Shockwave Rings + Geometric Spark Burst
   document.addEventListener('pointerdown', function (e) {
     var wave = document.createElement('span');
     wave.className = 'click-shockwave';
@@ -1515,6 +1538,20 @@ window.addEventListener('beforeprint', function () {
     setTimeout(function () {
       if (wave.parentNode) wave.parentNode.removeChild(wave);
     }, 520);
+
+    for (var sp = 0; sp < 6; sp++) {
+      var spark = document.createElement('span');
+      spark.className = 'click-spark';
+      spark.style.left = e.clientX + 'px';
+      spark.style.top = e.clientY + 'px';
+      spark.style.setProperty('--spark-ang', (sp * 60 + (Math.random() * 18 - 9)).toFixed(1) + 'deg');
+      document.body.appendChild(spark);
+      (function (el) {
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 400);
+      })(spark);
+    }
 
     var interactive = e.target && e.target.closest('button, a, [role="tab"], [data-work-index], [data-team-index]');
     if (interactive) {

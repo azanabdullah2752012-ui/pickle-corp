@@ -403,7 +403,27 @@
     document.body.appendChild(wave);
     setTimeout(function () { if (wave.parentNode) wave.parentNode.removeChild(wave); }, 480);
 
+    for (var sp = 0; sp < 6; sp++) {
+      var spark = document.createElement('span');
+      spark.className = 'm-tap-spark';
+      spark.style.left = e.clientX + 'px';
+      spark.style.top = e.clientY + 'px';
+      spark.style.setProperty('--spark-ang', (sp * 60 + (Math.random() * 18 - 9)).toFixed(1) + 'deg');
+      document.body.appendChild(spark);
+      (function (el) {
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 380);
+      })(spark);
+    }
+
     var target = e.target && e.target.closest('button, a, [role="tab"]');
     if (target) playTick(target.classList.contains('m-btn'));
   });
+
+  function updateMobileBeam() {
+    var y = window.scrollY || window.pageYOffset || 0;
+    var maxScroll = Math.max(1, document.documentElement.scrollHeight - (window.innerHeight || 812));
+    document.documentElement.style.setProperty('--m-doc-p', Math.max(0, Math.min(1, y / maxScroll)).toFixed(4));
+  }
+  window.addEventListener('scroll', updateMobileBeam, { passive: true });
+  updateMobileBeam();
 }());
