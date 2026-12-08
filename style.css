@@ -452,10 +452,13 @@ ul, ol { list-style: none; }
   left: 0;
   right: 0;
   z-index: 900;
+  background: rgba(252, 251, 250, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   transition: background var(--dur-base) var(--ease-out),
               backdrop-filter var(--dur-base) var(--ease-out),
               border-color var(--dur-base) var(--ease-out);
-  border-bottom: 1px solid transparent;
+  border-bottom: 1px solid rgba(88, 47, 14, 0.06);
 }
 
 .nav.scrolled {
@@ -3330,6 +3333,10 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
 /* Navigation */
 html[data-theme="dark"] .nav {
   color: var(--text-main);
+  background: rgba(31, 23, 18, 0.80);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: rgba(206, 139, 69, 0.10);
 }
 
 html[data-theme="dark"] .nav.scrolled {
@@ -4767,6 +4774,29 @@ html[data-theme="dark"] .hero-scroll-cue-label {
 @media (prefers-reduced-motion: reduce) {
   .hero-scroll-cue-line {
     animation: none !important;
+  }
+}
+
+/* ── 27: LAPTOP VIEWPORT HERO CLEARANCE (Zero Nav Overlap at 720p/768p) ── */
+@media (min-width: 900px) {
+  html[data-motion="on"] .hero-stage {
+    padding-top: clamp(92px, 12vh, 116px);
+    padding-bottom: clamp(24px, 4.5vh, 52px);
+  }
+  .hero-headline {
+    font-size: clamp(2.9rem, min(8.2vw, 11.2vh), 7.2rem);
+  }
+  .hero-top {
+    margin-bottom: clamp(20px, 3.6vh, 44px);
+  }
+  .hero-bottom {
+    padding-top: clamp(18px, 3.2vh, 42px);
+  }
+  .hero-desc {
+    margin-bottom: clamp(16px, 2.6vh, 30px);
+  }
+  html[data-motion="on"] .hero[data-p="track"] .hero-stamp-wrap {
+    transform: translate3d(0, calc(var(--p, 0) * -16px), 0);
   }
 }
 
