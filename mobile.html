@@ -28,7 +28,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="mobile.css?v=9" />
+  <link rel="stylesheet" href="mobile.css?v=10" />
 </head>
 <body>
 
@@ -371,14 +371,40 @@
     <!-- 09: Contact CTA -->
     <section id="contact" class="m-sec m-sec-espresso" data-p="view">
       <div class="m-cta-bg" aria-hidden="true">Go.</div>
-      <span class="m-eyebrow">Start a Project</span>
+      <div class="m-cta-status-pill">
+        <span class="m-cta-status-dot" aria-hidden="true"></span>
+        <span>Start a Project · Open for New Builds</span>
+      </div>
       <h2 class="m-h2">Got an idea? Let's talk about it.</h2>
       <p class="m-lead" data-scrub-words>
         Tell us what you're building, who it's for, and what kind of favour you have in mind.
       </p>
+
+      <div class="m-cta-brief">
+        <div class="m-cta-brief-head">
+          <span class="m-cta-brief-title">What to include</span>
+          <span class="m-cta-brief-counter" id="m-include-counter">0 / 4 checked</span>
+        </div>
+        <div class="m-cta-type-pills" role="group" aria-label="Select project type">
+          <button type="button" class="m-type-pill is-active" data-project-type="Website">Website</button>
+          <button type="button" class="m-type-pill" data-project-type="Landing Page">Landing Page</button>
+          <button type="button" class="m-type-pill" data-project-type="Custom Tool">Custom Tool</button>
+          <button type="button" class="m-type-pill" data-project-type="Experiment">Experiment</button>
+        </div>
+        <div class="m-cta-checklist">
+          <button type="button" class="m-check-btn" aria-pressed="false"><span class="m-check-num">01</span><span>Short description of your idea</span></button>
+          <button type="button" class="m-check-btn" aria-pressed="false"><span class="m-check-num">02</span><span>Who it's for &amp; rough scope</span></button>
+          <button type="button" class="m-check-btn" aria-pressed="false"><span class="m-check-num">03</span><span>What kind of favour you have in mind</span></button>
+          <button type="button" class="m-check-btn" aria-pressed="false"><span class="m-check-num">04</span><span>Any links or references</span></button>
+        </div>
+      </div>
+
       <div class="m-btn-row">
-        <a href="mailto:pickle.corp.studio@gmail.com?subject=Project%20Idea%20for%20Pickle%20Corp" class="m-btn m-btn-cream">Email us →</a>
+        <a href="mailto:pickle.corp.studio@gmail.com?subject=Website%20Project%20Idea%20for%20Pickle%20Corp" class="m-btn m-btn-cream" id="m-email-btn">Email us →</a>
         <a href="https://wa.me/917010059290" target="_blank" rel="noopener noreferrer" class="m-btn m-btn-outline-cream">WhatsApp ↗</a>
+        <button type="button" class="m-btn m-btn-outline-cream" id="m-copy-email" data-email="pickle.corp.studio@gmail.com">
+          <span id="m-copy-label">Copy email</span>
+        </button>
       </div>
     </section>
 
@@ -396,6 +422,6 @@
     <p style="color:rgba(252,251,250,0.7); font-size:0.78rem;">© Pickle Corp — Creative Technology Collective</p>
   </footer>
 
-  <script src="mobile.js?v=8"></script>
+  <script src="mobile.js?v=10"></script>
 </body>
 </html>

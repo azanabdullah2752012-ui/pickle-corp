@@ -239,3 +239,47 @@
   }, { passive: true });
   window.addEventListener('resize', function () { cache(); frame(); }, { passive: true });
 }());
+
+/* ── Mobile Contact Launchpad (Copy Email, Project Pills, Brief Checklist) ── */
+(function initMobileContact() {
+  var copyBtn = document.getElementById('m-copy-email');
+  var copyLabel = document.getElementById('m-copy-label');
+  if (copyBtn && copyLabel) {
+    copyBtn.addEventListener('click', function () {
+      var email = copyBtn.getAttribute('data-email') || 'pickle.corp.studio@gmail.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).catch(function () {});
+      }
+      copyLabel.textContent = 'Copied!';
+      setTimeout(function () { copyLabel.textContent = 'Copy email'; }, 2000);
+    });
+  }
+
+  var pills = Array.from(document.querySelectorAll('.m-type-pill[data-project-type]'));
+  var emailBtn = document.getElementById('m-email-btn');
+  var selectedType = 'Website';
+  pills.forEach(function (pill) {
+    pill.addEventListener('click', function () {
+      selectedType = pill.getAttribute('data-project-type') || 'Website';
+      pills.forEach(function (p) { p.classList.toggle('is-active', p === pill); });
+      if (emailBtn) {
+        var subject = encodeURIComponent(selectedType + ' Project Idea for Pickle Corp');
+        var body = encodeURIComponent('Hi Pickle Corp,\n\nProject type: ' + selectedType + '\n\nIdea:\n');
+        emailBtn.setAttribute('href', 'mailto:pickle.corp.studio@gmail.com?subject=' + subject + '&body=' + body);
+      }
+    });
+  });
+
+  var checks = Array.from(document.querySelectorAll('.m-check-btn'));
+  var counterEl = document.getElementById('m-include-counter');
+  checks.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var next = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+      var count = checks.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).length;
+      if (counterEl) {
+        counterEl.textContent = count === checks.length ? '4 / 4 ready!' : (count + ' / ' + checks.length + ' checked');
+      }
+    });
+  });
+}());
