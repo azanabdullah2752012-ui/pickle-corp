@@ -7,15 +7,15 @@
 /* ── Design Tokens (Locked Palette — Do Not Modify) ───────────────────────── */
 :root {
   /* Brand Colours (Warm Linen, Deep Umber, Cognac, Champagne & Gold — Zero Gray) */
-  --bg-cream:       #F2EEE6;
-  --bg-dark:        #1C2433;
-  --c1-espresso:    #4A362A;
-  --c2-chestnut:    #4A362A;
-  --c3-wood:        #6B5C4E;
-  --c5-tan:         #D6CCB8;
-  --c6-sage:        #2E3D2F;
-  --c9-deep-forest: #1E291F;
-  --pc-blue:        #B8975A;
+  --bg-cream:       #fcfbfa;
+  --bg-dark:        #141210;
+  --c1-espresso:    #582f0e;
+  --c2-chestnut:    #744c26;
+  --c3-wood:        #744c26;
+  --c5-tan:         #b6ad90;
+  --c6-sage:        #57603c;
+  --c9-deep-forest: #333d29;
+  --pc-blue:        #1679fa;
 
   /* Semantic roles */
   --text-on-cream:  var(--bg-dark);
@@ -3284,12 +3284,12 @@ html.theme-transitioning *::after {
    Abyssal Teal (#1f1712), Pine (#3a2c21), Emerald (#8e5f29), Mint Sage (#ce8b45)
    ══════════════════════════════════════════════════════════════════════════ */
 html[data-theme="dark"] {
-  --dm-deep:           #141A26;
-  --dm-abyss:          #1C2433;
-  --dm-surface:        #2E3D2F;
-  --dm-pine:           #4A362A;
-  --dm-emerald:        #8C8B6F;
-  --dm-mint:           #B8975A;
+  --dm-deep:           #16100c;
+  --dm-abyss:          #1f1712;
+  --dm-surface:        #2b2019;
+  --dm-pine:           #3a2c21;
+  --dm-emerald:        #8e5f29;
+  --dm-mint:           #ce8b45;
 
   --bg-page:           var(--dm-abyss);
   --bg-surface:        var(--dm-surface);
