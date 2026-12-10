@@ -1436,6 +1436,19 @@ html[data-theme="dark"] .m-tap-spark {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 8px 22px rgba(0, 0, 0, 0.16);
 }
 .m-work-slide,
-.m-cta-brief {
+.m-cta-brief,
+.m-manifesto-box {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 40px rgba(0, 0, 0, 0.26);
+}
+.m-work-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(206, 139, 69, 0.16);
+  border: 1px solid rgba(206, 139, 69, 0.55);
+  color: #f7f1ea;
+  font-weight: 700;
+  font-size: 0.82rem;
 }
