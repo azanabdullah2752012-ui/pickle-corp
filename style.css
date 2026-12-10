@@ -6,16 +6,16 @@
 
 /* ── Design Tokens (Locked Palette — Do Not Modify) ───────────────────────── */
 :root {
-  /* Brand Colours (Warm Alabaster, Roasted Espresso & Burnished Amber Light Mode) */
-  --bg-cream:       #F6F1EA;
-  --bg-dark:        #1A1410;
-  --c1-espresso:    #4A2511;
-  --c2-chestnut:    #6E472B;
-  --c3-wood:        #6E472B;
-  --c5-tan:         #D9C8B2;
-  --c6-sage:        #8E5F29;
-  --c9-deep-forest: #3B1D0D;
-  --pc-blue:        #8E5F29;
+  /* Brand Colours */
+  --bg-cream:       #fcfbfa;
+  --bg-dark:        #141210;
+  --c1-espresso:    #582f0e;
+  --c2-chestnut:    #744c26;
+  --c3-wood:        #744c26;
+  --c5-tan:         #b6ad90;
+  --c6-sage:        #57603c;
+  --c9-deep-forest: #333d29;
+  --pc-blue:        #1679fa;
 
   /* Semantic roles */
   --text-on-cream:  var(--bg-dark);
