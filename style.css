@@ -7,15 +7,15 @@
 /* ── Design Tokens (Locked Palette — Do Not Modify) ───────────────────────── */
 :root {
   /* Brand Colours (The Modern Archivist — Alabaster & Rich Espresso Light Mode) */
-  --bg-cream:       #F7F5F0;
-  --bg-dark:        #262322;
-  --c1-espresso:    #8B4F24;
-  --c2-chestnut:    #6E655E;
-  --c3-wood:        #6E655E;
-  --c5-tan:         #EFECE6;
-  --c6-sage:        #A36B39;
-  --c9-deep-forest: #6E3D1A;
-  --pc-blue:        #A36B39;
+  --bg-cream:       #F8F6F2;
+  --bg-dark:        #0F172A;
+  --c1-espresso:    #0F172A;
+  --c2-chestnut:    #475569;
+  --c3-wood:        #475569;
+  --c5-tan:         #EFECE4;
+  --c6-sage:        #C5A059;
+  --c9-deep-forest: #1E293B;
+  --pc-blue:        #C5A059;
 
   /* Semantic roles */
   --text-on-cream:  var(--bg-dark);
