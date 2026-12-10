@@ -8,8 +8,8 @@
 :root {
   /* Brand Colours (Warm Linen, Deep Umber, Cognac, Champagne & Gold — Zero Gray) */
   --bg-cream:       #E9DFD3;
-  --bg-dark:        #3A342F;
-  --c1-espresso:    #3A342F;
+  --bg-dark:        #141210;
+  --c1-espresso:    #582f0e;
   --c2-chestnut:    #6E4E37;
   --c3-wood:        #6E4E37;
   --c5-tan:         #D8C3A5;
@@ -3284,12 +3284,12 @@ html.theme-transitioning *::after {
    Abyssal Teal (#1f1712), Pine (#3a2c21), Emerald (#8e5f29), Mint Sage (#ce8b45)
    ══════════════════════════════════════════════════════════════════════════ */
 html[data-theme="dark"] {
-  --dm-deep:           #2c2723;
-  --dm-abyss:          #3A342F;
-  --dm-surface:        #4D3B2C;
-  --dm-pine:           #6E4E37;
-  --dm-emerald:        #D8C3A5;
-  --dm-mint:           #B08D57;
+  --dm-deep:           #16100c;
+  --dm-abyss:          #1f1712;
+  --dm-surface:        #2b2019;
+  --dm-pine:           #3a2c21;
+  --dm-emerald:        #8e5f29;
+  --dm-mint:           #ce8b45;
 
   --bg-page:           var(--dm-abyss);
   --bg-surface:        var(--dm-surface);
