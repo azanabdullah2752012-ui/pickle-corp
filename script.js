@@ -113,6 +113,7 @@ updateNav();
   });
 
   var root = document.documentElement;
+  var topBeam = document.getElementById('top-scroll-beam');
   var tracks = Array.from(document.querySelectorAll('[data-p="track"]'));
   var views = Array.from(document.querySelectorAll('[data-p="view"]'));
   var servicesSection = document.getElementById('services');
@@ -241,16 +242,10 @@ updateNav();
   function applyScrollFrame() {
     ticking = false;
     var y = window.scrollY || window.pageYOffset || 0;
-    var rawVel = y - lastScrollY;
-    lastScrollY = y;
-    var clampedVel = Math.max(-18, Math.min(18, rawVel * 0.35));
-    root.style.setProperty('--scroll-vel', clampedVel.toFixed(2));
-    var maxDocScroll = Math.max(1, document.documentElement.scrollHeight - vh);
-    root.style.setProperty('--doc-p', Math.max(0, Math.min(1, y / maxDocScroll)).toFixed(4));
-    clearTimeout(velResetTimer);
-    velResetTimer = setTimeout(function () {
-      root.style.setProperty('--scroll-vel', '0');
-    }, 90);
+    if (topBeam) {
+      var maxDocScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      topBeam.style.transform = 'scaleX(' + Math.max(0, Math.min(1, y / maxDocScroll)).toFixed(4) + ')';
+    }
 
     for (var i = 0; i < trackMetrics.length; i++) {
       var t = trackMetrics[i];

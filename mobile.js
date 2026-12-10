@@ -419,19 +419,12 @@
     if (target) playTick(target.classList.contains('m-btn'));
   });
 
-  var lastMY = window.scrollY || 0;
-  var mVelTimer = null;
+  var mBeam = document.querySelector('.m-top-scroll-beam');
   function updateMobileBeam() {
+    if (!mBeam) return;
     var y = window.scrollY || window.pageYOffset || 0;
-    var vel = Math.max(-12, Math.min(12, (y - lastMY) * 0.35));
-    lastMY = y;
     var maxScroll = Math.max(1, document.documentElement.scrollHeight - (window.innerHeight || 812));
-    document.documentElement.style.setProperty('--m-doc-p', Math.max(0, Math.min(1, y / maxScroll)).toFixed(4));
-    document.documentElement.style.setProperty('--m-scroll-vel', vel.toFixed(2));
-    clearTimeout(mVelTimer);
-    mVelTimer = setTimeout(function () {
-      document.documentElement.style.setProperty('--m-scroll-vel', '0');
-    }, 90);
+    mBeam.style.transform = 'scaleX(' + Math.max(0, Math.min(1, y / maxScroll)).toFixed(4) + ')';
   }
   window.addEventListener('scroll', updateMobileBeam, { passive: true });
   updateMobileBeam();
