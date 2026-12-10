@@ -1479,3 +1479,27 @@ html[data-theme="dark"] .m-tap-spark {
 .m-cta-status-dot {
   box-shadow: 0 0 0 5px rgba(139, 187, 146, 0.25);
 }
+
+/* Mobile Standards Grid */
+.m-standards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+.m-standard-card {
+  background: rgba(252, 251, 250, 0.04);
+  border: 1px solid rgba(206, 139, 69, 0.3);
+  border-top: 3px solid #ce8b45;
+  border-radius: 10px;
+  padding: 16px 14px;
+}
+.m-standard-val {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #ce8b45;
+  margin-bottom: 6px;
+}

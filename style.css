@@ -6927,6 +6927,156 @@ html[data-theme="dark"] .hero-bg-num {
   }
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   37. ENGINEERING STANDARDS (#standards) & LIVE LABS (#labs)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.standards {
+  background: var(--bg-dark);
+  color: var(--bg-cream);
+  border-top: 1px solid rgba(206, 139, 69, 0.18);
+  border-bottom: 1px solid rgba(206, 139, 69, 0.18);
+}
+
+.standards-head {
+  margin-bottom: var(--space-12);
+}
+
+.standards-head .type-h2 {
+  color: var(--bg-cream);
+  margin-top: 10px;
+}
+
+.standards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.standard-card {
+  background: rgba(252, 251, 250, 0.03);
+  border: 1px solid rgba(206, 139, 69, 0.25);
+  border-top: 3px solid #ce8b45;
+  border-radius: 10px;
+  padding: 26px 22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 40px rgba(0, 0, 0, 0.3);
+}
+
+.standard-val {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: #ce8b45;
+  margin-bottom: 10px;
+}
+
+.standard-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--bg-cream);
+  margin-bottom: 8px;
+}
+
+.standard-desc {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #dcd6cc;
+}
+
+.labs {
+  background: var(--bg-cream);
+  border-top: 1px solid var(--border);
+}
+
+html[data-theme="dark"] .labs {
+  background: var(--dm-deep);
+  border-top-color: rgba(206, 139, 69, 0.18);
+}
+
+.labs-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: var(--space-10);
+}
+
+.labs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.lab-card {
+  background: rgba(88, 47, 14, 0.04);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--c6-sage);
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+}
+
+html[data-theme="dark"] .lab-card {
+  background: rgba(206, 139, 69, 0.06);
+  border-color: rgba(206, 139, 69, 0.24);
+  border-left-color: #ce8b45;
+}
+
+.lab-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.lab-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8bbb92;
+  box-shadow: 0 0 0 4px rgba(139, 187, 146, 0.22);
+}
+
+.lab-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c2-chestnut);
+}
+
+html[data-theme="dark"] .lab-tag {
+  color: #ce8b45;
+}
+
+.lab-title {
+  font-size: 1.12rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.lab-desc {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--c2-chestnut);
+}
+
+html[data-theme="dark"] .lab-desc {
+  color: #dcd6cc;
+}
+
+@media (max-width: 1024px) {
+  .standards-grid { grid-template-columns: repeat(2, 1fr); }
+  .labs-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .standards-grid { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 899px) {
   .telemetry-hud {
     display: none;
