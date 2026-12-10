@@ -7470,6 +7470,24 @@ html[data-theme="dark"] section[data-p] {
 }
 
 @media (min-width: 900px) {
+  html[data-motion="on"] .hero[data-p="track"] .hero-line-1 {
+    transform: translate3d(calc(var(--p, 0) * -12cqi), 0, 0) !important;
+  }
+  html[data-motion="on"] .hero[data-p="track"] .hero-line-2 {
+    transform: translate3d(calc(var(--p, 0) * 12cqi), 0, 0) !important;
+  }
+  html[data-motion="on"] .hero[data-p="track"] .hero-line-3 {
+    transform: translate3d(calc(var(--p, 0) * -8cqi), 0, 0) scale(calc(1 + var(--p, 0) * 0.1)) !important;
+  }
+
+  /* vo.uy Scroll-Driven Variable Font Weight Scrub */
+  html[data-motion="on"] .manifesto[data-p="track"] .manifesto-statement {
+    font-weight: calc(400 + 480 * clamp(0, calc(var(--p, 0) * 1.4), 1));
+  }
+  html[data-motion="on"] .favour[data-p="track"] .favour-headline {
+    font-weight: calc(500 + 400 * clamp(0, calc(var(--p, 0) * 1.6), 1));
+  }
+
   html[data-motion="on"] .team[data-p="view"] .team-card:nth-child(odd) {
     transform: perspective(900px)
       translate3d(calc((1 - clamp(0, calc(var(--p, 0.5) * 2.1), 1)) * 42px), 0, 0)

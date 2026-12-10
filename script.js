@@ -1379,7 +1379,11 @@ window.addEventListener('beforeprint', function () {
     if (!active) { rafId = null; return; }
     pointer.x += (pointer.tx - pointer.x) * 0.1;
     pointer.y += (pointer.ty - pointer.y) * 0.1;
-    var p = parseFloat(hero.style.getPropertyValue('--p') || '0') || 0;
+    // 3D-Scroll-Animation Lerped Progress (0.12 smoothing) + Exploded 3D Octahedron
+    var targetP = parseFloat(hero.style.getPropertyValue('--p') || '0') || 0;
+    if (typeof hero._lerpP !== 'number') hero._lerpP = targetP;
+    hero._lerpP += (targetP - hero._lerpP) * 0.12;
+    var p = hero._lerpP;
     var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     var lineColor = isDark ? 'rgba(206, 139, 69, 0.22)' : 'rgba(101, 109, 74, 0.2)';
     var accentColor = isDark ? 'rgba(206, 139, 69, 0.42)' : 'rgba(142, 95, 41, 0.34)';
