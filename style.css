@@ -6,15 +6,16 @@
 
 /* ── Design Tokens (Locked Palette — Do Not Modify) ───────────────────────── */
 :root {
-  /* Brand Colours */
-  --bg-cream:       #fcfbfa;
-  --bg-dark:        #141210;
-  --c1-espresso:    #582f0e;
-  --c2-chestnut:    #744c26;
-  --c3-wood:        #744c26;
-  --c5-tan:         #b6ad90;
-  --c6-sage:        #57603c;
-  --c9-deep-forest: #333d29;
+  /* Brand Colours (Light Mode Custom Palette) */
+  --bg-cream:       #efede7;
+  --bg-dark:        #0d1846;
+  --c1-espresso:    #0d1846;
+  --c2-chestnut:    #2c6050;
+  --c3-wood:        #2c6050;
+  --c5-tan:         #bca893;
+  --c6-sage:        #2c6050;
+  --c9-deep-forest: #1e463a;
+  --light-butter:   #f7eab9;
   --pc-blue:        #1679fa;
 
   /* Semantic roles */
@@ -23,8 +24,8 @@
   --text-muted:     var(--c3-wood);
   --accent:         var(--c6-sage);
   --accent-warm:    var(--c2-chestnut);
-  --border:         rgba(20, 18, 16, 0.12);
-  --border-dark:    rgba(252, 251, 250, 0.12);
+  --border:         rgba(13, 24, 70, 0.14);
+  --border-dark:    rgba(239, 237, 231, 0.14);
 
   /* Typography */
   --font-display: 'Cabinet Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;

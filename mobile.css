@@ -5,15 +5,16 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 :root {
-  --bg-cream:       #fcfbfa;
-  --bg-dark:        #141210;
-  --c1-espresso:    #582f0e;
-  --c2-chestnut:    #7f4f24;
-  --c3-wood:        #936639;
-  --c5-tan:         #b6ad90;
-  --c6-sage:        #656d4a;
-  --c9-deep-forest: #333d29;
-  --border:         rgba(88, 47, 14, 0.14);
+  --bg-cream:       #efede7;
+  --bg-dark:        #0d1846;
+  --c1-espresso:    #0d1846;
+  --c2-chestnut:    #2c6050;
+  --c3-wood:        #2c6050;
+  --c5-tan:         #bca893;
+  --c6-sage:        #2c6050;
+  --c9-deep-forest: #1e463a;
+  --light-butter:   #f7eab9;
+  --border:         rgba(13, 24, 70, 0.14);
 
   --font-display:   'Cabinet Grotesk', system-ui, sans-serif;
   --font-body:      'Plus Jakarta Sans', system-ui, sans-serif;
