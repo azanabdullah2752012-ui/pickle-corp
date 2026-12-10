@@ -1419,3 +1419,13 @@ html[data-theme="dark"] .m-tap-spark {
     transform: translate(-50%, -50%) rotate(var(--spark-ang, 0deg)) translateX(28px) scaleX(0.25);
   }
 }
+
+/* Mobile scroll-velocity skew & SVG path draw */
+.m-ticker-track {
+  transform: skewX(calc(var(--m-scroll-vel, 0) * -0.45deg));
+  transition: transform 0.12s ease-out;
+}
+#approach .m-path-draw {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: calc(1000 * (1 - clamp(0, calc(var(--p, 0.5) * 1.65), 1)));
+}

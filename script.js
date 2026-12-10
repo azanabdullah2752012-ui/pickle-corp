@@ -1661,3 +1661,56 @@ window.addEventListener('beforeprint', function () {
   }
 }());
 
+/* ── Magnetic Buttons & 3D Specular Card Tilt ─────────────────────────────── */
+(function initInteractivePhysics() {
+  if (prefersReducedMotion) return;
+  if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  // 1. Magnetic pull on primary/outline CTAs (max ±8px)
+  var magTargets = document.querySelectorAll('.btn-primary, .btn-outline, .btn-cream, .btn-outline-cream, .nav-cta');
+  magTargets.forEach(function (el) {
+    var cx = 0, cy = 0, tx = 0, ty = 0, raf = null;
+    function step() {
+      cx += (tx - cx) * 0.2;
+      cy += (ty - cy) * 0.2;
+      el.style.transform = 'translate3d(' + cx.toFixed(2) + 'px, ' + cy.toFixed(2) + 'px, 0)';
+      if (Math.abs(tx - cx) > 0.1 || Math.abs(ty - cy) > 0.1) {
+        raf = requestAnimationFrame(step);
+      } else {
+        raf = null;
+        if (tx === 0 && ty === 0) el.style.transform = '';
+      }
+    }
+    el.addEventListener('mousemove', function (e) {
+      var r = el.getBoundingClientRect();
+      tx = Math.max(-8, Math.min(8, (e.clientX - (r.left + r.width * 0.5)) * 0.22));
+      ty = Math.max(-8, Math.min(8, (e.clientY - (r.top + r.height * 0.5)) * 0.22));
+      if (!raf) raf = requestAnimationFrame(step);
+    });
+    el.addEventListener('mouseleave', function () {
+      tx = 0; ty = 0;
+      if (!raf) raf = requestAnimationFrame(step);
+    });
+  });
+
+  // 2. 3D Card Tilt + Specular Sheen on Spotlight, Launchpad & Active Work Card
+  var tiltCards = document.querySelectorAll('.team-spotlight, .cta-what-to-include');
+  tiltCards.forEach(function (card) {
+    card.addEventListener('mousemove', function (e) {
+      var r = card.getBoundingClientRect();
+      var nx = (e.clientX - r.left) / Math.max(1, r.width);
+      var ny = (e.clientY - r.top) / Math.max(1, r.height);
+      var rx = (0.5 - ny) * 6;
+      var ry = (nx - 0.5) * 6;
+      card.style.setProperty('--mx', (nx * 100).toFixed(1) + '%');
+      card.style.setProperty('--my', (ny * 100).toFixed(1) + '%');
+      card.style.setProperty('--tilt-on', '1');
+      card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+    });
+    card.addEventListener('mouseleave', function () {
+      card.style.setProperty('--tilt-on', '0');
+      card.style.transform = '';
+    });
+  });
+}());
+

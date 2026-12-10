@@ -6439,4 +6439,42 @@ html[data-theme="dark"] .team-card.is-active {
   }
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   33. NEXT-LEVEL INTERACTIVE PHYSICS — MAGNETIC, 3D TILT & SVG PATH DRAW
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@media (hover: hover) and (pointer: fine) {
+  .work-deck-card.is-active,
+  .team-spotlight,
+  .cta-what-to-include {
+    position: relative;
+    will-change: transform;
+  }
+
+  .work-deck-card.is-active::before,
+  .team-spotlight::before,
+  .cta-what-to-include::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--tilt-on, 0);
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(206, 139, 69, 0.14), transparent 65%);
+    transition: opacity 0.25s ease;
+    z-index: 1;
+  }
+}
+
+/* Scroll-scrubbed SVG path drawing */
+html[data-motion="on"] .approach[data-p="view"] .approach-path-draw {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: calc(1000 * (1 - clamp(0, calc(var(--p, 0.5) * 1.6), 1)));
+}
+
+html[data-motion="on"] .craft-reel[data-p="track"] .craft-wave-path,
+html[data-motion="on"] .craft-reel[data-p="track"] .craft-spring-path {
+  stroke-dashoffset: calc(250 * (1 - clamp(0, calc(var(--p, 0.5) * 1.4), 1)));
+}
+
 
