@@ -86,5 +86,6 @@ html[data-theme="dark"] {
 
 ## 11. Modal & Overlay Viewport Contract
 * **Viewport Contract**: `#cmd-palette` `.cmd-dialog` uses `width: min(540px, 92vw)` and `padding-top: min(16vh, 130px)`.
-* **Internal Scroll**: `.cmd-list` sets `max-height: 320px; overflow-y: auto` so long filtered lists scroll internally without overflowing `100vh`.
+* **Internal Scroll & Scrollbar**: `.cmd-list` sets `max-height: 320px; overflow-y: auto; scrollbar-width: thin` (no heavy default scrollbars) so long filtered lists scroll internally without overflowing `100vh`.
+* **Focus Trap**: Opening `#cmd-palette` focuses `#cmd-input`, traps `Tab` cycling inside `.cmd-dialog`, and `Escape` restores focus to `#hud-cmd-btn`.
 * **Viewport QA**: Verified `#cmd-palette` open/close (`Escape`, backdrop click) at `1440×900` with `0` clipping and `0` horizontal overflow.
