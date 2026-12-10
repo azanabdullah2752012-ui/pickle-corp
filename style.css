@@ -7469,6 +7469,19 @@ html[data-theme="dark"] section[data-p] {
   }
 }
 
+@media (min-width: 900px) {
+  html[data-motion="on"] .team[data-p="view"] .team-card:nth-child(odd) {
+    transform: perspective(900px)
+      translate3d(calc((1 - clamp(0, calc(var(--p, 0.5) * 2.1), 1)) * 42px), 0, 0)
+      rotateY(calc((1 - clamp(0, calc(var(--p, 0.5) * 2.1), 1)) * -8deg));
+  }
+  html[data-motion="on"] .team[data-p="view"] .team-card:nth-child(even) {
+    transform: perspective(900px)
+      translate3d(calc((1 - clamp(0, calc(var(--p, 0.5) * 2.1), 1)) * -42px), 0, 0)
+      rotateY(calc((1 - clamp(0, calc(var(--p, 0.5) * 2.1), 1)) * 8deg));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-stamp-wrap,
   .approach-path-flow,

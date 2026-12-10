@@ -1451,11 +1451,11 @@ window.addEventListener('beforeprint', function () {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Rotating architectural reticles + scroll-expanding orbital radar rings + 3D wireframe octahedron
+    // Rotating architectural reticles + scroll-expanding orbital radar rings + MASSIVE 3D wireframe octahedron
     var t = (now || 0) * 0.001;
-    var ox = w * 0.78 + (pointer.x - 0.5) * 32;
-    var oy = h * 0.34 + (pointer.y - 0.5) * 24;
-    var oR = Math.min(w, h) * (0.11 + p * 0.05);
+    var ox = w * 0.74 + (pointer.x - 0.5) * 44;
+    var oy = h * 0.42 + (pointer.y - 0.5) * 32;
+    var oR = Math.min(w, h) * (0.24 + p * 0.12);
     var angY = t * 0.65 + (pointer.x - 0.5) * 1.4 + p * 2.2;
     var angX = t * 0.42 + (pointer.y - 0.5) * 1.1;
     var verts = [
