@@ -6477,4 +6477,258 @@ html[data-motion="on"] .craft-reel[data-p="track"] .craft-spring-path {
   stroke-dashoffset: calc(250 * (1 - clamp(0, calc(var(--p, 0.5) * 1.4), 1)));
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   34. BUILD COMPLEXITY MATRIX, TELEMETRY HUD & COMMAND PALETTE (⌘K)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.scope-matrix {
+  background: rgba(20, 18, 16, 0.55);
+  border: 1px solid rgba(252, 251, 250, 0.14);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+
+.scope-matrix-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.scope-matrix-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #dcd6cc;
+}
+
+.scope-matrix-tier {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(206, 139, 69, 0.18);
+  color: #f7f1ea;
+  border: 1px solid rgba(206, 139, 69, 0.45);
+}
+
+.scope-matrix-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.scope-control-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.scope-control-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #b6ad90;
+}
+
+.scope-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.scope-pill {
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(252, 251, 250, 0.18);
+  background: transparent;
+  color: #dcd6cc;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.scope-pill.is-active {
+  background: #fcfbfa;
+  color: #141210;
+  border-color: #fcfbfa;
+}
+
+.scope-matrix-readout {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid rgba(252, 251, 250, 0.1);
+  font-size: 0.76rem;
+  color: #ce8b45;
+  font-weight: 600;
+}
+
+/* Telemetry HUD */
+.telemetry-hud {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 880;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(20, 18, 16, 0.88);
+  color: #fcfbfa;
+  border: 1px solid rgba(206, 139, 69, 0.35);
+  backdrop-filter: blur(10px);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.hud-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8bbb92;
+}
+
+.hud-sep {
+  opacity: 0.45;
+}
+
+.hud-cmd-btn {
+  background: rgba(252, 251, 250, 0.12);
+  color: #fcfbfa;
+  border: 1px solid rgba(252, 251, 250, 0.22);
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hud-cmd-btn:hover {
+  background: #ce8b45;
+  color: #141210;
+  border-color: #ce8b45;
+}
+
+/* Command Palette (⌘K) */
+.cmd-palette[hidden] {
+  display: none !important;
+}
+
+.cmd-palette {
+  position: fixed;
+  inset: 0;
+  z-index: 980;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: min(16vh, 130px);
+}
+
+.cmd-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 10, 8, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.cmd-dialog {
+  position: relative;
+  width: min(540px, 92vw);
+  background: #1a1512;
+  color: #f7f1ea;
+  border: 1px solid rgba(206, 139, 69, 0.4);
+  border-radius: 12px;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.cmd-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(252, 251, 250, 0.1);
+}
+
+.cmd-prompt {
+  color: #ce8b45;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.cmd-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #fcfbfa;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.cmd-esc {
+  font-size: 0.68rem;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: rgba(252, 251, 250, 0.1);
+  color: #dcd6cc;
+}
+
+.cmd-list {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.cmd-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #f7f1ea;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+}
+
+.cmd-item:hover,
+.cmd-item:focus-visible {
+  background: rgba(206, 139, 69, 0.2);
+  outline: none;
+}
+
+.cmd-item kbd {
+  font-size: 0.68rem;
+  color: #b6ad90;
+  background: rgba(252, 251, 250, 0.08);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+@media (max-width: 899px) {
+  .telemetry-hud {
+    display: none;
+  }
+}
+
 

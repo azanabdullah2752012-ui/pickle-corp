@@ -57,7 +57,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="style.css?v=67" />
+  <link rel="stylesheet" href="style.css?v=68" />
 </head>
 <body>
   <div class="top-scroll-beam" id="top-scroll-beam" aria-hidden="true"></div>
@@ -1177,6 +1177,35 @@
         </div>
 
         <div class="cta-col-right">
+          <div class="scope-matrix reveal reveal-delay-3" id="scope-matrix" aria-label="Build complexity configurator">
+            <div class="scope-matrix-head">
+              <span class="scope-matrix-title">Build Complexity Matrix</span>
+              <span class="scope-matrix-tier" id="scope-tier-badge">Tier 02 · Flagship</span>
+            </div>
+            <div class="scope-matrix-controls">
+              <div class="scope-control-group">
+                <span class="scope-control-label">Motion</span>
+                <div class="scope-pills" data-scope-group="motion">
+                  <button type="button" class="scope-pill" data-scope-val="1">Clean</button>
+                  <button type="button" class="scope-pill is-active" data-scope-val="2">60fps Canvas</button>
+                  <button type="button" class="scope-pill" data-scope-val="3">Full Scrub</button>
+                </div>
+              </div>
+              <div class="scope-control-group">
+                <span class="scope-control-label">Stack</span>
+                <div class="scope-pills" data-scope-group="stack">
+                  <button type="button" class="scope-pill" data-scope-val="1">Single Page</button>
+                  <button type="button" class="scope-pill is-active" data-scope-val="2">Multi-View</button>
+                  <button type="button" class="scope-pill" data-scope-val="3">Web Crypto</button>
+                </div>
+              </div>
+            </div>
+            <div class="scope-matrix-readout">
+              <span id="scope-stack-out">HTML5 · CSS3 · 60fps Canvas</span>
+              <span id="scope-favour-out">Favour: Sponsor Mark + Feedback</span>
+            </div>
+          </div>
+
           <div class="cta-what-to-include reveal reveal-delay-4">
             <div class="cta-include-head">
               <p class="cta-include-title">What to include in your message</p>
@@ -1327,8 +1356,39 @@
     </div>
   </footer>
 
+  <div class="telemetry-hud" id="telemetry-hud" aria-hidden="true">
+    <span class="hud-dot"></span>
+    <span id="hud-fps">60 FPS</span>
+    <span class="hud-sep">·</span>
+    <span id="hud-pct">0%</span>
+    <span class="hud-sep">·</span>
+    <button type="button" class="hud-cmd-btn" id="hud-cmd-btn" title="Open Command Palette (⌘K)">⌘K</button>
+  </div>
+
+  <div class="cmd-palette" id="cmd-palette" role="dialog" aria-modal="true" aria-label="Command Palette" hidden>
+    <div class="cmd-backdrop" id="cmd-backdrop"></div>
+    <div class="cmd-dialog">
+      <div class="cmd-input-row">
+        <span class="cmd-prompt">&gt;_</span>
+        <input type="text" class="cmd-input" id="cmd-input" placeholder="Jump to section or run action..." autocomplete="off" />
+        <kbd class="cmd-esc">ESC</kbd>
+      </div>
+      <div class="cmd-list" id="cmd-list" role="listbox">
+        <button type="button" class="cmd-item" data-cmd-href="#services"><span>01 · Our Arsenal</span><kbd>Section</kbd></button>
+        <button type="button" class="cmd-item" data-cmd-href="#work"><span>02 · Flagship Systems</span><kbd>Section</kbd></button>
+        <button type="button" class="cmd-item" data-cmd-href="#approach"><span>03 · Execution</span><kbd>Section</kbd></button>
+        <button type="button" class="cmd-item" data-cmd-href="#craft-reel"><span>04 · Under The Hood</span><kbd>Section</kbd></button>
+        <button type="button" class="cmd-item" data-cmd-href="#favour"><span>05 · The Favour System</span><kbd>Section</kbd></button>
+        <button type="button" class="cmd-item" data-cmd-href="#team"><span>06 · The Architects</span><kbd>Section</kbd></button>
+        <button type="button" class="cmd-item" data-cmd-href="#contact"><span>07 · Launchpad</span><kbd>Section</kbd></button>
+        <button type="button" class="cmd-item" data-cmd-action="theme"><span>Toggle Dark / Light Theme</span><kbd>Action</kbd></button>
+        <button type="button" class="cmd-item" data-cmd-action="copy"><span>Copy Studio Email</span><kbd>Action</kbd></button>
+      </div>
+    </div>
+  </div>
+
   <div id="hover-peek" class="hover-peek" aria-hidden="true"></div>
   <div id="cursor-reticle" class="cursor-reticle" aria-hidden="true"></div>
-  <script src="script.js?v=65"></script>
+  <script src="script.js?v=66"></script>
 </body>
 </html>

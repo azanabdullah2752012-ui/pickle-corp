@@ -1709,3 +1709,120 @@ window.addEventListener('beforeprint', function () {
   });
 }());
 
+/* ── Build Complexity Matrix, Live Telemetry HUD & Command Palette (⌘K) ───── */
+(function initComplexStudioSystems() {
+  // 1. Build Complexity Matrix
+  var motionVal = 2;
+  var stackVal = 2;
+  var tierBadge = document.getElementById('scope-tier-badge');
+  var stackOut = document.getElementById('scope-stack-out');
+  var favourOut = document.getElementById('scope-favour-out');
+  var motionLabels = { 1: 'Clean CSS', 2: '60fps Canvas', 3: 'Full Scroll-Scrub' };
+  var stackLabels = { 1: 'Single Page', 2: 'Multi-View', 3: 'Web Crypto (AES-256)' };
+  var favourTiers = {
+    2: 'Tier 01 · Sprint — Favour: Credit + Feedback',
+    3: 'Tier 02 · Flagship — Favour: Sponsor Mark + Feedback',
+    4: 'Tier 02 · Flagship — Favour: Sponsor Mark + Network Intro',
+    5: 'Tier 03 · Heavyweight — Favour: Co-Launch + Deep Collaboration',
+    6: 'Tier 04 · Custom Engine — Favour: Full Partnership Trade'
+  };
+
+  function updateScopeMatrix() {
+    var total = motionVal + stackVal;
+    if (tierBadge) tierBadge.textContent = (favourTiers[total] || favourTiers[4]).split(' — ')[0];
+    if (stackOut) stackOut.textContent = 'HTML5 · ' + motionLabels[motionVal] + ' · ' + stackLabels[stackVal];
+    if (favourOut) favourOut.textContent = (favourTiers[total] || favourTiers[4]).split(' — ')[1];
+  }
+
+  document.querySelectorAll('.scope-pills[data-scope-group]').forEach(function (group) {
+    var kind = group.getAttribute('data-scope-group');
+    group.querySelectorAll('.scope-pill').forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        group.querySelectorAll('.scope-pill').forEach(function (p) { p.classList.remove('is-active'); });
+        pill.classList.add('is-active');
+        var v = parseInt(pill.getAttribute('data-scope-val') || '2', 10);
+        if (kind === 'motion') motionVal = v;
+        if (kind === 'stack') stackVal = v;
+        updateScopeMatrix();
+      });
+    });
+  });
+
+  // 2. Live FPS & Scroll % Telemetry HUD (throttled DOM updates)
+  var hudFps = document.getElementById('hud-fps');
+  var hudPct = document.getElementById('hud-pct');
+  if (hudFps && hudPct && !prefersReducedMotion) {
+    var frames = 0;
+    var lastFpsTime = performance.now();
+    function tickHud(now) {
+      frames++;
+      if (now - lastFpsTime >= 600) {
+        var fps = Math.min(120, Math.round((frames * 1000) / (now - lastFpsTime)));
+        hudFps.textContent = fps + ' FPS';
+        frames = 0;
+        lastFpsTime = now;
+      }
+      requestAnimationFrame(tickHud);
+    }
+    requestAnimationFrame(tickHud);
+    window.addEventListener('scroll', function () {
+      var maxS = Math.max(1, document.documentElement.scrollHeight - (window.innerHeight || 900));
+      var pct = Math.round(Math.max(0, Math.min(1, (window.scrollY || 0) / maxS)) * 100);
+      hudPct.textContent = pct + '%';
+    }, { passive: true });
+  }
+
+  // 3. Command Palette (⌘K / Ctrl+K)
+  var palette = document.getElementById('cmd-palette');
+  var backdrop = document.getElementById('cmd-backdrop');
+  var cmdInput = document.getElementById('cmd-input');
+  var hudCmdBtn = document.getElementById('hud-cmd-btn');
+  var cmdItems = palette ? Array.from(palette.querySelectorAll('.cmd-item')) : [];
+
+  function openPalette() {
+    if (!palette) return;
+    palette.hidden = false;
+    if (cmdInput) { cmdInput.value = ''; cmdInput.focus(); }
+    cmdItems.forEach(function (it) { it.style.display = ''; });
+  }
+  function closePalette() {
+    if (palette) palette.hidden = true;
+  }
+
+  if (hudCmdBtn) hudCmdBtn.addEventListener('click', openPalette);
+  if (backdrop) backdrop.addEventListener('click', closePalette);
+  document.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (palette && palette.hidden) openPalette(); else closePalette();
+    } else if (e.key === 'Escape' && palette && !palette.hidden) {
+      closePalette();
+    }
+  });
+  if (cmdInput) {
+    cmdInput.addEventListener('input', function () {
+      var q = cmdInput.value.trim().toLowerCase();
+      cmdItems.forEach(function (it) {
+        it.style.display = it.textContent.toLowerCase().indexOf(q) !== -1 ? '' : 'none';
+      });
+    });
+  }
+  cmdItems.forEach(function (it) {
+    it.addEventListener('click', function () {
+      var href = it.getAttribute('data-cmd-href');
+      var action = it.getAttribute('data-cmd-action');
+      closePalette();
+      if (href) {
+        var target = document.querySelector(href);
+        if (target) target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      } else if (action === 'theme') {
+        var toggle = document.getElementById('theme-toggle');
+        if (toggle) toggle.click();
+      } else if (action === 'copy') {
+        var copyBtn = document.getElementById('cta-copy-email');
+        if (copyBtn) copyBtn.click();
+      }
+    });
+  });
+}());
+
