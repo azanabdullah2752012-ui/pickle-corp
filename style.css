@@ -7501,6 +7501,42 @@ html[data-theme="dark"] section[data-p] {
       translate3d(calc((1 - clamp(0, calc(var(--p, 0.5) * 2.1), 1)) * -42px), 0, 0)
       rotateY(calc((1 - clamp(0, calc(var(--p, 0.5) * 2.1), 1)) * 8deg));
   }
+
+  /* Full-range (0 -> 1) heading glide on Standards, Clientele, Labs & Rules */
+  html[data-motion="on"] .standards[data-p="view"] .standards-head,
+  html[data-motion="on"] .clientele[data-p="view"] .clientele-head,
+  html[data-motion="on"] .labs[data-p="view"] .labs-head,
+  html[data-motion="on"] .rules[data-p="view"] .rules-head {
+    transform: translate3d(calc((var(--p, 0.5) - 0.5) * -72px), 0, 0);
+  }
+}
+
+/* Continuous staggered wave levitation on Standards, Clientele & Labs cards */
+.standard-card,
+.clientele-card,
+.lab-card {
+  animation: cardWaveFloat 4.2s ease-in-out infinite;
+}
+.standard-card:nth-child(2),
+.clientele-card:nth-child(2),
+.lab-card:nth-child(2) { animation-delay: 0.45s; }
+.standard-card:nth-child(3),
+.clientele-card:nth-child(3),
+.lab-card:nth-child(3) { animation-delay: 0.9s; }
+.standard-card:nth-child(4),
+.clientele-card:nth-child(4) { animation-delay: 1.35s; }
+
+@keyframes cardWaveFloat {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .standard-card,
+  .clientele-card,
+  .lab-card {
+    animation: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
