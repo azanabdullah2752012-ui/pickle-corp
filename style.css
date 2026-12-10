@@ -7256,6 +7256,68 @@ html[data-theme="dark"] section[data-p] {
   to   { opacity: 1; transform: translateY(0); }
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   40. BRAND-NEW VISIBLE ANIMATIONS — RING SPIN, CARD SHIMMER & STAT PULSE
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.manifesto-bg-ring {
+  border-style: dashed !important;
+  border-width: 1.5px !important;
+  animation: manifestoRingSpin 26s linear infinite;
+}
+
+@keyframes manifestoRingSpin {
+  0%   { transform: translate(-50%, -50%) rotate(0deg) scale(0.96); }
+  50%  { transform: translate(-50%, -50%) rotate(180deg) scale(1.06); }
+  100% { transform: translate(-50%, -50%) rotate(360deg) scale(0.96); }
+}
+
+.standard-card,
+.lab-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.standard-card::after,
+.lab-card::after {
+  content: "";
+  position: absolute;
+  inset: -40% -120%;
+  background: linear-gradient(115deg, transparent 42%, rgba(206, 139, 69, 0.22) 50%, transparent 58%);
+  transform: translateX(-100%);
+  animation: cardShimmerSweep 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.standard-card:nth-child(2)::after,
+.lab-card:nth-child(2)::after { animation-delay: 0.9s; }
+.standard-card:nth-child(3)::after,
+.lab-card:nth-child(3)::after { animation-delay: 1.8s; }
+.standard-card:nth-child(4)::after { animation-delay: 2.7s; }
+
+@keyframes cardShimmerSweep {
+  0%, 35% { transform: translateX(-100%); }
+  75%, 100% { transform: translateX(100%); }
+}
+
+.hero-meta-stat {
+  animation: statGlowPulse 3.2s ease-in-out infinite;
+}
+
+@keyframes statGlowPulse {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(206, 139, 69, 0)); transform: scale(1); }
+  50%      { filter: drop-shadow(0 0 18px rgba(206, 139, 69, 0.45)); transform: scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .manifesto-bg-ring,
+  .standard-card::after,
+  .lab-card::after,
+  .hero-meta-stat {
+    animation: none !important;
+  }
+}
+
 @media (max-width: 899px) {
   .telemetry-hud {
     display: none;

@@ -1510,3 +1510,28 @@ html[data-theme="dark"] .m-tap-spark {
 html[data-theme="dark"] .m-sec {
   border-top-color: rgba(206, 139, 69, 0.16);
 }
+
+/* Mobile Card Shimmer & Stat Pulse */
+.m-standard-card {
+  position: relative;
+  overflow: hidden;
+}
+.m-standard-card::after {
+  content: "";
+  position: absolute;
+  inset: -40% -120%;
+  background: linear-gradient(115deg, transparent 42%, rgba(206, 139, 69, 0.22) 50%, transparent 58%);
+  animation: mCardShimmer 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes mCardShimmer {
+  0%, 35% { transform: translateX(-100%); }
+  75%, 100% { transform: translateX(100%); }
+}
+.m-hero-stat-num {
+  animation: mStatPulse 3.2s ease-in-out infinite;
+}
+@keyframes mStatPulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.06); }
+}
