@@ -1472,8 +1472,8 @@ window.addEventListener('beforeprint', function () {
       var s = 2.6 / (2.6 - z2 * 0.6);
       return [ox + x1 * oR * s, oy + y2 * oR * s];
     });
-    ctx.strokeStyle = isDark ? 'rgba(206, 139, 69, 0.36)' : 'rgba(101, 109, 74, 0.32)';
-    ctx.lineWidth = 1.3;
+    ctx.strokeStyle = isDark ? 'rgba(206, 139, 69, 0.78)' : 'rgba(74, 54, 35, 0.65)';
+    ctx.lineWidth = 2.2;
     ctx.beginPath();
     for (var ei = 0; ei < edges.length; ei++) {
       var p1 = proj[edges[ei][0]];
@@ -1482,6 +1482,12 @@ window.addEventListener('beforeprint', function () {
       ctx.lineTo(p2[0], p2[1]);
     }
     ctx.stroke();
+    ctx.fillStyle = isDark ? '#ce8b45' : '#4A3623';
+    for (var vi = 0; vi < proj.length; vi++) {
+      ctx.beginPath();
+      ctx.arc(proj[vi][0], proj[vi][1], 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
 
     var orbitR1 = Math.min(w, h) * (0.18 + p * 0.14);
     var orbitR2 = Math.min(w, h) * (0.28 + p * 0.22);
