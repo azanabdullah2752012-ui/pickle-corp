@@ -7470,14 +7470,17 @@ html[data-theme="dark"] section[data-p] {
 }
 
 @media (min-width: 900px) {
+  html[data-motion="on"] .hero[data-p="track"] .hero-stamp-wrap {
+    transform: translate3d(calc(var(--p, 0) * -10cqi), calc(var(--p, 0) * -44px), 0) !important;
+  }
   html[data-motion="on"] .hero[data-p="track"] .hero-line-1 {
-    transform: translate3d(calc(var(--p, 0) * -12cqi), 0, 0) !important;
+    transform: translate3d(calc(var(--p, 0) * 6cqi), 0, 0) !important;
   }
   html[data-motion="on"] .hero[data-p="track"] .hero-line-2 {
-    transform: translate3d(calc(var(--p, 0) * 12cqi), 0, 0) !important;
+    transform: translate3d(calc(var(--p, 0) * 2cqi), 0, 0) !important;
   }
   html[data-motion="on"] .hero[data-p="track"] .hero-line-3 {
-    transform: translate3d(calc(var(--p, 0) * -8cqi), 0, 0) scale(calc(1 + var(--p, 0) * 0.1)) !important;
+    transform: translate3d(calc(var(--p, 0) * 8cqi), 0, 0) scale(calc(1 + var(--p, 0) * 0.08)) !important;
   }
 
   /* vo.uy Scroll-Driven Variable Font Weight Scrub */
