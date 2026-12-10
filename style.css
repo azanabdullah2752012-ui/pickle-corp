@@ -7203,6 +7203,19 @@ html[data-theme="dark"] .rule-body {
   .clientele-grid { grid-template-columns: 1fr; }
 }
 
+/* Crisp Section Boundaries & Tighter Vertical Rhythm */
+.team {
+  border-top: 1px solid var(--border);
+}
+html[data-theme="dark"] .team {
+  border-top-color: rgba(206, 139, 69, 0.16);
+}
+.clientele.section-pad,
+.labs.section-pad,
+.rules.section-pad {
+  padding-block: clamp(56px, 7vw, 88px);
+}
+
 @media (max-width: 899px) {
   .telemetry-hud {
     display: none;
