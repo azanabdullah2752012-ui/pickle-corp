@@ -7531,6 +7531,35 @@ html[data-theme="dark"] section[data-p] {
   50%      { translate: 0 -10px; }
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   45. FULL-PAGE CONTINUOUS MOTION — BIGGER WAVE, GLOW PULSE & ICON SPIN
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@keyframes cardWaveFloat {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -16px; }
+}
+
+.standard-card,
+.clientele-card,
+.lab-card {
+  animation-duration: 2.8s !important;
+}
+
+.approach-step,
+.rule-item {
+  animation: cardWaveFloat 3.4s ease-in-out infinite;
+}
+.approach-step:nth-child(2),
+.rule-item:nth-child(2) { animation-delay: 0.4s; }
+.approach-step:nth-child(3),
+.rule-item:nth-child(3) { animation-delay: 0.8s; }
+.rule-item:nth-child(4) { animation-delay: 1.2s; }
+
+.service-glyph-2 {
+  animation: craftSealSpin 6s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .standard-card,
   .clientele-card,
