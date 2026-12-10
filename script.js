@@ -1489,6 +1489,16 @@ window.addEventListener('beforeprint', function () {
       ctx.fill();
     }
 
+    // 3 Orbiting Satellites around the 3D Octahedron
+    for (var si = 0; si < 3; si++) {
+      var sAng = t * (1.1 + si * 0.35) + si * 2.094;
+      var sx = ox + Math.cos(sAng) * oR * (1.45 + si * 0.2);
+      var sy = oy + Math.sin(sAng * 1.15) * oR * 0.72;
+      ctx.beginPath();
+      ctx.arc(sx, sy, 4 - si * 0.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
     var orbitR1 = Math.min(w, h) * (0.18 + p * 0.14);
     var orbitR2 = Math.min(w, h) * (0.28 + p * 0.22);
     ctx.strokeStyle = isDark ? 'rgba(206, 139, 69, 0.16)' : 'rgba(101, 109, 74, 0.14)';

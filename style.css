@@ -7446,6 +7446,29 @@ html[data-theme="dark"] section[data-p] {
   animation: craftSealSpin 12s linear infinite;
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   44. UNAPOLOGETIC KINETIC SWAGGER — METALLIC STATS & TARGETING RETICLE
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.standard-val {
+  background: linear-gradient(110deg, #ce8b45 0%, #ce8b45 38%, #f7f1ea 50%, #ce8b45 62%, #ce8b45 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  animation: wordAltSheen 4.2s ease-in-out infinite;
+}
+
+.hero-headline .word-serif {
+  filter: drop-shadow(0 0 18px rgba(206, 139, 69, 0.25));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cursor-reticle::before {
+    animation: craftSealSpin 6s linear infinite;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-stamp-wrap,
   .approach-path-flow,
