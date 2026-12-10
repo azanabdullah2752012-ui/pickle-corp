@@ -7373,6 +7373,29 @@ html[data-theme="dark"] section[data-p] {
   }
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   42. MAXIMUM FLASHY SPECTACLE — BRIGHTER SWEEPS & GOLDEN HOVER IGNITION
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.hero-headline .word-alt {
+  animation-duration: 3.4s !important;
+  filter: drop-shadow(0 0 22px rgba(206, 139, 69, 0.32));
+}
+
+.cta-what-to-include,
+.team-spotlight {
+  border-color: rgba(206, 139, 69, 0.45) !important;
+  box-shadow: 0 0 48px rgba(206, 139, 69, 0.18), 0 24px 56px rgba(0, 0, 0, 0.38) !important;
+}
+
+.standard-card:hover,
+.clientele-card:hover,
+.lab-card:hover,
+.approach-step:hover {
+  border-color: #ce8b45 !important;
+  box-shadow: 0 0 38px rgba(206, 139, 69, 0.28), 0 18px 44px rgba(0, 0, 0, 0.28) !important;
+}
+
 @media (max-width: 899px) {
   .telemetry-hud {
     display: none;

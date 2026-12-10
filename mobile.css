@@ -1535,3 +1535,8 @@ html[data-theme="dark"] .m-sec {
   0%, 100% { transform: scale(1); }
   50%      { transform: scale(1.06); }
 }
+
+.m-cta-brief {
+  border: 1.5px solid rgba(206, 139, 69, 0.48) !important;
+  box-shadow: 0 0 42px rgba(206, 139, 69, 0.2), 0 20px 44px rgba(0, 0, 0, 0.42) !important;
+}
