@@ -1540,3 +1540,11 @@ html[data-theme="dark"] .m-sec {
   border: 1.5px solid rgba(206, 139, 69, 0.48) !important;
   box-shadow: 0 0 42px rgba(206, 139, 69, 0.2), 0 20px 44px rgba(0, 0, 0, 0.42) !important;
 }
+
+.m-hero-stamp {
+  animation: mStampFloat 4.8s ease-in-out infinite;
+}
+@keyframes mStampFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -8px, 0); }
+}

@@ -7396,6 +7396,63 @@ html[data-theme="dark"] section[data-p] {
   box-shadow: 0 0 38px rgba(206, 139, 69, 0.28), 0 18px 44px rgba(0, 0, 0, 0.28) !important;
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   43. ACTUAL MOVING ANIMATIONS — LEVITATION, SVG FLOW, SONAR & WAVE PULSES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.hero-stamp-wrap {
+  animation: heroStampFloat 4.8s ease-in-out infinite;
+}
+@keyframes heroStampFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -10px, 0); }
+}
+
+.approach-path-flow {
+  animation: approachSignalFlow 2.4s linear infinite;
+}
+@keyframes approachSignalFlow {
+  to { stroke-dashoffset: -42; }
+}
+
+.craft-seal-ring {
+  transform-origin: 120px 32px;
+  animation: craftSealSpin 8s linear infinite;
+}
+@keyframes craftSealSpin {
+  to { transform: rotate(360deg); }
+}
+
+.craft-wave-dot,
+.craft-spring-bead {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: craftDotPulse 2.2s ease-in-out infinite;
+}
+@keyframes craftDotPulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50%      { transform: scale(1.65); opacity: 1; }
+}
+
+.lab-dot {
+  animation: labSonar 2s ease-in-out infinite;
+}
+@keyframes labSonar {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(139, 187, 146, 0.35); }
+  50%      { box-shadow: 0 0 0 8px rgba(139, 187, 146, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stamp-wrap,
+  .approach-path-flow,
+  .craft-seal-ring,
+  .craft-wave-dot,
+  .craft-spring-bead,
+  .lab-dot {
+    animation: none !important;
+  }
+}
+
 @media (max-width: 899px) {
   .telemetry-hud {
     display: none;
