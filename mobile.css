@@ -7,12 +7,12 @@
 :root {
   --bg-cream:       #F7F5F0;
   --bg-dark:        #262322;
-  --c1-espresso:    #A36B39;
+  --c1-espresso:    #8B4F24;
   --c2-chestnut:    #6E655E;
   --c3-wood:        #6E655E;
   --c5-tan:         #EFECE6;
   --c6-sage:        #A36B39;
-  --c9-deep-forest: #845328;
+  --c9-deep-forest: #6E3D1A;
   --border:         rgba(38, 35, 34, 0.14);
 
   --font-display:   'Cabinet Grotesk', system-ui, sans-serif;
