@@ -48,9 +48,9 @@ html[data-theme="dark"] {
 ## 5. Design Read & Taste Dials
 * **Design Read**: Unapologetic, architectural creative-technology collective pairing warm Aged Ivory / Dark Mocha materiality with 60fps scroll-scrubbed choreography.
 * **Taste Dials**:
-  * Density: `6 / 10` (generous editorial breathing room with crisp `1px` section dividers)
-  * Motion Energy: `9 / 10` (1:1 `--p` scroll-scrubbed 3D decks, orbital radar canvas, magnetic CTAs)
-  * Ornament: `3 / 10` (hairline rules, machined inner highlights, zero AI-slop blobs)
+  * `DESIGN_VARIANCE: 7` (asymmetric editorial grids with `1px` section dividers)
+  * `MOTION_INTENSITY: 9` (1:1 `--p` scroll-scrubbed 3D decks, orbital radar canvas, magnetic CTAs)
+  * `VISUAL_DENSITY: 6` (generous breathing room, zero AI-slop blobs)
 
 ## 6. Typography Scale & Hierarchy
 * **Display Hero (`h1`)**: `clamp(3.2rem, 7.2vw, 6.4rem)`, `Cabinet Grotesk` 900, line-height `0.94`, tracking `-0.04em`.
@@ -62,7 +62,7 @@ html[data-theme="dark"] {
 ## 7. Accessibility, Keyboard Navigation & Contrast Math
 * **Deterministic Contrast Math**: All foreground/background pairs verified at WCAG AA (`>= 4.5:1` for body text, `>= 3.0:1` for large headings and UI borders) using relative luminance $L = 0.2126R + 0.7152G + 0.0722B$ and contrast ratio $(L_1 + 0.05) / (L_2 + 0.05)$.
 * **Keyboard Navigation**: Full `Tab` order across all links, buttons, tabs (`role="tab"`), accordions (`aria-expanded`), and `⌘K` / `Escape` Command Palette focus management with visible `:focus-visible` outlines.
-* **Form Validation & API Key Masking**: Contact brief uses client-side checklist & `mailto:` composition with zero secrets or API keys stored or exposed in client code (any future keys must be masked `••••`).
+* **Form Validation & API Key Masking**: Contact brief uses client-side checklist & `mailto:` composition with zero secrets or API keys stored or exposed in client code (any future keys must be masked as `[REDACTED]`).
 
 ## 8. Pre-Flight Proof, Root-Cause Verification & Agent Handoff
 * **Pre-Flight Proof**: Verified `node --check script.js && node --check mobile.js` (exit `0`) and live browser checks at `1440×900`, `1280×720`, and `375×812`.
@@ -70,7 +70,7 @@ html[data-theme="dark"] {
 * **Agent Handoff**: Keep Desktop (`index.html`, `style.css`, `script.js`) and Mobile (`mobile.html`, `mobile.css`, `mobile.js`) separated; preserve Dark Mocha (`html[data-theme="dark"]`) and Aged Ivory (`:root`) tokens.
 
 ## 9. Deterministic Mobile Behavior
-* Mobile (`<= 768px`) routes to `mobile.html` + `mobile.css` + `mobile.js` with `overflow-x: clip`, `100%` fluid single-column/2x2 grids, and touch-safe `>= 44px` tap targets.
+* **Deterministic Mobile Layout**: Breakpoints at `<= 768px` (routes to `mobile.html` + `mobile.css` + `mobile.js`), `>= 900px` (desktop), and `>= 1024px` (wide grid) with `overflow-x: clip`, `100%` fluid single-column/2x2 grids, and touch-safe `>= 44px` tap targets.
 
 ## 10. Visual Layering, Stacking Plan & Overlay Policy
 * **Layer Scale**:
@@ -86,6 +86,6 @@ html[data-theme="dark"] {
 
 ## 11. Modal & Overlay Viewport Contract
 * **Viewport Contract**: `#cmd-palette` `.cmd-dialog` uses `width: min(540px, 92vw)` and `padding-top: min(16vh, 130px)`.
-* **Internal Scroll & Scrollbar**: `.cmd-list` sets `max-height: 320px; overflow-y: auto; scrollbar-width: thin` (no heavy default scrollbars) so long filtered lists scroll internally without overflowing `100vh`.
+* **Internal Scroll & Scrollbar**: `.cmd-list` sets `max-height: 320px; overflow-y: auto; scrollbar-width: thin` with `::-webkit-scrollbar { width: 6px; }` (no heavy scrollbar) so long filtered lists scroll internally without overflowing `100vh`.
 * **Focus Trap**: Opening `#cmd-palette` focuses `#cmd-input`, traps `Tab` cycling inside `.cmd-dialog`, and `Escape` restores focus to `#hud-cmd-btn`.
 * **Viewport QA**: Verified `#cmd-palette` open/close (`Escape`, backdrop click) at `1440×900` with `0` clipping and `0` horizontal overflow.
