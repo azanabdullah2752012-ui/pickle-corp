@@ -4518,7 +4518,7 @@ html[data-motion="on"] .cta-section[data-p="view"] .cta-include-item:nth-child(4
 }
 
 .work-deck-viewport {
-  margin-top: var(--space-8);
+  margin-top: clamp(14px, 2svh, 24px);
   overflow: visible;
 }
 
@@ -4533,10 +4533,10 @@ html[data-motion="on"] .cta-section[data-p="view"] .cta-include-item:nth-child(4
   border: 1px solid rgba(252, 251, 250, 0.1);
   border-top: 2px solid rgba(157, 176, 121, 0.35);
   border-radius: 8px;
-  padding: clamp(18px, 2.2vw, 26px);
+  padding: clamp(14px, 1.8vw, 20px);
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: 12px;
   transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
 }
 .work-deck-card.is-active {
@@ -6723,6 +6723,48 @@ html[data-motion="on"] .craft-reel[data-p="track"] .craft-spring-path {
   background: rgba(252, 251, 250, 0.08);
   padding: 2px 7px;
   border-radius: 4px;
+}
+
+/* ── Flashy Active Rim Glows, Work CTA Pill & Hero Stat Sheen ── */
+.work-card-media {
+  max-height: clamp(165px, 25svh, 235px);
+}
+
+.work-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(206, 139, 69, 0.16);
+  border: 1px solid rgba(206, 139, 69, 0.55);
+  color: #f7f1ea;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.work-deck-card.is-active {
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(206, 139, 69, 0.45);
+}
+
+.service-item[data-service-on="true"],
+.team-card.is-active {
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(206, 139, 69, 0.32);
+}
+
+.hero-meta-stat {
+  background: linear-gradient(135deg, var(--c1-espresso) 0%, var(--c6-sage) 55%, #ce8b45 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html[data-theme="dark"] .hero-meta-stat {
+  background: linear-gradient(135deg, #f7f1ea 0%, #ce8b45 60%, #8e5f29 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @media (max-width: 899px) {
