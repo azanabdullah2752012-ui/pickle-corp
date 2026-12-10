@@ -8,9 +8,9 @@
   --bg-cream:       #E9DFD3;
   --bg-dark:        #3A342F;
   --c1-espresso:    #3A342F;
-  --c2-chestnut:    #8C7A6B;
-  --c3-wood:        #8C7A6B;
-  --c5-tan:         #C1B2A3;
+  --c2-chestnut:    #6E4E37;
+  --c3-wood:        #6E4E37;
+  --c5-tan:         #D8C3A5;
   --c6-sage:        #B08D57;
   --c9-deep-forest: #3A342F;
   --border:         rgba(58, 52, 47, 0.16);
@@ -977,9 +977,9 @@ html[data-theme="dark"] #team .m-row::after {
 html[data-theme="dark"] {
   --dm-deep:    #2c2723;
   --dm-abyss:   #3A342F;
-  --dm-surface: #4b433c;
-  --dm-pine:    #8C7A6B;
-  --dm-emerald: #C1B2A3;
+  --dm-surface: #4D3B2C;
+  --dm-pine:    #6E4E37;
+  --dm-emerald: #D8C3A5;
   --dm-mint:    #B08D57;
 }
 html[data-theme="dark"] body {
