@@ -68,3 +68,23 @@ html[data-theme="dark"] {
 * **Pre-Flight Proof**: Verified `node --check script.js && node --check mobile.js` (exit `0`) and live browser checks at `1440×900`, `1280×720`, and `375×812`.
 * **Root-Cause Verification**: All layout/scroll fixes verified via DOM bounding-box collision checks (`0` overlaps, `0` horizontal overflow).
 * **Agent Handoff**: Keep Desktop (`index.html`, `style.css`, `script.js`) and Mobile (`mobile.html`, `mobile.css`, `mobile.js`) separated; preserve Dark Mocha (`html[data-theme="dark"]`) and Aged Ivory (`:root`) tokens.
+
+## 9. Deterministic Mobile Behavior
+* Mobile (`<= 768px`) routes to `mobile.html` + `mobile.css` + `mobile.js` with `overflow-x: clip`, `100%` fluid single-column/2x2 grids, and touch-safe `>= 44px` tap targets.
+
+## 10. Visual Layering, Stacking Plan & Overlay Policy
+* **Layer Scale**:
+  * `z-base: 1–3` (page content, ambient canvases, watermarks)
+  * `z-sticky: 20` (pinned `#work`, `#manifesto`, `#favour` stages)
+  * `z-hud: 880` (`#telemetry-hud`)
+  * `z-nav: 900` (`#nav` fixed header)
+  * `z-beam: 950` (`#top-scroll-beam` & `body::after` grain)
+  * `z-modal: 980` (`#cmd-palette` Command Palette & mobile drawer)
+  * `z-fx: 9998` (`#cursor-reticle` & `.click-spark`)
+* **Stacking Plan & Portal Policy**: Overlays (`#cmd-palette`, `#mobile-menu`) mount as direct children of `<body>` (`position: fixed; inset: 0`) so no parent `transform` or `overflow: hidden` clips them.
+* **Layer Conflict Matrix**: Fixed `#nav` (`900`) sits above sticky sections (`20`) and below `#cmd-palette` (`980`); `#telemetry-hud` (`880`) stays anchored bottom-right away from `#nav`.
+
+## 11. Modal & Overlay Viewport Contract
+* **Viewport Contract**: `#cmd-palette` `.cmd-dialog` uses `width: min(540px, 92vw)` and `padding-top: min(16vh, 130px)`.
+* **Internal Scroll**: `.cmd-list` sets `max-height: 320px; overflow-y: auto` so long filtered lists scroll internally without overflowing `100vh`.
+* **Viewport QA**: Verified `#cmd-palette` open/close (`Escape`, backdrop click) at `1440×900` with `0` clipping and `0` horizontal overflow.
