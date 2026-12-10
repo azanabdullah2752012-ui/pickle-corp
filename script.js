@@ -1388,7 +1388,13 @@ window.addEventListener('beforeprint', function () {
 
     ctx.clearRect(0, 0, w, h);
 
-    // Interactive particle vector constellation + scroll velocity energy
+    // Interactive particle vector constellation + scroll velocity energy + pointer halo
+    ctx.strokeStyle = accentColor;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(px, py, 22 + Math.sin((now || 0) * 0.004) * 4, 0, Math.PI * 2);
+    ctx.stroke();
+
     var velBoost = Math.min(2.6, Math.abs(parseFloat(document.documentElement.style.getPropertyValue('--scroll-vel') || '0')) * 0.14);
     for (var hi = 0; hi < heroNodes.length; hi++) {
       var a = heroNodes[hi];
@@ -1688,23 +1694,26 @@ window.addEventListener('beforeprint', function () {
     });
   });
 
-  // 2. 3D Card Tilt + Specular Sheen on Spotlight, Launchpad & Active Work Card
-  var tiltCards = document.querySelectorAll('.team-spotlight, .cta-what-to-include');
+  // 2. 3D Card Tilt + Specular Sheen on Spotlight, Launchpad & Grid Cards
+  var tiltCards = document.querySelectorAll('.team-spotlight, .cta-what-to-include, .standard-card, .clientele-card, .lab-card');
   tiltCards.forEach(function (card) {
+    var isGridCard = card.classList.contains('standard-card') || card.classList.contains('clientele-card') || card.classList.contains('lab-card');
     card.addEventListener('mousemove', function (e) {
       var r = card.getBoundingClientRect();
       var nx = (e.clientX - r.left) / Math.max(1, r.width);
       var ny = (e.clientY - r.top) / Math.max(1, r.height);
-      var rx = (0.5 - ny) * 6;
-      var ry = (nx - 0.5) * 6;
       card.style.setProperty('--mx', (nx * 100).toFixed(1) + '%');
       card.style.setProperty('--my', (ny * 100).toFixed(1) + '%');
       card.style.setProperty('--tilt-on', '1');
-      card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+      if (!isGridCard) {
+        var rx = (0.5 - ny) * 6;
+        var ry = (nx - 0.5) * 6;
+        card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+      }
     });
     card.addEventListener('mouseleave', function () {
       card.style.setProperty('--tilt-on', '0');
-      card.style.transform = '';
+      if (!isGridCard) card.style.transform = '';
     });
   });
 }());

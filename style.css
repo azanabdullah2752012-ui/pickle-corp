@@ -7219,6 +7219,43 @@ html[data-theme="dark"] section[data-p] {
   padding-block: clamp(56px, 7vw, 88px);
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   39. IMPECCABLE MOTION POLISH — SPECULAR CARDS & ACCORDION REVEAL
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@media (hover: hover) and (pointer: fine) {
+  .standard-card,
+  .clientele-card,
+  .lab-card {
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .standard-card::before,
+  .clientele-card::before,
+  .lab-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--tilt-on, 0);
+    background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(206, 139, 69, 0.16), transparent 65%);
+    transition: opacity 0.25s ease;
+    z-index: 1;
+  }
+}
+
+.rule-body:not([hidden]) {
+  animation: ruleFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes ruleFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
 @media (max-width: 899px) {
   .telemetry-hud {
     display: none;
