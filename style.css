@@ -6,16 +6,16 @@
 
 /* ── Design Tokens (Locked Palette — Do Not Modify) ───────────────────────── */
 :root {
-  /* Brand Colours (Old Money Fall — Warm, Layered, Timeless) */
-  --bg-cream:       #ece5d8;
-  --bg-dark:        #2b2518;
-  --c1-espresso:    #6e3e22;
-  --c2-chestnut:    #5a4c36;
-  --c3-wood:        #5a4c36;
-  --c5-tan:         #c4a67e;
-  --c6-sage:        #4e4a31;
-  --c9-deep-forest: #3a3723;
-  --pc-blue:        #1679fa;
+  /* Brand Colours (Unified 5-Color Palette) */
+  --bg-cream:       #E9DFD3;
+  --bg-dark:        #3A342F;
+  --c1-espresso:    #3A342F;
+  --c2-chestnut:    #8C7A6B;
+  --c3-wood:        #8C7A6B;
+  --c5-tan:         #C1B2A3;
+  --c6-sage:        #B08D57;
+  --c9-deep-forest: #3A342F;
+  --pc-blue:        #B08D57;
 
   /* Semantic roles */
   --text-on-cream:  var(--bg-dark);
@@ -23,8 +23,8 @@
   --text-muted:     var(--c3-wood);
   --accent:         var(--c6-sage);
   --accent-warm:    var(--c2-chestnut);
-  --border:         rgba(43, 37, 24, 0.14);
-  --border-dark:    rgba(236, 229, 216, 0.14);
+  --border:         rgba(58, 52, 47, 0.16);
+  --border-dark:    rgba(233, 223, 211, 0.16);
 
   /* Typography */
   --font-display: 'Cabinet Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -3284,12 +3284,12 @@ html.theme-transitioning *::after {
    Abyssal Teal (#1f1712), Pine (#3a2c21), Emerald (#8e5f29), Mint Sage (#ce8b45)
    ══════════════════════════════════════════════════════════════════════════ */
 html[data-theme="dark"] {
-  --dm-deep:           #141a26;
-  --dm-abyss:          #1c2433;
-  --dm-surface:        #2e3d2f;
-  --dm-pine:           #4a362a;
-  --dm-emerald:        #8c8b6f;
-  --dm-mint:           #b8975a;
+  --dm-deep:           #2c2723;
+  --dm-abyss:          #3A342F;
+  --dm-surface:        #4b433c;
+  --dm-pine:           #8C7A6B;
+  --dm-emerald:        #C1B2A3;
+  --dm-mint:           #B08D57;
 
   --bg-page:           var(--dm-abyss);
   --bg-surface:        var(--dm-surface);

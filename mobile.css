@@ -5,15 +5,15 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 :root {
-  --bg-cream:       #ece5d8;
-  --bg-dark:        #2b2518;
-  --c1-espresso:    #6e3e22;
-  --c2-chestnut:    #5a4c36;
-  --c3-wood:        #5a4c36;
-  --c5-tan:         #c4a67e;
-  --c6-sage:        #4e4a31;
-  --c9-deep-forest: #3a3723;
-  --border:         rgba(43, 37, 24, 0.14);
+  --bg-cream:       #E9DFD3;
+  --bg-dark:        #3A342F;
+  --c1-espresso:    #3A342F;
+  --c2-chestnut:    #8C7A6B;
+  --c3-wood:        #8C7A6B;
+  --c5-tan:         #C1B2A3;
+  --c6-sage:        #B08D57;
+  --c9-deep-forest: #3A342F;
+  --border:         rgba(58, 52, 47, 0.16);
 
   --font-display:   'Cabinet Grotesk', system-ui, sans-serif;
   --font-body:      'Plus Jakarta Sans', system-ui, sans-serif;
@@ -975,12 +975,12 @@ html[data-theme="dark"] #team .m-row::after {
    MOBILE DARK MODE — Abyssal Teal (#1f1712), Pine (#3a2c21), Emerald (#8e5f29), Mint (#ce8b45)
    ═══════════════════════════════════════════════════════════════════════════ */
 html[data-theme="dark"] {
-  --dm-deep:    #141a26;
-  --dm-abyss:   #1c2433;
-  --dm-surface: #2e3d2f;
-  --dm-pine:    #4a362a;
-  --dm-emerald: #8c8b6f;
-  --dm-mint:    #b8975a;
+  --dm-deep:    #2c2723;
+  --dm-abyss:   #3A342F;
+  --dm-surface: #4b433c;
+  --dm-pine:    #8C7A6B;
+  --dm-emerald: #C1B2A3;
+  --dm-mint:    #B08D57;
 }
 html[data-theme="dark"] body {
   background: var(--dm-abyss);
