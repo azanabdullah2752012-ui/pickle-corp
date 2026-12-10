@@ -1824,5 +1824,15 @@ window.addEventListener('beforeprint', function () {
       }
     });
   });
+
+  // 4. Rules of Engagement Accordion (#rules)
+  document.querySelectorAll('.rule-trigger').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      var body = btn.nextElementSibling;
+      if (body) body.hidden = expanded;
+    });
+  });
 }());
 
