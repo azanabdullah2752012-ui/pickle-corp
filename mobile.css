@@ -1503,3 +1503,10 @@ html[data-theme="dark"] .m-tap-spark {
   color: #ce8b45;
   margin-bottom: 6px;
 }
+
+.m-sec {
+  border-top: 1px solid var(--border);
+}
+html[data-theme="dark"] .m-sec {
+  border-top-color: rgba(206, 139, 69, 0.16);
+}

@@ -7204,11 +7204,14 @@ html[data-theme="dark"] .rule-body {
 }
 
 /* Crisp Section Boundaries & Tighter Vertical Rhythm */
-.team {
+section[data-p] {
   border-top: 1px solid var(--border);
 }
-html[data-theme="dark"] .team {
+html[data-theme="dark"] section[data-p] {
   border-top-color: rgba(206, 139, 69, 0.16);
+}
+.hero[data-p] {
+  border-top: none;
 }
 .clientele.section-pad,
 .labs.section-pad,
