@@ -3284,12 +3284,12 @@ html.theme-transitioning *::after {
    Abyssal Teal (#1f1712), Pine (#3a2c21), Emerald (#8e5f29), Mint Sage (#ce8b45)
    ══════════════════════════════════════════════════════════════════════════ */
 html[data-theme="dark"] {
-  --dm-deep:           #16100c;
-  --dm-abyss:          #1f1712;
-  --dm-surface:        #2b2019;
-  --dm-pine:           #3a2c21;
-  --dm-emerald:        #8e5f29;
-  --dm-mint:           #ce8b45;
+  --dm-deep:           #141a26;
+  --dm-abyss:          #1c2433;
+  --dm-surface:        #2e3d2f;
+  --dm-pine:           #4a362a;
+  --dm-emerald:        #8c8b6f;
+  --dm-mint:           #b8975a;
 
   --bg-page:           var(--dm-abyss);
   --bg-surface:        var(--dm-surface);

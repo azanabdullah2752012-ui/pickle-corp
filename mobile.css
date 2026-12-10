@@ -975,12 +975,12 @@ html[data-theme="dark"] #team .m-row::after {
    MOBILE DARK MODE — Abyssal Teal (#1f1712), Pine (#3a2c21), Emerald (#8e5f29), Mint (#ce8b45)
    ═══════════════════════════════════════════════════════════════════════════ */
 html[data-theme="dark"] {
-  --dm-deep:    #16100c;
-  --dm-abyss:   #1f1712;
-  --dm-surface: #2b2019;
-  --dm-pine:    #3a2c21;
-  --dm-emerald: #8e5f29;
-  --dm-mint:    #ce8b45;
+  --dm-deep:    #141a26;
+  --dm-abyss:   #1c2433;
+  --dm-surface: #2e3d2f;
+  --dm-pine:    #4a362a;
+  --dm-emerald: #8c8b6f;
+  --dm-mint:    #b8975a;
 }
 html[data-theme="dark"] body {
   background: var(--dm-abyss);
