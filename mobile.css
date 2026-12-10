@@ -1452,3 +1452,30 @@ html[data-theme="dark"] .m-tap-spark {
   font-weight: 700;
   font-size: 0.82rem;
 }
+
+/* Mobile All-Out Spectacle */
+.m-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(115deg, transparent 25%, rgba(206, 139, 69, 0.14) 48%, rgba(101, 109, 74, 0.12) 52%, transparent 75%);
+  background-size: 220% 220%;
+  animation: mHeroLightSweep 7s ease-in-out infinite;
+}
+@keyframes mHeroLightSweep {
+  0%, 100% { background-position: 120% 0%; }
+  50%      { background-position: -20% 100%; }
+}
+.m-manifesto-box {
+  border: 2px solid rgba(206, 139, 69, 0.55) !important;
+  box-shadow: 0 0 60px rgba(206, 139, 69, 0.24), 0 24px 52px rgba(0, 0, 0, 0.5) !important;
+}
+.m-work-slide {
+  border: 1.5px solid rgba(206, 139, 69, 0.5) !important;
+  box-shadow: 0 0 42px rgba(206, 139, 69, 0.18), 0 20px 44px rgba(0, 0, 0, 0.45) !important;
+}
+.m-cta-status-dot {
+  box-shadow: 0 0 0 5px rgba(139, 187, 146, 0.25);
+}
