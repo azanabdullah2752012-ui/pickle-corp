@@ -7313,14 +7313,60 @@ html[data-theme="dark"] section[data-p] {
   .manifesto-bg-ring,
   .standard-card::after,
   .lab-card::after,
-  .hero-meta-stat {
+  .hero-meta-stat,
+  .hero-stamp-wrap,
+  .approach-path-flow,
+  .craft-seal-ring,
+  .craft-wave-dot,
+  .craft-spring-bead,
+  .lab-dot,
+  .manifesto-emblem,
+  .service-glyph-2 {
     animation: none !important;
   }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   41. 60FPS SCROLL-SCRUBBED CHOREOGRAPHY FOR STANDARDS, CLIENTELE, LABS & RULES
+   41. UNIFIED, CLEAN, ZERO-OVERLAP MOTION SYSTEM
    ═══════════════════════════════════════════════════════════════════════════ */
+
+@media (min-width: 900px) {
+  /* Hero: clean non-overlapping shear */
+  html[data-motion="on"] .hero[data-p="track"] .hero-stamp-wrap {
+    transform: translate3d(calc(var(--p, 0) * -6cqi), calc(var(--p, 0) * -36px), 0);
+  }
+  html[data-motion="on"] .hero[data-p="track"] .hero-line-1 {
+    transform: translate3d(calc(var(--p, 0) * 4cqi), 0, 0);
+  }
+  html[data-motion="on"] .hero[data-p="track"] .hero-line-2 {
+    transform: translate3d(calc(var(--p, 0) * 1.5cqi), 0, 0);
+  }
+  html[data-motion="on"] .hero[data-p="track"] .hero-line-3 {
+    transform: translate3d(calc(var(--p, 0) * 5cqi), 0, 0);
+  }
+
+  /* Standards, Clientele, Labs, Rules, Team: clean 3D scroll entrances (zero overlap) */
+  html[data-motion="on"] .standards[data-p="view"] .standard-card {
+    transform: perspective(900px)
+      translate3d(0, calc((1 - clamp(0, calc(var(--p, 0.5) * 2.2), 1)) * 28px), 0)
+      rotateX(calc((1 - clamp(0, calc(var(--p, 0.5) * 2.2), 1)) * 10deg));
+  }
+  html[data-motion="on"] .clientele[data-p="view"] .clientele-card:nth-child(odd) {
+    transform: perspective(900px) rotateY(calc((1 - clamp(0, calc(var(--p, 0.5) * 2.2), 1)) * -8deg));
+  }
+  html[data-motion="on"] .clientele[data-p="view"] .clientele-card:nth-child(even) {
+    transform: perspective(900px) rotateY(calc((1 - clamp(0, calc(var(--p, 0.5) * 2.2), 1)) * 8deg));
+  }
+  html[data-motion="on"] .labs[data-p="view"] .lab-card {
+    transform: translate3d(0, calc((1 - clamp(0, calc(var(--p, 0.5) * 2.2), 1)) * 24px), 0);
+  }
+  html[data-motion="on"] .rules[data-p="view"] .rule-item:nth-child(odd) {
+    transform: translate3d(calc((1 - clamp(0, calc(var(--p, 0.5) * 2.2), 1)) * -24px), 0, 0);
+  }
+  html[data-motion="on"] .rules[data-p="view"] .rule-item:nth-child(even) {
+    transform: translate3d(calc((1 - clamp(0, calc(var(--p, 0.5) * 2.2), 1)) * 24px), 0, 0);
+  }
+}
 
 @media (min-width: 900px) {
   /* #standards: 3D fan-in + opposing stat value glide */
