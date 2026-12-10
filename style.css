@@ -7442,6 +7442,10 @@ html[data-theme="dark"] section[data-p] {
   50%      { box-shadow: 0 0 0 8px rgba(139, 187, 146, 0); }
 }
 
+.manifesto-emblem {
+  animation: craftSealSpin 12s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-stamp-wrap,
   .approach-path-flow,

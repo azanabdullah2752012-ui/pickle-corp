@@ -1451,8 +1451,38 @@ window.addEventListener('beforeprint', function () {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Rotating architectural reticles + scroll-expanding orbital radar rings
+    // Rotating architectural reticles + scroll-expanding orbital radar rings + 3D wireframe octahedron
     var t = (now || 0) * 0.001;
+    var ox = w * 0.78 + (pointer.x - 0.5) * 32;
+    var oy = h * 0.34 + (pointer.y - 0.5) * 24;
+    var oR = Math.min(w, h) * (0.11 + p * 0.05);
+    var angY = t * 0.65 + (pointer.x - 0.5) * 1.4 + p * 2.2;
+    var angX = t * 0.42 + (pointer.y - 0.5) * 1.1;
+    var verts = [
+      [0, -1, 0], [1, 0, 0], [0, 0, 1], [-1, 0, 0], [0, 0, -1], [0, 1, 0]
+    ];
+    var edges = [
+      [0,1],[0,2],[0,3],[0,4],[5,1],[5,2],[5,3],[5,4],[1,2],[2,3],[3,4],[4,1]
+    ];
+    var proj = verts.map(function (v) {
+      var x1 = v[0] * Math.cos(angY) - v[2] * Math.sin(angY);
+      var z1 = v[0] * Math.sin(angY) + v[2] * Math.cos(angY);
+      var y2 = v[1] * Math.cos(angX) - z1 * Math.sin(angX);
+      var z2 = v[1] * Math.sin(angX) + z1 * Math.cos(angX);
+      var s = 2.6 / (2.6 - z2 * 0.6);
+      return [ox + x1 * oR * s, oy + y2 * oR * s];
+    });
+    ctx.strokeStyle = isDark ? 'rgba(206, 139, 69, 0.36)' : 'rgba(101, 109, 74, 0.32)';
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    for (var ei = 0; ei < edges.length; ei++) {
+      var p1 = proj[edges[ei][0]];
+      var p2 = proj[edges[ei][1]];
+      ctx.moveTo(p1[0], p1[1]);
+      ctx.lineTo(p2[0], p2[1]);
+    }
+    ctx.stroke();
+
     var orbitR1 = Math.min(w, h) * (0.18 + p * 0.14);
     var orbitR2 = Math.min(w, h) * (0.28 + p * 0.22);
     ctx.strokeStyle = isDark ? 'rgba(206, 139, 69, 0.16)' : 'rgba(101, 109, 74, 0.14)';
