@@ -44,3 +44,27 @@ html[data-theme="dark"] {
 * 2-second entrance curtain: lifts upward with `cubic-bezier(0.76, 0, 0.24, 1)`.
 * Fully interruptible on click, `Escape`, `Space`, or `Enter`.
 * All non-essential motion disabled under `@media (prefers-reduced-motion: reduce)`.
+
+## 5. Design Read & Taste Dials
+* **Design Read**: Unapologetic, architectural creative-technology collective pairing warm Aged Ivory / Dark Mocha materiality with 60fps scroll-scrubbed choreography.
+* **Taste Dials**:
+  * Density: `6 / 10` (generous editorial breathing room with crisp `1px` section dividers)
+  * Motion Energy: `9 / 10` (1:1 `--p` scroll-scrubbed 3D decks, orbital radar canvas, magnetic CTAs)
+  * Ornament: `3 / 10` (hairline rules, machined inner highlights, zero AI-slop blobs)
+
+## 6. Typography Scale & Hierarchy
+* **Display Hero (`h1`)**: `clamp(3.2rem, 7.2vw, 6.4rem)`, `Cabinet Grotesk` 900, line-height `0.94`, tracking `-0.04em`.
+* **Section Heading (`h2`)**: `clamp(2.1rem, 4.4vw, 3.6rem)`, `Cabinet Grotesk` 800, line-height `1.04`, tracking `-0.03em`.
+* **Card Title (`h3`)**: `1.15rem–1.4rem`, `Cabinet Grotesk` 800, line-height `1.2`.
+* **Body (`p`)**: `0.95rem–1.05rem`, `Plus Jakarta Sans` 400–500, line-height `1.6`, max-width `65ch`.
+* **Eyebrow / Metadata**: `0.72rem–0.8rem`, `Plus Jakarta Sans` 700, uppercase.
+
+## 7. Accessibility, Keyboard Navigation & Contrast Math
+* **Deterministic Contrast Math**: All foreground/background pairs verified at WCAG AA (`>= 4.5:1` for body text, `>= 3.0:1` for large headings and UI borders) using relative luminance $L = 0.2126R + 0.7152G + 0.0722B$ and contrast ratio $(L_1 + 0.05) / (L_2 + 0.05)$.
+* **Keyboard Navigation**: Full `Tab` order across all links, buttons, tabs (`role="tab"`), accordions (`aria-expanded`), and `⌘K` / `Escape` Command Palette focus management with visible `:focus-visible` outlines.
+* **Form Validation & API Key Masking**: Contact brief uses client-side checklist & `mailto:` composition with zero secrets or API keys stored or exposed in client code (any future keys must be masked `••••`).
+
+## 8. Pre-Flight Proof, Root-Cause Verification & Agent Handoff
+* **Pre-Flight Proof**: Verified `node --check script.js && node --check mobile.js` (exit `0`) and live browser checks at `1440×900`, `1280×720`, and `375×812`.
+* **Root-Cause Verification**: All layout/scroll fixes verified via DOM bounding-box collision checks (`0` overlaps, `0` horizontal overflow).
+* **Agent Handoff**: Keep Desktop (`index.html`, `style.css`, `script.js`) and Mobile (`mobile.html`, `mobile.css`, `mobile.js`) separated; preserve Dark Mocha (`html[data-theme="dark"]`) and Aged Ivory (`:root`) tokens.

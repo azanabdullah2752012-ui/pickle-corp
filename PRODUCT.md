@@ -26,3 +26,17 @@
 ## 5. Contact
 * **WhatsApp**: `+91 70100 59290` (`https://wa.me/917010059290`)
 * **Email**: `pickle.corp.studio@gmail.com`
+
+## 6. Target Users
+* **Primary**: Student robotics/STEM teams, student startup founders, school clubs/societies, and independent creators.
+* **Secondary**: Early-stage founders and technical teams seeking bespoke, zero-template web engineering.
+
+## 7. Acceptance Criteria
+* Desktop (`1440×900`, `1280×720`) and Mobile (`375×812`) render with `0` console errors, `0` failed requests, `0` horizontal overflow, and `0` sibling overlaps.
+* All interactive controls (Command Palette `⌘K`, Complexity Matrix, Rules accordion, Favour Explorer tabs, Copy Email) operate without external dependencies.
+* WCAG AA contrast (`>= 4.5:1` body, `>= 3:1` large text) across Light and Dark modes.
+
+## 8. Non-Goals
+* No CMS, WordPress, Webflow, or page-builder templates.
+* No monetary checkout, Stripe/invoicing flows, or user tracking/analytics cookies.
+* No backend database or server-side session storage.
