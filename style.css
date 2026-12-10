@@ -7560,6 +7560,55 @@ html[data-theme="dark"] section[data-p] {
   animation: craftSealSpin 6s linear infinite;
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   46. DRAMATIC FULL-RANGE (0 -> 1) SCROLL-DRIVEN CHOREOGRAPHY
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@media (min-width: 900px) {
+  html[data-motion="on"] .standards[data-p="view"] .standard-card:nth-child(odd) {
+    transform: perspective(900px)
+      translate3d(0, calc((var(--p, 0.5) - 0.5) * -64px), 0)
+      rotateZ(calc((var(--p, 0.5) - 0.5) * -4deg)) !important;
+  }
+  html[data-motion="on"] .standards[data-p="view"] .standard-card:nth-child(even) {
+    transform: perspective(900px)
+      translate3d(0, calc((var(--p, 0.5) - 0.5) * 64px), 0)
+      rotateZ(calc((var(--p, 0.5) - 0.5) * 4deg)) !important;
+  }
+
+  html[data-motion="on"] .clientele[data-p="view"] .clientele-card:nth-child(odd) {
+    transform: perspective(900px)
+      translate3d(0, calc((var(--p, 0.5) - 0.5) * 52px), 0)
+      rotateY(calc((var(--p, 0.5) - 0.5) * -22deg)) !important;
+  }
+  html[data-motion="on"] .clientele[data-p="view"] .clientele-card:nth-child(even) {
+    transform: perspective(900px)
+      translate3d(0, calc((var(--p, 0.5) - 0.5) * -52px), 0)
+      rotateY(calc((var(--p, 0.5) - 0.5) * 22deg)) !important;
+  }
+
+  html[data-motion="on"] .labs[data-p="view"] .lab-card:nth-child(1) {
+    transform: perspective(900px)
+      translate3d(calc((var(--p, 0.5) - 0.5) * -56px), 0, 0)
+      rotateY(calc((var(--p, 0.5) - 0.5) * 18deg)) !important;
+  }
+  html[data-motion="on"] .labs[data-p="view"] .lab-card:nth-child(2) {
+    transform: scale(calc(0.9 + var(--p, 0.5) * 0.16)) !important;
+  }
+  html[data-motion="on"] .labs[data-p="view"] .lab-card:nth-child(3) {
+    transform: perspective(900px)
+      translate3d(calc((var(--p, 0.5) - 0.5) * 56px), 0, 0)
+      rotateY(calc((var(--p, 0.5) - 0.5) * -18deg)) !important;
+  }
+
+  html[data-motion="on"] .rules[data-p="view"] .rule-item:nth-child(odd) {
+    transform: translate3d(calc((var(--p, 0.5) - 0.5) * -68px), 0, 0) !important;
+  }
+  html[data-motion="on"] .rules[data-p="view"] .rule-item:nth-child(even) {
+    transform: translate3d(calc((var(--p, 0.5) - 0.5) * 68px), 0, 0) !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .standard-card,
   .clientele-card,
