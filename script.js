@@ -719,9 +719,9 @@ if (prefersReducedMotion) {
       var cy     = rect.top  + rect.height / 2;
       var dx     = (e.clientX - cx) / (rect.width  / 2);
       var dy     = (e.clientY - cy) / (rect.height / 2);
-      var rotX   = -dy * 3;  // max ±3deg
-      var rotY   =  dx * 3;
-      card.style.transform = 'perspective(600px) rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg) translateZ(4px)';
+      var rotX   = -dy * 1.2;  // subtle ±1.2deg
+      var rotY   =  dx * 1.2;
+      card.style.transform = 'perspective(600px) rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg) translateZ(2px)';
     });
 
     card.addEventListener('mouseleave', function () {
@@ -1117,8 +1117,8 @@ window.addEventListener('beforeprint', function () {
   magnets.forEach(function (btn) {
     btn.addEventListener('mousemove', function (e) {
       var rect = btn.getBoundingClientRect();
-      var dx = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 10;
-      var dy = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 6;
+      var dx = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 4;
+      var dy = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 3;
       btn.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0)';
     });
     btn.addEventListener('mouseleave', function () {
@@ -1717,13 +1717,13 @@ window.addEventListener('beforeprint', function () {
   if (prefersReducedMotion) return;
   if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
-  // 1. Magnetic pull on primary/outline CTAs (max ±8px)
+  // 1. Magnetic pull on primary/outline CTAs (max ±3px)
   var magTargets = document.querySelectorAll('.btn-primary, .btn-outline, .btn-cream, .btn-outline-cream, .nav-cta');
   magTargets.forEach(function (el) {
     var cx = 0, cy = 0, tx = 0, ty = 0, raf = null;
     function step() {
-      cx += (tx - cx) * 0.2;
-      cy += (ty - cy) * 0.2;
+      cx += (tx - cx) * 0.16;
+      cy += (ty - cy) * 0.16;
       el.style.transform = 'translate3d(' + cx.toFixed(2) + 'px, ' + cy.toFixed(2) + 'px, 0)';
       if (Math.abs(tx - cx) > 0.1 || Math.abs(ty - cy) > 0.1) {
         raf = requestAnimationFrame(step);
@@ -1734,8 +1734,8 @@ window.addEventListener('beforeprint', function () {
     }
     el.addEventListener('mousemove', function (e) {
       var r = el.getBoundingClientRect();
-      tx = Math.max(-8, Math.min(8, (e.clientX - (r.left + r.width * 0.5)) * 0.22));
-      ty = Math.max(-8, Math.min(8, (e.clientY - (r.top + r.height * 0.5)) * 0.22));
+      tx = Math.max(-3, Math.min(3, (e.clientX - (r.left + r.width * 0.5)) * 0.1));
+      ty = Math.max(-3, Math.min(3, (e.clientY - (r.top + r.height * 0.5)) * 0.1));
       if (!raf) raf = requestAnimationFrame(step);
     });
     el.addEventListener('mouseleave', function () {
@@ -1756,8 +1756,8 @@ window.addEventListener('beforeprint', function () {
       card.style.setProperty('--my', (ny * 100).toFixed(1) + '%');
       card.style.setProperty('--tilt-on', '1');
       if (!isGridCard) {
-        var rx = (0.5 - ny) * 6;
-        var ry = (nx - 0.5) * 6;
+        var rx = (0.5 - ny) * 2.5;
+        var ry = (nx - 0.5) * 2.5;
         card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
       }
     });

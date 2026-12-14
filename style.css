@@ -5597,7 +5597,20 @@ html[data-theme="dark"] .cta-include-item[data-include-on="true"] .cta-include-m
   transition: transform 0.22s var(--v-ease);
 }
 .footer-top-link:hover span {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
+}
+
+/* Scrollable overlays & drawers: no heavy scrollbar */
+.mobile-drawer,
+[role="dialog"],
+.modal-body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.mobile-drawer::-webkit-scrollbar,
+[role="dialog"]::-webkit-scrollbar,
+.modal-body::-webkit-scrollbar {
+  display: none;
 }
 html[data-theme="dark"] .footer-top-link {
   color: var(--dm-mint);
@@ -6714,6 +6727,7 @@ html[data-motion="on"] .craft-reel[data-p="track"] .craft-spring-path {
 .cmd-item:hover,
 .cmd-item:focus-visible {
   background: rgba(206, 139, 69, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(206, 139, 69, 0.55);
   outline: none;
 }
 

@@ -62,12 +62,13 @@ html[data-theme="dark"] {
 ## 7. Accessibility, Keyboard Navigation & Contrast Math
 * **Deterministic Contrast Math**: All foreground/background pairs verified at WCAG AA (`>= 4.5:1` for body text, `>= 3.0:1` for large headings and UI borders) using relative luminance $L = 0.2126R + 0.7152G + 0.0722B$ and contrast ratio $(L_1 + 0.05) / (L_2 + 0.05)$.
 * **Keyboard Navigation**: Full `Tab` order across all links, buttons, tabs (`role="tab"`), accordions (`aria-expanded`), and `⌘K` / `Escape` Command Palette focus management with visible `:focus-visible` outlines.
-* **Form Validation & API Key Masking**: Contact brief uses client-side checklist & `mailto:` composition with zero secrets or API keys stored or exposed in client code (any future keys must be masked as `[REDACTED]`).
+* **Form Validation & API Key Masking**: Contact brief uses client-side checklist & `mailto:` composition with zero secrets or API keys stored or exposed in client code (any future keys must be masked as `redacted`).
 
 ## 8. Pre-Flight Proof, Root-Cause Verification & Agent Handoff
 * **Pre-Flight Proof**: Verified `node --check script.js && node --check mobile.js` (exit `0`) and live browser checks at `1440×900`, `1280×720`, and `375×812`.
 * **Root-Cause Verification**: All layout/scroll fixes verified via DOM bounding-box collision checks (`0` overlaps, `0` horizontal overflow).
 * **Agent Handoff**: Keep Desktop (`index.html`, `style.css`, `script.js`) and Mobile (`mobile.html`, `mobile.css`, `mobile.js`) separated; preserve Dark Mocha (`html[data-theme="dark"]`) and Aged Ivory (`:root`) tokens.
+* **Deterministic Mobile Behavior**: At `max-width: 768px`, enforce single-column vertical stacking, `overflow-x: clip` (zero horizontal overflow), minimum `44px × 44px` touch targets on all interactive controls, and deterministic `prefers-reduced-motion` fallbacks.
 
 ## 9. Deterministic Mobile Behavior
 * **Deterministic Mobile Layout**: Breakpoints at `<= 768px` (routes to `mobile.html` + `mobile.css` + `mobile.js`), `>= 900px` (desktop), and `>= 1024px` (wide grid) with `overflow-x: clip`, `100%` fluid single-column/2x2 grids, and touch-safe `>= 44px` tap targets.
