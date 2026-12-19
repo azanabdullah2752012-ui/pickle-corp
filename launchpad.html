@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pickle Launchpad — Turn an idea into a build brief</title>
+  <meta name="description" content="Pickle Launchpad turns your rough idea into a focused project brief you can share with Pickle Corp." />
+  <meta name="theme-color" content="#1C1D1B" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800,900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="launchpad.css" />
+  <script defer src="launchpad.js"></script>
+</head>
+<body>
+  <header class="lp-nav">
+    <a class="lp-brand" href="index.html" aria-label="Pickle Corp home">
+      <img src="logo-torch.png" alt="" width="24" height="34" />
+      <span>Pickle Corp <small>Launchpad</small></span>
+    </a>
+    <a class="lp-back" href="index.html">Back to Pickle Corp <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="lp-intro" aria-labelledby="page-title">
+      <div class="lp-kicker"><span>Tool 01</span><span>Free to use</span><span>Nothing gets sent</span></div>
+      <div class="lp-intro-grid">
+        <div>
+          <p class="lp-eyebrow">From rough thought to sharp brief</p>
+          <h1 id="page-title">Give your idea a <em>launchpad.</em></h1>
+        </div>
+        <p class="lp-intro-copy">Answer four honest questions. Get a build brief you can use to think clearly, find collaborators, or bring to Pickle Corp.</p>
+      </div>
+    </section>
+
+    <section class="lp-workspace" aria-label="Project brief generator">
+      <form class="lp-form" id="launchpad-form">
+        <div class="lp-step"><span>01</span><div><label for="project-name">Name the idea</label><p>Give it a working title. It can be gloriously unfinished.</p><input id="project-name" name="projectName" type="text" placeholder="e.g. A better way to find study groups" autocomplete="off" maxlength="80" /></div></div>
+        <fieldset class="lp-step"><legend><span>02</span><span>What are you making?</span></legend><p class="lp-help">Choose the shape that feels closest right now.</p><div class="lp-options lp-options-3"><label class="lp-option"><input type="radio" name="type" value="experience" checked /><span><b>Digital experience</b><small>A website, portfolio, or interactive world.</small></span></label><label class="lp-option"><input type="radio" name="type" value="tool" /><span><b>Useful tool</b><small>A focused product that helps people do one thing.</small></span></label><label class="lp-option"><input type="radio" name="type" value="system" /><span><b>Custom system</b><small>A deeper engine, dashboard, or moving part.</small></span></label></div></fieldset>
+        <fieldset class="lp-step"><legend><span>03</span><span>Who is it for?</span></legend><p class="lp-help">The more specific the person, the sharper the build.</p><div class="lp-options lp-options-2"><label class="lp-option"><input type="radio" name="audience" value="students" checked /><span><b>Students &amp; clubs</b><small>People learning, organising, or building together.</small></span></label><label class="lp-option"><input type="radio" name="audience" value="founders" /><span><b>Founders &amp; teams</b><small>People trying to explain, launch, or grow something.</small></span></label><label class="lp-option"><input type="radio" name="audience" value="creators" /><span><b>Creators &amp; communities</b><small>People gathering around a craft, idea, or identity.</small></span></label><label class="lp-option"><input type="radio" name="audience" value="everyone" /><span><b>Not sure yet</b><small>That is a valid starting point. We will help narrow it.</small></span></label></div></fieldset>
+        <fieldset class="lp-step"><legend><span>04</span><span>What kind of favour fits?</span></legend><p class="lp-help">Pick the exchange that makes this feel possible.</p><div class="lp-options lp-options-2"><label class="lp-option"><input type="radio" name="favour" value="visibility" checked /><span><b>Visibility</b><small>Credit, a public shoutout, or putting the work in front of people.</small></span></label><label class="lp-option"><input type="radio" name="favour" value="knowledge" /><span><b>Knowledge</b><small>Teach us something, share access, or bring a useful perspective.</small></span></label><label class="lp-option"><input type="radio" name="favour" value="network" /><span><b>Network</b><small>Make an introduction or connect us to a community.</small></span></label><label class="lp-option"><input type="radio" name="favour" value="open" /><span><b>Let’s work it out</b><small>You have an idea, not a currency. Start there.</small></span></label></div></fieldset>
+        <button class="lp-submit" type="submit">Generate my brief <span aria-hidden="true">→</span></button>
+      </form>
+
+      <aside class="lp-result" aria-live="polite" aria-label="Generated project brief">
+        <div class="lp-result-top"><span class="lp-eyebrow">Your launch brief</span><span class="lp-status" id="lp-status">Drafting</span></div>
+        <div class="lp-result-body" id="lp-result-body">
+          <p class="lp-result-number">01 / 01</p>
+          <h2 id="result-title">Your next build starts here.</h2>
+          <p id="result-summary">Make the choices on the left, then turn the rough thought into something you can share.</p>
+          <div class="lp-result-details" id="result-details"></div>
+        </div>
+        <div class="lp-result-actions"><button type="button" class="lp-action lp-action-primary" id="copy-brief">Copy brief</button><a class="lp-action" id="email-brief" href="mailto:pickle.corp.studio@gmail.com">Email Pickle Corp</a></div>
+      </aside>
+    </section>
+
+    <section class="lp-note"><span class="lp-note-mark">↳</span><p>Launchpad is deliberately small. A good first brief should create momentum, not bury you under a 40-page requirements document.</p><a href="index.html#contact">Need a build partner? Start a conversation.</a></section>
+  </main>
+  <footer class="lp-footer"><span>Pickle Corp / Creative Technology Collective</span><span>Ideas deserve better than staying ideas.</span></footer>
+</body>
+</html>
