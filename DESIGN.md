@@ -9,7 +9,7 @@
   --c2-chestnut:    #7f4f24; /* Warm chestnut */
   --c3-wood:        #936639; /* Muted wood */
   --c5-tan:         #b6ad90; /* Tactile tan */
-  --c6-sage:        #656d4a; /* Signature pickle sage green */
+  --c6-sage:        #5f674e; /* Signature pickle sage green; AA-safe on aged ivory */
   --c9-deep-forest: #333d29; /* Dark forest panel base */
 }
 ```
