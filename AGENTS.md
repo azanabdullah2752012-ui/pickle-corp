@@ -1,7 +1,15 @@
 # AGENTS.md — Agent Engineering Protocols
 
 ## Read This First
-Before modifying or writing code, thoroughly inspect `PRODUCT.md`, `DESIGN.md`, `index.html`, `style.css`, and `script.js`.
+Before modifying or writing code, thoroughly inspect `PRODUCT.md`, `DESIGN.md`, `SYSTEM-DESIGN.md`, `index.html`, `style.css`, and `script.js`.
+
+## Design authority
+`SYSTEM-DESIGN.md` is the design the user asked agents to remember. Read it before any UI, report, marketing, or auth work.
+
+- Vercel-authored reports, proposals, briefs, benchmarks, comparisons, calculators, and decision pages follow Part A. Geist, the Vercel shell, monochrome evidence, and the published `vbg-*` API. Do not restyle those pages as Pickle Corp or Clerk.
+- Clerk marketing, dashboard, and auth surfaces follow Part B. Signature color `#6c47ff`. Style clerk-js through the `appearance` API, not Tailwind on its DOM.
+- Do not blend the two systems. Do not invent tokens, type sizes, or logo treatments that either system rejects.
+- Marketing (`index.html`, `mobile.html`) uses Clerk Seed. Pickle OS (`os.html`) uses Clerk Mosaic. The scope decision (`decision.html`) uses the Vercel report system. Do not blend them. `DESIGN.md` is the previous Pickle visual language, not the live site.
 
 ## Do Not Break Rules
 - Preserve existing behavior and do not break working user flows.

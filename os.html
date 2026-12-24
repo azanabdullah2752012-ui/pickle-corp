@@ -1,52 +1,135 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Pickle OS — Your day, in one place</title>
-  <meta name="description" content="Pickle OS is a calm, local-first command center for students and young builders." />
-  <meta name="theme-color" content="#141210" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pickle OS</title>
+  <meta name="description" content="Pickle OS is the studio desk: tasks, schedule, notes, and a focus timer. Stored on this device." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800,900&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="os.css" />
-  <script defer src="os.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="os.css?v=2" />
 </head>
 <body>
-  <div class="os-shell">
+  <div class="os-app">
     <aside class="os-sidebar" id="sidebar">
-      <a class="os-brand" href="index.html"><img src="logo-torch.png" alt="" width="25" height="34" /><span>Pickle <b>OS</b><small>student command center</small></span></a>
-      <nav class="os-nav" aria-label="Workspace navigation">
-        <button class="os-nav-item is-active" type="button" data-view="today"><span>◈</span>Today</button>
-        <button class="os-nav-item" type="button" data-view="planner"><span>⌁</span>Planner</button>
-        <button class="os-nav-item" type="button" data-view="notes"><span>▤</span>Notes</button>
-        <button class="os-nav-item" type="button" data-view="focus"><span>◷</span>Focus</button>
-      </nav>
-      <div class="os-sidebar-bottom"><div class="os-local"><i></i><span><b>Local-first</b><small>Your data stays in this browser.</small></span></div><a href="index.html">Back to Pickle Corp ↗</a></div>
+      <a class="os-brand" href="index.html"><span class="os-mark">P</span> Pickle OS</a>
+      <button type="button" class="os-nav-item is-active" data-view="today">Today</button>
+      <button type="button" class="os-nav-item" data-view="planner">Planner</button>
+      <button type="button" class="os-nav-item" data-view="notes">Notes</button>
+      <button type="button" class="os-nav-item" data-view="focus">Focus</button>
+      <div class="os-side-foot">
+        <a class="os-side-link" href="index.html">Studio site</a>
+        <a class="os-side-link" href="decision.html">Scope decision</a>
+        <button type="button" class="os-nav-item" id="theme-toggle">Theme</button>
+      </div>
     </aside>
-
     <main class="os-main">
-      <header class="os-topbar"><button class="os-menu" id="menu-toggle" type="button" aria-label="Open navigation">☰</button><div><span class="os-date" id="date-label"></span><h1 id="view-heading">Good morning.</h1></div><div class="os-top-actions"><button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle theme">◐</button><div class="os-avatar" aria-label="Your workspace">Y</div></div></header>
+      <div class="os-top">
+        <div>
+          <p class="os-kicker" id="date-label">Today</p>
+          <h1 id="view-heading">Good morning.</h1>
+        </div>
+        <div class="os-actions">
+          <button type="button" class="os-icon-btn os-menu" id="menu-toggle" aria-label="Open navigation">☰</button>
+          <button type="button" class="os-btn" data-open-capture>Capture</button>
+          <button type="button" class="os-btn os-btn-primary" data-open-task>Add task</button>
+        </div>
+      </div>
 
-      <section class="os-view is-visible" id="view-today" data-view-panel="today">
-        <div class="os-hero-row"><div><p class="os-kicker">Your command center</p><h2>Make room for what <em>matters.</em></h2></div><button class="os-primary" type="button" data-open-capture>+ Capture thought</button></div>
-        <div class="os-grid os-grid-today">
-          <section class="os-card os-tasks-card"><div class="os-card-head"><div><span class="os-label">Today’s moves</span><h3 id="task-count">0 tasks</h3></div><button class="text-button" type="button" data-view-link="planner">View planner →</button></div><form class="os-add-form" id="task-form"><input id="task-input" aria-label="New task" maxlength="100" placeholder="What needs to move today?" /><select id="task-priority" aria-label="Task priority"><option value="normal">Normal</option><option value="important">Important</option><option value="urgent">Urgent</option></select><button type="submit" aria-label="Add task">+</button></form><div class="os-task-list" id="task-list"></div></section>
-          <section class="os-card os-focus-card"><div class="os-card-head"><span class="os-label">Focus pulse</span><span class="os-live-dot">● Ready</span></div><div class="os-timer" id="mini-timer">25:00</div><p id="focus-state">One clear block. No tab-hopping.</p><button class="os-dark-button" type="button" data-view-link="focus">Start a focus block <span>→</span></button></section>
-          <section class="os-card os-capture-card"><div class="os-card-head"><span class="os-label">Quick capture</span><span class="os-card-meta">private</span></div><textarea id="capture-input" maxlength="500" placeholder="A thought, question, link to revisit..." aria-label="Quick capture"></textarea><div class="os-capture-footer"><span id="capture-status">Nothing saved yet</span><button class="text-button" type="button" id="save-capture">Save thought →</button></div></section>
-          <section class="os-card os-schedule-card"><div class="os-card-head"><div><span class="os-label">Up next</span><h3>Keep the day legible.</h3></div><button class="text-button" type="button" data-view-link="planner">Manage →</button></div><div id="schedule-preview" class="os-schedule-list"></div></section>
+      <section class="os-view is-visible" data-view-panel="today">
+        <div class="os-grid">
+          <div>
+            <form class="os-card os-form" id="task-form">
+              <input id="task-input" type="text" placeholder="Next move" aria-label="Task title" />
+              <select id="task-priority" aria-label="Priority">
+                <option value="now">now</option>
+                <option value="next">next</option>
+                <option value="later">later</option>
+              </select>
+              <button class="os-btn os-btn-primary" type="submit">Add</button>
+            </form>
+            <section class="os-card">
+              <div class="os-row"><h2>Today</h2><span id="task-count">0 tasks</span></div>
+              <div id="task-list"></div>
+            </section>
+          </div>
+          <div>
+            <section class="os-card">
+              <div class="os-row"><h2>Focus</h2><span id="mini-timer">25:00</span></div>
+              <p class="os-muted" id="focus-state">One clear block. No tab-hopping.</p>
+              <button type="button" class="os-btn" data-view-link="focus">Open timer</button>
+            </section>
+            <section class="os-card">
+              <h2>Schedule</h2>
+              <div id="schedule-preview"></div>
+            </section>
+            <section class="os-card">
+              <h2>Capture</h2>
+              <input id="capture-input" type="text" placeholder="A thought, before it leaves" aria-label="Capture" />
+              <div class="os-row" style="margin-top:8px">
+                <span class="os-muted" id="capture-status">Saved on this device</span>
+                <button type="button" class="os-btn" id="save-capture">Save</button>
+              </div>
+            </section>
+          </div>
         </div>
       </section>
 
-      <section class="os-view" id="view-planner" data-view-panel="planner"><div class="os-page-heading"><div><p class="os-kicker">Plan without overplanning</p><h2>Shape the <em>day.</em></h2></div><button class="os-primary" type="button" data-open-task>+ Add task</button></div><div class="os-planner-grid"><section class="os-card"><div class="os-card-head"><span class="os-label">Task board</span><span class="os-card-meta" id="planner-total">0 total</span></div><div id="planner-list" class="os-task-list"></div></section><section class="os-card"><div class="os-card-head"><span class="os-label">Schedule blocks</span><span class="os-card-meta">today</span></div><form class="os-schedule-form" id="schedule-form"><input id="schedule-time" type="time" aria-label="Schedule time" required /><input id="schedule-title" maxlength="70" placeholder="Class, workout, club..." aria-label="Schedule block title" required /><button class="os-small-button" type="submit">Add</button></form><div id="planner-schedule" class="os-schedule-list"></div></section></div></section>
+      <section class="os-view" data-view-panel="planner">
+        <section class="os-card">
+          <div class="os-row"><h2>All tasks</h2><span id="planner-total">0 total</span></div>
+          <div id="planner-list"></div>
+        </section>
+        <section class="os-card">
+          <h2>Blocks</h2>
+          <form class="os-inline" id="schedule-form">
+            <input id="schedule-time" type="time" aria-label="Time" />
+            <input id="schedule-title" type="text" placeholder="Block title" aria-label="Block title" />
+            <button class="os-btn os-btn-primary" type="submit">Add block</button>
+          </form>
+          <div id="planner-schedule"></div>
+        </section>
+      </section>
 
-      <section class="os-view" id="view-notes" data-view-panel="notes"><div class="os-page-heading"><div><p class="os-kicker">A second brain, not a junk drawer</p><h2>Keep the <em>signal.</em></h2></div><button class="os-primary" type="button" id="new-note">+ New note</button></div><div class="os-notes-layout"><section class="os-card os-note-editor"><input id="note-title" class="note-title" placeholder="Untitled note" maxlength="80" aria-label="Note title" /><textarea id="note-body" placeholder="Write it down before it disappears..." aria-label="Note body"></textarea><div class="os-capture-footer"><span id="note-status">Autosaves locally</span><button class="text-button" type="button" id="save-note">Save note →</button></div></section><section class="os-card"><div class="os-card-head"><span class="os-label">Saved notes</span><span class="os-card-meta" id="note-count">0 notes</span></div><div id="notes-list" class="os-notes-list"></div></section></div></section>
+      <section class="os-view" data-view-panel="notes">
+        <div class="os-grid">
+          <section class="os-card">
+            <div class="os-row">
+              <h2>Note</h2>
+              <span class="os-muted" id="note-status">Autosaves locally</span>
+            </div>
+            <input id="note-title" type="text" placeholder="Title" aria-label="Note title" />
+            <textarea id="note-body" placeholder="Write the useful part." aria-label="Note body"></textarea>
+            <div class="os-actions" style="margin-top:8px">
+              <button type="button" class="os-btn os-btn-primary" id="save-note">Save note</button>
+              <button type="button" class="os-btn" id="new-note">New</button>
+            </div>
+          </section>
+          <section class="os-card">
+            <div class="os-row"><h2>Library</h2><span id="note-count">0 notes</span></div>
+            <div id="notes-list"></div>
+          </section>
+        </div>
+      </section>
 
-      <section class="os-view" id="view-focus" data-view-panel="focus"><div class="os-page-heading"><div><p class="os-kicker">Protect your attention</p><h2>One thing, <em>fully.</em></h2></div></div><div class="os-focus-layout"><section class="os-card os-focus-timer-card"><span class="os-label">Focus pulse</span><div class="os-big-timer" id="big-timer">25:00</div><p id="big-focus-state">A 25-minute block is waiting for you.</p><div class="os-timer-actions"><button class="os-primary" id="timer-start" type="button">Start focus</button><button class="os-small-button" id="timer-reset" type="button">Reset</button></div><div class="os-timer-presets"><button type="button" data-minutes="25">25 min</button><button type="button" data-minutes="50">50 min</button><button type="button" data-minutes="5">5 min reset</button></div></section><section class="os-card os-focus-ritual"><span class="os-label">Before you begin</span><ol><li>Close the tabs that are asking for you.</li><li>Write the one outcome you want.</li><li>Start before you feel perfectly ready.</li></ol><p>Pickle OS never blocks you. It just makes the next move obvious.</p></section></div></section>
+      <section class="os-view" data-view-panel="focus">
+        <section class="os-card">
+          <p class="os-timer" id="big-timer">25:00</p>
+          <p id="big-focus-state">A 25-minute block is waiting for you.</p>
+          <div class="os-actions">
+            <button type="button" class="os-btn os-btn-primary" id="timer-start">Start focus</button>
+            <button type="button" class="os-btn" id="timer-reset">Reset</button>
+            <button type="button" class="os-btn" data-minutes="25">25</button>
+            <button type="button" class="os-btn" data-minutes="50">50</button>
+            <button type="button" class="os-btn" data-minutes="15">15</button>
+          </div>
+        </section>
+      </section>
     </main>
   </div>
-  <div class="os-toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="os-toast" id="toast" role="status"></div>
+  <script src="os.js"></script>
 </body>
 </html>
